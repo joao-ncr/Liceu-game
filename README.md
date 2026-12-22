@@ -51,7 +51,7 @@ Aplicação estática (sem backend). Três camadas com dependência em um só se
 ```
 ├─ CLAUDE.md            governança técnica (sessões do Claude Code)
 ├─ README.md  CONTRIBUTING.md  CODE_OF_CONDUCT.md
-├─ .github/           modelos de issue e de Pull Request
+├─ .github/           modelos de issue/PR e workflows (CI e deploy)
 ├─ package.json  tsconfig.json  vite.config.ts  eslint.config.js
 ├─ index.html
 ├─ public/            arquivos estáticos copiados como estão (favicon)
@@ -117,9 +117,23 @@ Os temas ficam em [src/content/data/content.json](src/content/data/content.json)
 
 `difficulty` aceita `easy`, `medium` ou `hard`. Nova categoria ou subcategoria: acrescente em `categories` com `id` em kebab-case. Rode `npm test`: a validação acusa ids repetidos ou fora do padrão, campos ausentes ou desconhecidos e referências inválidas. O teste de distribuição editorial (50 temas, 2 fáceis/2 médios/1 difícil por subcategoria) precisa ser atualizado junto quando o PO aprovar uma ampliação.
 
-## Publicação gratuita (prevista)
+## Publicação (GitHub Pages)
 
-O build (`dist/`) é totalmente estático e usa caminhos relativos, podendo ser publicado em hospedagens estáticas gratuitas (por exemplo GitHub Pages, Cloudflare Pages ou Netlify). A escolha do provedor e o pipeline de deploy **ainda não foram definidos nem configurados**; as condições dos planos gratuitos devem ser confirmadas na documentação do provedor no momento da publicação.
+Endereço previsto: **https://joao-ncr.github.io/Liceu-game/** (HTTPS automático do GitHub Pages).
+
+- O workflow [Deploy](.github/workflows/deploy.yml) roda a cada push em `main` (ou manualmente em Actions → Deploy → Run workflow): `npm ci` → `npm run check` → `npm run build` → publicação de `dist/`. Nada é publicado se a verificação falhar.
+- O build usa caminhos relativos (`base: './'` em [vite.config.ts](vite.config.ts)): funciona em `/Liceu-game/` e também num domínio próprio, sem reconfigurar. Fontes, favicon e scripts são servidos do próprio site (sem CDN).
+- O jogo é uma página única, sem rotas: não precisa de `404.html` nem de redirecionamentos.
+- Sem custo e sem contas novas: usa o GitHub Pages de repositório público e o GitHub Actions.
+
+**Ativação (manual, uma única vez, feita pelo dono do repositório):**
+
+1. No GitHub, abra o repositório → **Settings** → **Pages**.
+2. Em **Build and deployment** → **Source**, escolha **GitHub Actions**.
+3. Leve o código para `main` (por Pull Request de `feat/mvp-jogavel` para `main`). O push em `main` dispara o deploy; o endereço aparece em **Settings → Pages** e no resumo da execução em **Actions**.
+4. Opcional: em **Settings → Pages**, confirme **Enforce HTTPS** (já ativo por padrão em `github.io`).
+
+Para publicar a partir de outra branch sem passar por `main`, é preciso liberá-la em **Settings → Environments → github-pages → Deployment branches** e disparar o workflow manualmente.
 
 ## Estado atual do desenvolvimento
 
@@ -139,10 +153,11 @@ Existe:
 - Responsividade (desktop-first, tablet e mobile, cabeçalho fixo com o cronômetro), `prefers-reduced-motion`, foco gerenciado entre telas e testes da jornada completa.
 - Decisão de arquitetura do cronômetro e das fases registrada em [docs/adr/0001](docs/adr/0001-cronometro-por-prazo-e-maquina-de-fases.md).
 - Governança para contribuições (CONTRIBUTING, Código de Conduta, modelos de issue/PR, guia de conteúdo) e CI no GitHub Actions.
+- Workflow de deploy no GitHub Pages (build verificado + publicação de `dist/`), validado localmente servindo o build em `/Liceu-game/`.
 - Interface em português e inglês ([ADR 0002](docs/adr/0002-internacionalizacao.md)): textos por idioma em `src/app/i18n/`, seletor acessível no cabeçalho, atributo `lang` do documento atualizado, preferência salva (`localStorage`, só o idioma) e fallback para português. Trocar o idioma durante a partida não afeta tema nem cronômetro.
 - Aviso de saída: durante pesquisa e apresentação, o navegador pede confirmação antes de fechar ou recarregar (`beforeunload`; mensagem padrão do navegador, pouco confiável em iOS/Safari móvel). Inativo nas demais telas.
 - Catálogo bilíngue: traduções por id em `src/content/data/translations/en.json`, validadas contra o catálogo, sem duplicar ids. Inglês cobre todas as categorias/subcategorias e uma amostra de 10 temas (um por subcategoria, nas três dificuldades); os outros 40 temas aparecem em português com aviso, aguardando tradução revisada.
 
-Não existe ainda: deploy. Fora do MVP por decisão do PO: curiosidade complementar e compartilhamento de resumo.
+Não existe ainda: site publicado (o workflow de deploy está pronto; falta a ativação manual do GitHub Pages e o código chegar a `main`). Fora do MVP por decisão do PO: curiosidade complementar e compartilhamento de resumo.
 
-Pendências dependentes do Product Owner: revisão da tradução para o inglês (interface e amostra de temas) e tradução dos 40 temas restantes; licença do projeto (sem ela, contribuições externas não são incorporadas); canal de contato para o Código de Conduta (provisoriamente o LinkedIn do mantenedor); formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`); provedor de hospedagem.
+Pendências dependentes do Product Owner: ativação do GitHub Pages e merge de `feat/mvp-jogavel` em `main` (veja Publicação); revisão da tradução para o inglês (interface e amostra de temas) e tradução dos 40 temas restantes; licença do projeto (sem ela, contribuições externas não são incorporadas); canal de contato para o Código de Conduta (provisoriamente o LinkedIn do mantenedor); formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`).
