@@ -74,3 +74,8 @@ select {
     scroll-behavior: auto !important;
   }
 }
+
+/* Títulos que recebem foco na troca de tela não ficam sob o cabeçalho fixo. */
+[tabindex='-1'] {
+  scroll-margin-top: 5.5rem;
+}

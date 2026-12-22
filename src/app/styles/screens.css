@@ -43,6 +43,7 @@
 .home {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-content: center;
   align-items: center;
   gap: var(--space-7);
 }
@@ -296,6 +297,7 @@
 .final {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-content: center;
   align-items: center;
   gap: var(--space-7);
 }
