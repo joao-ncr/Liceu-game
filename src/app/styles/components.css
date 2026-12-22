@@ -581,3 +581,49 @@
 .illus-fill-frame { fill: var(--color-sand); }
 .illus-fill-back { fill: var(--color-sand-deep); }
 .illus-fill-backdrop { fill: var(--color-moss-tint); opacity: 0.75; }
+
+/* ---------- Cronômetro de etapa ---------- */
+.stage-timer {
+  --timer-color: var(--color-moss);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-ink);
+}
+
+/* Último minuto (D4): mudança discreta de cor no número e na barra, sem animação chamativa. */
+.stage-timer--final {
+  --timer-color: var(--color-ochre-deep);
+  color: var(--color-ochre-deep);
+}
+
+.stage-timer__clock {
+  min-width: 3.4em;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+.stage-timer__track {
+  position: relative;
+  display: block;
+  width: clamp(5rem, 14vw, 10rem);
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-sand-deep);
+}
+
+.stage-timer__bar {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--timer-color);
+  transform-origin: left center;
+  /* Interpola entre consultas do relógio (250 ms) para a barra deslizar sem saltos. */
+  transition:
+    transform 250ms linear,
+    background-color var(--duration-base) var(--ease-out);
+}

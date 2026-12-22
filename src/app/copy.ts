@@ -57,3 +57,21 @@ export const RULES_COPY = {
     'Não há pontuação, ranking nem avaliação: o objetivo é a curiosidade.',
   ],
 } as const;
+
+export const TIMER_COPY = {
+  remaining: (stage: string) => `Tempo restante de ${stage}:`,
+  finalMinute: 'Resta menos de um minuto.',
+} as const;
+
+export const RESEARCH_COPY = {
+  stage: 'pesquisa',
+  hint: 'Pesquise à vontade em outras abas: o cronômetro continua contando.',
+  end: 'Encerrar pesquisa',
+  documentTitle: (clock: string) => `${clock} · Pesquisa · Liceu`,
+} as const;
+
+export const RESEARCH_DONE_COPY = {
+  title: 'Pesquisa concluída!',
+  message: 'Agora é hora de organizar suas ideias e preparar sua apresentação.',
+  home: 'Voltar ao início',
+} as const;

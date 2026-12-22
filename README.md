@@ -54,7 +54,7 @@ Aplicação estática (sem backend). Três camadas com dependência em um só se
 └─ src/
    ├─ main.tsx
    ├─ app/              interface React: telas, componentes, estilos e textos
-   ├─ core/             dificuldades (durações aprovadas), filtragem e sorteio, preparação da partida + testes
+   ├─ core/             dificuldades, filtragem e sorteio, preparação da partida, cronômetro e fases + testes
    ├─ content/          schema, validação, catálogo validado e data/content.json (50 temas)
    └─ test/setup.ts
 ```
@@ -110,7 +110,7 @@ O build (`dist/`) é totalmente estático e usa caminhos relativos, podendo ser 
 
 ## Estado atual do desenvolvimento
 
-**Fase: MVP jogável em construção — Etapa 2 (home e preparação da partida) concluída.**
+**Fase: MVP jogável em construção — Etapa 3 (pesquisa e cronômetro) concluída.**
 
 Existe:
 - Estrutura do projeto, tooling (build, typecheck, lint, testes) e documentação.
@@ -119,8 +119,9 @@ Existe:
 - Motor de filtragem e sorteio (`src/core/topic-draw.ts`): dificuldade obrigatória, categorias/subcategorias por união (nenhuma marcada = todas), sem repetição na sessão até esgotar os elegíveis, tratamento explícito de ausência de temas.
 - Identidade visual "Biblioteca Clássica Contemporânea": tokens, fontes auto-hospedadas e componentes base.
 - Home (ilustração editorial em SVG, regras em painel interno, links para GitHub e LinkedIn) e preparação da partida (cartões de dificuldade, filtros de categoria/subcategoria recolhidos, sorteio via `prepareMatch`, aviso de ausência de temas).
-- Tela provisória com o tema sorteado (substituída na Etapa 3).
+- Tela de pesquisa: tema em destaque, cronômetro regressivo por prazo final (sem deriva, correto ao alternar abas), barra de progresso, alerta visual e anúncio único no último minuto, tempo restante no título da aba, encerramento antecipado e automático (exatamente uma vez).
+- Tela de pesquisa concluída provisória (só "Voltar ao início"; "Continuar" e apresentação na Etapa 4).
 
-Não existe ainda: cronômetros e máquina de fases (Etapa 3), transição e apresentação (Etapa 4), encerramento e tela final, deploy.
+Não existe ainda: "Continuar" e apresentação cronometrada (Etapa 4), encerramento e tela final (Etapa 5), deploy.
 
 Pendências dependentes do Product Owner: formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`); provedor de hospedagem; idioma(s) do jogo.

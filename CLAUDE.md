@@ -55,12 +55,15 @@ UI (React, src/app)  ──usa──▶  Núcleo do jogo (TS puro, src/core)
         └──────usa──▶  Conteúdo (src/content: schema + validação + dados JSON)
 ```
 
-- **`src/core`**: regras do jogo em TypeScript puro, **sem importar React/DOM**. Relógio, aleatoriedade e armazenamento entram por parâmetro (injeção) para tornar testes determinísticos. Atualmente: configuração de dificuldades (`difficulty.ts`), filtragem/sorteio de temas (`topic-draw.ts`, com `random` injetável) e preparação da partida (`match.ts`: `prepareMatch` compõe o sorteio com as durações aprovadas).
+- **`src/core`**: regras do jogo em TypeScript puro, **sem importar React/DOM**. Relógio, aleatoriedade e armazenamento entram por parâmetro (injeção) para tornar testes determinísticos. Atualmente: configuração de dificuldades (`difficulty.ts`), filtragem/sorteio de temas (`topic-draw.ts`, com `random` injetável) preparação da partida (`match.ts`: `prepareMatch` compõe o sorteio com as durações aprovadas), cronômetro (`countdown.ts`) e máquina de fases (`match-phase.ts`).
 - **`src/content`**: catálogo. `schema.ts` (Zod), `validate.ts` (schema + integridade referencial), `catalog.ts` (`CATALOG`: catálogo validado na carga), `data/content.json` (dados editoriais).
 - **`src/app`**: componentes React e estilos. Sem regra de negócio; apenas apresenta estado e dispara ações do núcleo. `App.tsx` orquestra telas e estado da sessão em memória; `screens/` (uma tela por etapa), `components/` (peças reutilizáveis e `illustrations/`), `hooks/`, `styles/` (fontes → tokens → base → componentes → telas), `copy.ts` (textos de UI), `links.ts` (links externos) e `selection.ts` (seleção da preparação → `TopicFilter`, sem reinterpretar regras).
 - Dependência permitida: `app → core`, `app → content`, `content → core` (apenas tipos/constantes). **Proibido** `core → app`.
 
-Diretrizes para as próximas peças (ainda NÃO implementadas): máquina de fases como função pura/reducer em `core`; cronômetro baseado em **timestamp-alvo** (deadline via relógio injetável), nunca em contagem de ticks, e a UI apenas consulta o tempo restante periodicamente.
+Cronômetro e fases (implementados; manter estas garantias ao estender):
+- `countdown.ts`: cronômetro baseado em **timestamp-alvo** (`deadline`); tempo restante sempre recalculado de `now`, nunca por contagem de ticks.
+- `match-phase.ts`: máquina de fases como reducer puro; o tempo entra pelas ações. Toda transição parte só da fase de origem, então ações repetidas/atrasadas devolvem o **mesmo** estado (transição exatamente uma vez).
+- `app/hooks/use-ticker.ts`: a UI só consulta o relógio (a cada 250 ms e imediatamente em `visibilitychange`/`pageshow`, pois abas ocultas estrangulam `setInterval`); o relógio é injetável (`App` prop `clock`).
 
 ## 6. Estrutura de diretórios
 
