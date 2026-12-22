@@ -34,7 +34,7 @@ Não há pontuação, ranking nem avaliação da apresentação. Cada partida é
 
 ## Stack tecnológica
 
-Vite · React · TypeScript (strict) · Zod · Vitest + Testing Library · ESLint. Versões em [package.json](package.json). Justificativas e alternativas descartadas em [CLAUDE.md](CLAUDE.md#4-stack-e-justificativa).
+Vite · React · TypeScript (strict) · Zod · Vitest + Testing Library · ESLint. Fontes Source Serif 4 e Inter auto-hospedadas (`@fontsource-variable`, licença OFL-1.1, apenas subconjunto latin; sem CDN). Versões em [package.json](package.json). Justificativas e alternativas descartadas em [CLAUDE.md](CLAUDE.md#4-stack-e-justificativa).
 
 ## Arquitetura em alto nível
 

@@ -22,15 +22,15 @@ Jogo web individual de aprendizado espontâneo: o jogador escolhe uma dificuldad
 
 4. Complexidade do assunto compatível com a dificuldade, atribuída editorialmente como atributo fixo do tema (nunca inferida por IA ou calculada). Fácil: conceito acessível, explicável com exemplos. Médio: conectar conceitos, mecanismos ou comparar perspectivas. Difícil: questão específica, implicações ou controvérsias, sem exigir conhecimento especializado inacessível.
 5. Categorias, subcategorias e temas são definidos pelo PO (catálogo editorial aprovado em `src/content/data/content.json`: 5 categorias × 2 subcategorias, 50 temas; cada subcategoria com 2 fáceis, 2 médios e 1 difícil). **Nunca inventar, reescrever ou acrescentar temas sem autorização.** Deve ser possível cadastrar/editar/ampliar conteúdo sem alterar a lógica central.
-6. Cronômetros: avanço manual para a próxima etapa; transição automática ao zerar; tempo restante claro; sem deriva por atrasos/re-renders da UI; comportamento consistente durante a interação.
-7. Encerramento oferece: curiosidade complementar do assunto, nova partida, compartilhar resumo da partida. Detalhes serão especificados depois.
+6. Cronômetros: contagem regressiva com barra de progresso discreta; sem pausa e sem som; avanço manual discreto ("Encerrar pesquisa"/"Encerrar apresentação") e transição automática ao zerar; alerta apenas visual no último minuto (cor ocre escuro + um único anúncio acessível); sem deriva por atrasos/re-renders da UI; continua correto ao alternar abas. Ao fim da pesquisa há uma tela de transição: o cronômetro da apresentação só começa quando o jogador clica em "Continuar" (decisões D1, D2 e D4 do PO).
+7. Encerramento (MVP): tela de conclusão da apresentação com "Concluir", seguida da tela final com ilustração e **somente** "Jogar novamente" e "Voltar ao início" (decisão D3). Curiosidade complementar e compartilhamento de resumo ficam fora do MVP até nova especificação do PO.
 8. Sem pontuação, ranking ou avaliação da apresentação.
 9. MVP sem contas, autenticação, banco de dados ou histórico persistente. Cada partida é independente.
 10. Filtragem e sorteio (`src/core/topic-draw.ts`): dificuldade sempre obrigatória; nenhuma categoria marcada = todas; categoria principal inclui suas subcategorias; subcategoria restringe; seleções combinam por união, sem duplicar temas; sorteio só entre elegíveis, sem repetir na sessão até esgotá-los (depois, novo ciclo); sem elegíveis, resultado explícito `no-eligible-topics` (nunca tema fora do filtro).
 
 ## 3. Restrições de escopo (NÃO implementar sem aprovação explícita do PO)
 
-Interface visual definitiva, fluxo completo de partida, máquina de fases/cronômetros, curiosidades, compartilhamento, banco de dados, autenticação, usuários, histórico, pontuação, rankings, backend, analytics, serviços pagos, qualquer funcionalidade não listada na seção 2. Se uma tarefa exigir decisão de produto ausente, **pergunte ao PO** em vez de assumir; registre a pendência no README (seção "Estado atual").
+Curiosidades, compartilhamento, banco de dados, autenticação, usuários, histórico, pontuação, rankings, backend, analytics, serviços pagos, qualquer funcionalidade não listada na seção 2. Se uma tarefa exigir decisão de produto ausente, **pergunte ao PO** em vez de assumir; registre a pendência no README (seção "Estado atual").
 
 ## 4. Stack e justificativa
 
@@ -45,7 +45,7 @@ Interface visual definitiva, fluxo completo de partida, máquina de fases/cronô
 
 Alternativas descartadas: Svelte/Solid (bundle menor, mas ecossistema de testes/contribuidores menor — sem ganho que justifique), JS puro (estado de fases/timers fica frágil sem tipagem e componentização), Next/Astro/SSR (complexidade e risco de exigir servidor sem necessidade: não há SEO nem conteúdo dinâmico no servidor). Revisar se surgir necessidade de backend (ex.: compartilhamento com link persistente) — via ADR.
 
-Estilo: CSS próprio com variáveis (tokens) em `src/app/`; sem framework de UI. Identidade visual ainda não definida pelo PO.
+Estilo: CSS próprio com variáveis (tokens) em `src/app/styles/`; sem framework de UI. Identidade aprovada pelo PO: "Biblioteca Clássica Contemporânea" (creme/areia, verde-musgo principal, carvão, ocre discreto; serifada nos títulos e sans-serif na interface; ilustrações editoriais em SVG próprio apenas na home e na tela final; símbolos minimalistas nas telas funcionais). Fontes Source Serif 4 e Inter auto-hospedadas via `@fontsource-variable` (OFL-1.1), declarando só o subconjunto latin em `src/app/styles/fonts.css` — sem CDN.
 
 ## 5. Arquitetura
 
