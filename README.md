@@ -51,6 +51,7 @@ Aplicação estática (sem backend). Três camadas com dependência em um só se
 ├─ README.md
 ├─ package.json  tsconfig.json  vite.config.ts  eslint.config.js
 ├─ index.html
+├─ public/            arquivos estáticos copiados como estão (favicon)
 ├─ docs/adr/          decisões arquiteturais (ADR)
 └─ src/
    ├─ main.tsx

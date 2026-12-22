@@ -72,6 +72,7 @@ Cronômetro e fases (implementados; manter estas garantias ao estender):
 /
 ├─ CLAUDE.md  README.md  package.json  tsconfig.json  vite.config.ts
 ├─ eslint.config.js  .editorconfig  .gitignore  index.html
+├─ public/               estáticos servidos como estão (favicon.svg)
 ├─ docs/adr/             decisões arquiteturais (ADR)
 └─ src/
    ├─ main.tsx            entrada React
