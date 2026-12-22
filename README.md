@@ -22,15 +22,15 @@ Cada partida tem três etapas:
 
 Não há pontuação, ranking nem avaliação da apresentação. Cada partida é independente (sem contas ou histórico).
 
-## Funcionalidades previstas
+## Funcionalidades
 
-> Ver [Estado atual](#estado-atual-do-desenvolvimento) para o que já existe.
+> Detalhes em [Estado atual](#estado-atual-do-desenvolvimento).
 
-- Seleção de dificuldade e categorias/subcategorias e sorteio de tema com direcionamento investigativo *(motor implementado; interface ainda mínima)*.
-- Cronômetros de pesquisa e apresentação com avanço manual, transição automática ao fim do tempo e contagem imune a atrasos da interface.
-- Tela de encerramento: curiosidade complementar, nova partida e compartilhamento de resumo (detalhes a definir).
+- Seleção de dificuldade e, opcionalmente, de categorias/subcategorias; sorteio de tema com direcionamento investigativo.
+- Cronômetros de pesquisa e apresentação sem pausa, com encerramento antecipado, transição automática ao fim do tempo, alerta visual no último minuto e contagem imune a atrasos da interface e à troca de abas.
+- Encerramento com "Jogar novamente" e "Voltar ao início". *Previstas para depois do MVP, a especificar pelo PO:* curiosidade complementar e compartilhamento de resumo.
 - Categorias e assuntos extensíveis por dados, sem alterar a lógica do jogo.
-- Interface personalizada e responsiva (desktop e mobile).
+- Interface com identidade própria e responsiva (desktop e mobile).
 
 ## Stack tecnológica
 
@@ -51,6 +51,7 @@ Aplicação estática (sem backend). Três camadas com dependência em um só se
 ├─ README.md
 ├─ package.json  tsconfig.json  vite.config.ts  eslint.config.js
 ├─ index.html
+├─ docs/adr/          decisões arquiteturais (ADR)
 └─ src/
    ├─ main.tsx
    ├─ app/              interface React: telas, componentes, estilos e textos
@@ -110,7 +111,7 @@ O build (`dist/`) é totalmente estático e usa caminhos relativos, podendo ser 
 
 ## Estado atual do desenvolvimento
 
-**Fase: MVP jogável — jornada completa implementada (Etapa 4); refinamentos e validação final em andamento.**
+**Fase: MVP jogável concluído (Etapas 1–6), aguardando validação do PO.**
 
 Existe:
 - Estrutura do projeto, tooling (build, typecheck, lint, testes) e documentação.
@@ -123,7 +124,9 @@ Existe:
 - Transição "Pesquisa concluída!" sem consumir tempo: o cronômetro da apresentação só começa em "Continuar".
 - Apresentação cronometrada (mesmo cronômetro, alerta e tratamento de abas), com encerramento antecipado ou automático.
 - "Apresentação encerrada!" com "Concluir" e tela final com ilustração e somente "Jogar novamente" (volta à preparação com as escolhas mantidas, sem repetir tema na sessão) e "Voltar ao início".
+- Responsividade (desktop-first, tablet e mobile, cabeçalho fixo com o cronômetro), `prefers-reduced-motion`, foco gerenciado entre telas e testes da jornada completa.
+- Decisão de arquitetura do cronômetro e das fases registrada em [docs/adr/0001](docs/adr/0001-cronometro-por-prazo-e-maquina-de-fases.md).
 
 Não existe ainda: deploy. Fora do MVP por decisão do PO: curiosidade complementar e compartilhamento de resumo.
 
-Pendências dependentes do Product Owner: formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`); provedor de hospedagem; idioma(s) do jogo.
+Pendências dependentes do Product Owner: formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`); provedor de hospedagem; idioma(s) do jogo; aviso ao recarregar/fechar a página durante uma etapa (hoje a partida em andamento se perde, pois não há persistência).

@@ -140,16 +140,6 @@
   color: var(--color-ochre-deep);
 }
 
-/* ---------- Partida (provisória até a Etapa 3) ---------- */
-.match {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: var(--space-6);
-  max-width: 56rem;
-}
-
 /* ---------- Responsividade (desktop-first) ---------- */
 @media (max-width: 56rem) {
   .home {

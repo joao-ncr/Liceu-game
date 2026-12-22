@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { CATALOG } from '../content/catalog';
 import { FIXTURE } from '../test/fixtures';
 import { App } from './App';
 
@@ -163,5 +164,35 @@ describe('Encerramento', () => {
     reachFinal();
     click('Voltar ao início');
     expect(heading('Liceu')).toHaveFocus();
+  });
+});
+
+describe('Jornada completa', () => {
+  it('percorre a partida inteira com o catálogo real e encerramentos automáticos', () => {
+    render(<App random={() => 0.5} />);
+    click(/começar/i);
+    fireEvent.click(screen.getByRole('radio', { name: /médio/i }));
+    click(/iniciar jogo/i);
+
+    // Pesquisa: tema real de dificuldade média, 10 min, encerra sozinha.
+    const topicTitle = screen.getByRole('heading', { level: 1 }).textContent ?? '';
+    expect(CATALOG.topics.find((topic) => topic.title === topicTitle)?.difficulty).toBe('medium');
+    expect(timer()).toHaveTextContent(/10:00$/);
+    advance(10 * 60_000);
+
+    // Transição sem tempo correndo; apresentação de 4 min encerra sozinha.
+    expect(heading('Pesquisa concluída!')).toBeInTheDocument();
+    click(/continuar/i);
+    expect(timer()).toHaveTextContent(/4:00$/);
+    expect(screen.getByText(topicTitle)).toBeInTheDocument();
+    advance(4 * 60_000);
+
+    expect(heading('Apresentação encerrada!')).toBeInTheDocument();
+    click('Concluir');
+    expect(heading('Parabéns!')).toBeInTheDocument();
+    click('Voltar ao início');
+    expect(heading('Liceu')).toBeInTheDocument();
+    advance(60_000);
+    expect(vi.getTimerCount()).toBe(0);
   });
 });

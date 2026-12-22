@@ -63,6 +63,7 @@ UI (React, src/app)  ──usa──▶  Núcleo do jogo (TS puro, src/core)
 Cronômetro e fases (implementados; manter estas garantias ao estender):
 - `countdown.ts`: cronômetro baseado em **timestamp-alvo** (`deadline`); tempo restante sempre recalculado de `now`, nunca por contagem de ticks.
 - `match-phase.ts`: máquina de fases como reducer puro (pesquisa → pesquisa concluída → apresentação → apresentação concluída → finalizada); o tempo entra pelas ações. Toda transição parte só da fase de origem, então ações repetidas/atrasadas devolvem o **mesmo** estado (transição exatamente uma vez).
+- Detalhes e alternativas: `docs/adr/0001-cronometro-por-prazo-e-maquina-de-fases.md`.
 - `app/hooks/use-ticker.ts`: a UI só consulta o relógio (a cada 250 ms e imediatamente em `visibilitychange`/`pageshow`, pois abas ocultas estrangulam `setInterval`); o relógio é injetável (`App` prop `clock`).
 
 ## 6. Estrutura de diretórios
@@ -71,6 +72,7 @@ Cronômetro e fases (implementados; manter estas garantias ao estender):
 /
 ├─ CLAUDE.md  README.md  package.json  tsconfig.json  vite.config.ts
 ├─ eslint.config.js  .editorconfig  .gitignore  index.html
+├─ docs/adr/             decisões arquiteturais (ADR)
 └─ src/
    ├─ main.tsx            entrada React
    ├─ app/                UI: App.tsx, screens/, components/, hooks/, styles/, copy.ts, links.ts, selection.ts
@@ -127,7 +129,7 @@ Testes ficam ao lado do código (`x.ts` ↔ `x.test.ts`). Criar subpastas apenas
 ## 12. Documentação
 
 - Manter `README.md` e este arquivo **sincronizados com o código** no mesmo commit da mudança. Não documentar como pronto o que não existe.
-- Decisões arquiteturais relevantes: registrar em `docs/adr/NNNN-titulo.md` (contexto, decisão, alternativas, consequências) — criar a pasta quando houver a primeira ADR.
+- Decisões arquiteturais relevantes: registrar em `docs/adr/NNNN-titulo.md` (contexto, decisão, alternativas, consequências). Existentes: `0001` cronômetro por prazo final e máquina de fases pura.
 - Ao concluir uma funcionalidade: atualizar "Estado atual" do README e remover pendências resolvidas.
 - Comentários explicam o "porquê", não o "o quê".
 
