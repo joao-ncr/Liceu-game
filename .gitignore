@@ -13,3 +13,7 @@ npm-debug.log*
 *.tsbuildinfo
 .idea/
 .vscode/
+
+# Claude Code - arquivos e configurações locais
+.claude/
+CLAUDE.local.md
