@@ -1,0 +1,63 @@
+{
+  "categories": {
+    "ciencias": "Sciences",
+    "tecnologia": "Technology",
+    "humanidades": "Humanities",
+    "artes-e-cultura": "Arts and Culture",
+    "sociedade": "Society"
+  },
+  "subcategories": {
+    "matematica": "Mathematics",
+    "fisica": "Physics",
+    "computacao": "Computing",
+    "engenharia": "Engineering",
+    "filosofia": "Philosophy",
+    "historia": "History",
+    "cinema": "Film",
+    "arquitetura": "Architecture",
+    "economia": "Economics",
+    "politica": "Politics"
+  },
+  "topics": {
+    "MAT-001": {
+      "title": "Monty Hall problem",
+      "guidance": "Investigate the three-door scenario, the decision to switch doors or not, and how the probability changes after an empty door is revealed."
+    },
+    "FIS-003": {
+      "title": "Twin paradox",
+      "guidance": "Investigate how special relativity predicts differences in the aging of two observers and what role acceleration plays in this scenario."
+    },
+    "COM-005": {
+      "title": "P versus NP problem",
+      "guidance": "Investigate the meaning of the P and NP classes, the difference between finding and verifying solutions, and the consequences if the two classes turned out to be equal."
+    },
+    "ENG-001": {
+      "title": "How does GPS work?",
+      "guidance": "Investigate how satellites, signals and clock synchronization make it possible to determine a device's position on Earth."
+    },
+    "FIL-002": {
+      "title": "Ship of Theseus",
+      "guidance": "Investigate the philosophical problem of an object's identity when its parts are replaced over time."
+    },
+    "HIS-004": {
+      "title": "Haitian Revolution",
+      "guidance": "Investigate the revolt of enslaved people, Haiti's independence process and the event's impact on the history of slavery and colonialism."
+    },
+    "CIN-004": {
+      "title": "How does film build suspense?",
+      "guidance": "Investigate how editing, framing, sound, lighting and control of information are used to build suspense."
+    },
+    "ARQ-005": {
+      "title": "Architecture of Antoni Gaudí",
+      "guidance": "Investigate how geometry, natural forms and structural experimentation appear in Antoni Gaudí's works, and their relationship with modern architecture."
+    },
+    "ECO-003": {
+      "title": "Tragedy of the commons",
+      "guidance": "Investigate why shared resources can be overexploited and how institutions, incentives and forms of cooperation can address this problem."
+    },
+    "POL-001": {
+      "title": "What is democracy?",
+      "guidance": "Investigate the origins of democracy, its fundamental characteristics and the differences between direct and representative forms of political participation."
+    }
+  }
+}

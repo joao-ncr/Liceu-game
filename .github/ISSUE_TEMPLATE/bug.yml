@@ -1,0 +1,59 @@
+name: Relato de bug
+description: Algo no jogo não funciona como esperado.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por relatar! Antes de enviar, confira se já não existe uma issue igual.
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o problema com objetividade.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Escolha a dificuldade "Médio"
+        2. Clique em "Iniciar jogo"
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava?
+    validations:
+      required: true
+  - type: dropdown
+    id: etapa
+    attributes:
+      label: Em que etapa?
+      options:
+        - Início
+        - Escolha da dificuldade / filtros
+        - Pesquisa
+        - Transição para a apresentação
+        - Apresentação
+        - Encerramento / tela final
+        - Regras
+        - Outra
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Navegador, sistema e dispositivo
+      placeholder: "Ex.: Chrome 131 no Android 14 (celular)"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Capturas de tela ou informações adicionais
+      description: Não inclua dados pessoais.

@@ -20,21 +20,23 @@ Cada partida tem três etapas:
 | Médio | 10 min | 4 min |
 | Difícil | 10 min | 4 min |
 
-Não há pontuação, ranking nem avaliação da apresentação. Cada partida é independente (sem contas ou histórico).
+Não há pontuação, ranking nem avaliação da apresentação. Cada partida é independente (sem contas ou histórico); o navegador guarda apenas o idioma escolhido.
 
-## Funcionalidades previstas
+## Funcionalidades
 
-> Ver [Estado atual](#estado-atual-do-desenvolvimento) para o que já existe.
+> Detalhes em [Estado atual](#estado-atual-do-desenvolvimento).
 
-- Seleção de dificuldade e categorias/subcategorias e sorteio de tema com direcionamento investigativo *(motor implementado; interface ainda mínima)*.
-- Cronômetros de pesquisa e apresentação com avanço manual, transição automática ao fim do tempo e contagem imune a atrasos da interface.
-- Tela de encerramento: curiosidade complementar, nova partida e compartilhamento de resumo (detalhes a definir).
+- Seleção de dificuldade e, opcionalmente, de categorias/subcategorias; sorteio de tema com direcionamento investigativo.
+- Aviso do navegador ao tentar fechar ou recarregar a página durante a pesquisa ou a apresentação.
+- Cronômetros de pesquisa e apresentação sem pausa, com encerramento antecipado, transição automática ao fim do tempo, alerta visual no último minuto e contagem imune a atrasos da interface e à troca de abas.
+- Encerramento com "Jogar novamente" e "Voltar ao início". *Previstas para depois do MVP, a especificar pelo PO:* curiosidade complementar e compartilhamento de resumo.
 - Categorias e assuntos extensíveis por dados, sem alterar a lógica do jogo.
-- Interface personalizada e responsiva (desktop e mobile).
+- Interface com identidade própria e responsiva (desktop e mobile).
+- Interface e catálogo em português e inglês, com seletor de idioma em todas as telas e preferência lembrada no navegador (temas ainda não traduzidos aparecem em português, sinalizados).
 
 ## Stack tecnológica
 
-Vite · React · TypeScript (strict) · Zod · Vitest + Testing Library · ESLint. Versões em [package.json](package.json). Justificativas e alternativas descartadas em [CLAUDE.md](CLAUDE.md#4-stack-e-justificativa).
+Vite · React · TypeScript (strict) · Zod · Vitest + Testing Library · ESLint. Fontes Source Serif 4 e Inter auto-hospedadas (`@fontsource-variable`, licença OFL-1.1, apenas subconjunto latin; sem CDN). Versões em [package.json](package.json). Justificativas e alternativas descartadas em [CLAUDE.md](CLAUDE.md#4-stack-e-justificativa).
 
 ## Arquitetura em alto nível
 
@@ -48,20 +50,24 @@ Aplicação estática (sem backend). Três camadas com dependência em um só se
 
 ```
 ├─ CLAUDE.md            governança técnica (sessões do Claude Code)
-├─ README.md
+├─ README.md  CONTRIBUTING.md  CODE_OF_CONDUCT.md
+├─ .github/           modelos de issue/PR e workflows (CI e deploy)
 ├─ package.json  tsconfig.json  vite.config.ts  eslint.config.js
 ├─ index.html
+├─ public/            arquivos estáticos copiados como estão (favicon)
+├─ docs/adr/          decisões arquiteturais (ADR)
+├─ docs/conteudo.md   guia de contribuição de conteúdo
 └─ src/
    ├─ main.tsx
-   ├─ app/              UI mínima de validação do motor de temas
-   ├─ core/             dificuldades (durações aprovadas), filtragem e sorteio de temas + testes
-   ├─ content/          schema, validação, catálogo validado e data/content.json (50 temas)
+   ├─ app/              interface React: telas, componentes, estilos e textos por idioma (i18n/)
+   ├─ core/             dificuldades, filtragem e sorteio, preparação da partida, cronômetro e fases + testes
+   ├─ content/          schema, validação, catálogo validado, data/content.json (50 temas) e data/translations/
    └─ test/setup.ts
 ```
 
 ## Pré-requisitos
 
-- Node.js 20 ou superior (desenvolvido com Node 24) e npm.
+- Node.js 22 ou superior (desenvolvido com Node 24) e npm.
 - Git (opcional, para contribuir).
 
 ## Instalação
@@ -82,10 +88,17 @@ npm run preview   # serve o build localmente
 
 ```bash
 npm test          # testes (Vitest)
+npm run validate:content # só a validação do catálogo real
 npm run typecheck # checagem de tipos
 npm run lint      # ESLint
 npm run check     # typecheck + lint + testes
 ```
+
+Integração contínua: o workflow [CI](.github/workflows/ci.yml) roda em todo Pull Request e em pushes para `main` e `feat/**`, com instalação reproduzível (`npm ci`, Node da versão em `.nvmrc`), TypeScript, lint, validação do catálogo, testes e build de produção.
+
+## Como contribuir
+
+Contribuições de conteúdo (novos temas, revisões e traduções) são a prioridade do projeto e não exigem experiência com programação. Leia o [guia de contribuição](CONTRIBUTING.md), o [guia de conteúdo](docs/conteudo.md) e o [Código de Conduta](CODE_OF_CONDUCT.md). Ideias de tema podem ser enviadas pelo formulário **Sugestão de tema** em Issues.
 
 ## Catálogo de temas
 
@@ -104,21 +117,49 @@ Os temas ficam em [src/content/data/content.json](src/content/data/content.json)
 
 `difficulty` aceita `easy`, `medium` ou `hard`. Nova categoria ou subcategoria: acrescente em `categories` com `id` em kebab-case. Rode `npm test`: a validação acusa ids repetidos ou fora do padrão, campos ausentes ou desconhecidos e referências inválidas. O teste de distribuição editorial (50 temas, 2 fáceis/2 médios/1 difícil por subcategoria) precisa ser atualizado junto quando o PO aprovar uma ampliação.
 
-## Publicação gratuita (prevista)
+## Publicação (GitHub Pages)
 
-O build (`dist/`) é totalmente estático e usa caminhos relativos, podendo ser publicado em hospedagens estáticas gratuitas (por exemplo GitHub Pages, Cloudflare Pages ou Netlify). A escolha do provedor e o pipeline de deploy **ainda não foram definidos nem configurados**; as condições dos planos gratuitos devem ser confirmadas na documentação do provedor no momento da publicação.
+Endereço previsto: **https://joao-ncr.github.io/Liceu-game/** (HTTPS automático do GitHub Pages).
+
+- O workflow [Deploy](.github/workflows/deploy.yml) roda a cada push em `main` (ou manualmente em Actions → Deploy → Run workflow): `npm ci` → `npm run check` → `npm run build` → publicação de `dist/`. Nada é publicado se a verificação falhar.
+- O build usa caminhos relativos (`base: './'` em [vite.config.ts](vite.config.ts)): funciona em `/Liceu-game/` e também num domínio próprio, sem reconfigurar. Fontes, favicon e scripts são servidos do próprio site (sem CDN).
+- O jogo é uma página única, sem rotas: não precisa de `404.html` nem de redirecionamentos.
+- Sem custo e sem contas novas: usa o GitHub Pages de repositório público e o GitHub Actions.
+
+**Ativação (manual, uma única vez, feita pelo dono do repositório):**
+
+1. No GitHub, abra o repositório → **Settings** → **Pages**.
+2. Em **Build and deployment** → **Source**, escolha **GitHub Actions**.
+3. Leve o código para `main` (por Pull Request de `feat/mvp-jogavel` para `main`). O push em `main` dispara o deploy; o endereço aparece em **Settings → Pages** e no resumo da execução em **Actions**.
+Se o código chegar a `main` antes do passo 2, o deploy falha na etapa `configure-pages` (Pages ainda desativado): depois de ativar, abra **Actions → Deploy (GitHub Pages)** e use **Re-run all jobs** (ou **Run workflow**).
+
+4. Opcional: em **Settings → Pages**, confirme **Enforce HTTPS** (já ativo por padrão em `github.io`).
+
+Para publicar a partir de outra branch sem passar por `main`, é preciso liberá-la em **Settings → Environments → github-pages → Deployment branches** e disparar o workflow manualmente.
 
 ## Estado atual do desenvolvimento
 
-**Fase: motor de temas concluído, aguardando validação do PO.**
+**Fase: Open Source — MVP concluído; governança, CI e internacionalização em andamento.**
 
 Existe:
 - Estrutura do projeto, tooling (build, typecheck, lint, testes) e documentação.
 - Configuração aprovada das durações por dificuldade (`src/core/difficulty.ts`).
 - Catálogo editorial aprovado (5 categorias, 10 subcategorias, 50 temas) com schema e validação de integridade (`src/content`).
 - Motor de filtragem e sorteio (`src/core/topic-draw.ts`): dificuldade obrigatória, categorias/subcategorias por união (nenhuma marcada = todas), sem repetição na sessão até esgotar os elegíveis, tratamento explícito de ausência de temas.
-- UI mínima para validar o motor (não é a interface do jogo).
+- Identidade visual "Biblioteca Clássica Contemporânea": tokens, fontes auto-hospedadas e componentes base.
+- Home (ilustração editorial em SVG, regras em painel interno, links para GitHub e LinkedIn) e preparação da partida (cartões de dificuldade, filtros de categoria/subcategoria recolhidos, sorteio via `prepareMatch`, aviso de ausência de temas).
+- Tela de pesquisa: tema em destaque, cronômetro regressivo por prazo final (sem deriva, correto ao alternar abas), barra de progresso, alerta visual e anúncio único no último minuto, tempo restante no título da aba, encerramento antecipado e automático (exatamente uma vez).
+- Transição "Pesquisa concluída!" sem consumir tempo: o cronômetro da apresentação só começa em "Continuar".
+- Apresentação cronometrada (mesmo cronômetro, alerta e tratamento de abas), com encerramento antecipado ou automático.
+- "Apresentação encerrada!" com "Concluir" e tela final com ilustração e somente "Jogar novamente" (volta à preparação com as escolhas mantidas, sem repetir tema na sessão) e "Voltar ao início".
+- Responsividade (desktop-first, tablet e mobile, cabeçalho fixo com o cronômetro), `prefers-reduced-motion`, foco gerenciado entre telas e testes da jornada completa.
+- Decisão de arquitetura do cronômetro e das fases registrada em [docs/adr/0001](docs/adr/0001-cronometro-por-prazo-e-maquina-de-fases.md).
+- Governança para contribuições (CONTRIBUTING, Código de Conduta, modelos de issue/PR, guia de conteúdo) e CI no GitHub Actions.
+- Workflow de deploy no GitHub Pages (build verificado + publicação de `dist/`), validado localmente servindo o build em `/Liceu-game/`.
+- Interface em português e inglês ([ADR 0002](docs/adr/0002-internacionalizacao.md)): textos por idioma em `src/app/i18n/`, seletor acessível no cabeçalho, atributo `lang` do documento atualizado, preferência salva (`localStorage`, só o idioma) e fallback para português. Trocar o idioma durante a partida não afeta tema nem cronômetro.
+- Aviso de saída: durante pesquisa e apresentação, o navegador pede confirmação antes de fechar ou recarregar (`beforeunload`; mensagem padrão do navegador, pouco confiável em iOS/Safari móvel). Inativo nas demais telas.
+- Catálogo bilíngue: traduções por id em `src/content/data/translations/en.json`, validadas contra o catálogo, sem duplicar ids. Inglês cobre todas as categorias/subcategorias e uma amostra de 10 temas (um por subcategoria, nas três dificuldades); os outros 40 temas aparecem em português com aviso, aguardando tradução revisada.
 
-Não existe ainda: fluxo de partida, cronômetros, tela de encerramento, identidade visual, deploy.
+Não existe ainda: site publicado (o workflow de deploy está pronto; falta a ativação manual do GitHub Pages e o código chegar a `main`). Fora do MVP por decisão do PO: curiosidade complementar e compartilhamento de resumo.
 
-Pendências dependentes do Product Owner: formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; identidade visual (e confirmação de "Liceu" como nome definitivo); provedor de hospedagem; idioma(s) do jogo.
+Pendências dependentes do Product Owner: ativação do GitHub Pages e merge de `feat/mvp-jogavel` em `main` (veja Publicação); revisão da tradução para o inglês (interface e amostra de temas) e tradução dos 40 temas restantes; licença do projeto (sem ela, contribuições externas não são incorporadas); canal de contato para o Código de Conduta (provisoriamente o LinkedIn do mantenedor); formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`).

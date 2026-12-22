@@ -1,0 +1,39 @@
+name: Sugestão de melhoria
+description: Ideia para o jogo, a interface, a acessibilidade ou a documentação.
+title: "[Sugestão] "
+labels: ["sugestão"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sugestões que alteram regras do jogo (durações, sorteio, etapas, pontuação, contas, dados) são decisões de produto do mantenedor: descreva o problema que a ideia resolve. Para propor um tema, use o modelo **Sugestão de tema**.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Que problema ou necessidade a sugestão resolve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+      description: Como você imagina a solução?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - Interface e experiência
+        - Acessibilidade
+        - Idiomas e traduções
+        - Documentação
+        - Motor do jogo (exige justificativa técnica)
+        - Outra
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas

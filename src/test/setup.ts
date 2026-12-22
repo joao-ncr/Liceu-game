@@ -4,4 +4,7 @@ import { afterEach } from 'vitest';
 
 afterEach(() => {
   cleanup();
+  // Cada teste começa sem preferência de idioma salva e com o idioma padrão do documento.
+  localStorage.clear();
+  document.documentElement.lang = 'pt-BR';
 });

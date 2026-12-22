@@ -22,15 +22,17 @@ Jogo web individual de aprendizado espontâneo: o jogador escolhe uma dificuldad
 
 4. Complexidade do assunto compatível com a dificuldade, atribuída editorialmente como atributo fixo do tema (nunca inferida por IA ou calculada). Fácil: conceito acessível, explicável com exemplos. Médio: conectar conceitos, mecanismos ou comparar perspectivas. Difícil: questão específica, implicações ou controvérsias, sem exigir conhecimento especializado inacessível.
 5. Categorias, subcategorias e temas são definidos pelo PO (catálogo editorial aprovado em `src/content/data/content.json`: 5 categorias × 2 subcategorias, 50 temas; cada subcategoria com 2 fáceis, 2 médios e 1 difícil). **Nunca inventar, reescrever ou acrescentar temas sem autorização.** Deve ser possível cadastrar/editar/ampliar conteúdo sem alterar a lógica central.
-6. Cronômetros: avanço manual para a próxima etapa; transição automática ao zerar; tempo restante claro; sem deriva por atrasos/re-renders da UI; comportamento consistente durante a interação.
-7. Encerramento oferece: curiosidade complementar do assunto, nova partida, compartilhar resumo da partida. Detalhes serão especificados depois.
+6. Cronômetros: contagem regressiva com barra de progresso discreta; sem pausa e sem som; avanço manual discreto ("Encerrar pesquisa"/"Encerrar apresentação") e transição automática ao zerar; alerta apenas visual no último minuto (cor ocre escuro + um único anúncio acessível); sem deriva por atrasos/re-renders da UI; continua correto ao alternar abas. Ao fim da pesquisa há uma tela de transição: o cronômetro da apresentação só começa quando o jogador clica em "Continuar" (decisões D1, D2 e D4 do PO).
+7. Encerramento (MVP): tela de conclusão da apresentação com "Concluir", seguida da tela final com ilustração e **somente** "Jogar novamente" e "Voltar ao início" (decisão D3). Curiosidade complementar e compartilhamento de resumo ficam fora do MVP até nova especificação do PO.
 8. Sem pontuação, ranking ou avaliação da apresentação.
 9. MVP sem contas, autenticação, banco de dados ou histórico persistente. Cada partida é independente.
 10. Filtragem e sorteio (`src/core/topic-draw.ts`): dificuldade sempre obrigatória; nenhuma categoria marcada = todas; categoria principal inclui suas subcategorias; subcategoria restringe; seleções combinam por união, sem duplicar temas; sorteio só entre elegíveis, sem repetir na sessão até esgotá-los (depois, novo ciclo); sem elegíveis, resultado explícito `no-eligible-topics` (nunca tema fora do filtro).
+11. Idiomas (fase Open Source, aprovado pelo PO): interface e catálogo em português (`pt-BR`, idioma de origem e fallback) e inglês (`en`); tema sem tradução aparece em português, sinalizado; com seletor acessível no cabeçalho de todas as telas. A troca só altera textos, nunca a partida em andamento. A única preferência persistida é o idioma (`localStorage`, chave `liceu:locale`); valor ausente, inválido ou armazenamento indisponível → português.
+12. Aviso de saída (aprovado pelo PO): durante pesquisa e apresentação, fechar ou recarregar a página pede confirmação do navegador (`beforeunload`, mensagem genérica do navegador); inativo em todas as outras telas. Sem persistência da partida; não interfere nos cronômetros.
 
 ## 3. Restrições de escopo (NÃO implementar sem aprovação explícita do PO)
 
-Interface visual definitiva, fluxo completo de partida, máquina de fases/cronômetros, curiosidades, compartilhamento, banco de dados, autenticação, usuários, histórico, pontuação, rankings, backend, analytics, serviços pagos, qualquer funcionalidade não listada na seção 2. Se uma tarefa exigir decisão de produto ausente, **pergunte ao PO** em vez de assumir; registre a pendência no README (seção "Estado atual").
+Curiosidades, compartilhamento, banco de dados, autenticação, usuários, histórico, pontuação, rankings, backend, analytics, serviços pagos, qualquer funcionalidade não listada na seção 2. Se uma tarefa exigir decisão de produto ausente, **pergunte ao PO** em vez de assumir; registre a pendência no README (seção "Estado atual").
 
 ## 4. Stack e justificativa
 
@@ -45,7 +47,7 @@ Interface visual definitiva, fluxo completo de partida, máquina de fases/cronô
 
 Alternativas descartadas: Svelte/Solid (bundle menor, mas ecossistema de testes/contribuidores menor — sem ganho que justifique), JS puro (estado de fases/timers fica frágil sem tipagem e componentização), Next/Astro/SSR (complexidade e risco de exigir servidor sem necessidade: não há SEO nem conteúdo dinâmico no servidor). Revisar se surgir necessidade de backend (ex.: compartilhamento com link persistente) — via ADR.
 
-Estilo: CSS próprio com variáveis (tokens) em `src/app/`; sem framework de UI. Identidade visual ainda não definida pelo PO.
+Estilo: CSS próprio com variáveis (tokens) em `src/app/styles/`; sem framework de UI. Identidade aprovada pelo PO: "Biblioteca Clássica Contemporânea" (creme/areia, verde-musgo principal, carvão, ocre discreto; serifada nos títulos e sans-serif na interface; ilustrações editoriais em SVG próprio apenas na home e na tela final; símbolos minimalistas nas telas funcionais). Fontes Source Serif 4 e Inter auto-hospedadas via `@fontsource-variable` (OFL-1.1), declarando só o subconjunto latin em `src/app/styles/fonts.css` — sem CDN.
 
 ## 5. Arquitetura
 
@@ -55,22 +57,32 @@ UI (React, src/app)  ──usa──▶  Núcleo do jogo (TS puro, src/core)
         └──────usa──▶  Conteúdo (src/content: schema + validação + dados JSON)
 ```
 
-- **`src/core`**: regras do jogo em TypeScript puro, **sem importar React/DOM**. Relógio, aleatoriedade e armazenamento entram por parâmetro (injeção) para tornar testes determinísticos. Atualmente: configuração de dificuldades (`difficulty.ts`) e filtragem/sorteio de temas (`topic-draw.ts`, com `random` injetável).
-- **`src/content`**: catálogo. `schema.ts` (Zod), `validate.ts` (schema + integridade referencial), `catalog.ts` (`CATALOG`: catálogo validado na carga), `data/content.json` (dados editoriais).
-- **`src/app`**: componentes React e estilos. Sem regra de negócio; apenas apresenta estado e dispara ações do núcleo.
+- **`src/core`**: regras do jogo em TypeScript puro, **sem importar React/DOM**. Relógio, aleatoriedade e armazenamento entram por parâmetro (injeção) para tornar testes determinísticos. Atualmente: configuração de dificuldades (`difficulty.ts`), filtragem/sorteio de temas (`topic-draw.ts`, com `random` injetável) preparação da partida (`match.ts`: `prepareMatch` compõe o sorteio com as durações aprovadas), cronômetro (`countdown.ts`) e máquina de fases (`match-phase.ts`).
+- **`src/content`**: catálogo. `schema.ts` (Zod), `validate.ts` (schema + integridade referencial), `catalog.ts` (`CATALOG` e `TRANSLATIONS`, validados na carga), `data/content.json` (dados editoriais em pt-BR), `data/translations/<idioma>.json` (traduções por id), `locale.ts` (idiomas suportados) e `localize.ts` (`createCatalogView`: textos no idioma pedido com fallback para o português).
+- **`src/app`**: componentes React e estilos. Sem regra de negócio; apenas apresenta estado e dispara ações do núcleo. `App.tsx` orquestra telas e estado da sessão em memória; `screens/` (uma tela por etapa), `components/` (peças reutilizáveis e `illustrations/`), `hooks/`, `styles/` (fontes → tokens → base → componentes → telas), `i18n/` (textos por idioma em `pt-BR.ts`/`en.ts`, contexto `useI18n` e preferência salva), `links.ts` (links externos) e `selection.ts` (seleção da preparação → `TopicFilter`, sem reinterpretar regras).
 - Dependência permitida: `app → core`, `app → content`, `content → core` (apenas tipos/constantes). **Proibido** `core → app`.
 
-Diretrizes para as próximas peças (ainda NÃO implementadas): máquina de fases como função pura/reducer em `core`; cronômetro baseado em **timestamp-alvo** (deadline via relógio injetável), nunca em contagem de ticks, e a UI apenas consulta o tempo restante periodicamente.
+Cronômetro e fases (implementados; manter estas garantias ao estender):
+- `countdown.ts`: cronômetro baseado em **timestamp-alvo** (`deadline`); tempo restante sempre recalculado de `now`, nunca por contagem de ticks.
+- `match-phase.ts`: máquina de fases como reducer puro (pesquisa → pesquisa concluída → apresentação → apresentação concluída → finalizada); o tempo entra pelas ações. Toda transição parte só da fase de origem, então ações repetidas/atrasadas devolvem o **mesmo** estado (transição exatamente uma vez).
+- Detalhes e alternativas: `docs/adr/0001-cronometro-por-prazo-e-maquina-de-fases.md`.
+- `app/hooks/use-leave-guard.ts`: registra `beforeunload` só enquanto há cronômetro em andamento (mesma condição do ticker); limites dos navegadores documentados no hook.
+- `app/hooks/use-ticker.ts`: a UI só consulta o relógio (a cada 250 ms e imediatamente em `visibilitychange`/`pageshow`, pois abas ocultas estrangulam `setInterval`); o relógio é injetável (`App` prop `clock`).
 
 ## 6. Estrutura de diretórios
 
 ```
 /
-├─ CLAUDE.md  README.md  package.json  tsconfig.json  vite.config.ts
+├─ CLAUDE.md  README.md  CONTRIBUTING.md  CODE_OF_CONDUCT.md
+├─ package.json  tsconfig.json  vite.config.ts
 ├─ eslint.config.js  .editorconfig  .gitignore  index.html
+├─ public/               estáticos servidos como estão (favicon.svg)
+├─ .github/              modelos de issue/PR (e workflows de CI/deploy)
+├─ docs/adr/             decisões arquiteturais (ADR)
+├─ docs/conteudo.md      guia de contribuição de conteúdo (manter alinhado a schema/validação)
 └─ src/
    ├─ main.tsx            entrada React
-   ├─ app/                UI (App.tsx, styles.css, componentes futuros)
+   ├─ app/                UI: App.tsx, screens/, components/, hooks/, styles/, i18n/, links.ts, selection.ts
    ├─ core/               regras puras do jogo (+ *.test.ts ao lado)
    ├─ content/            schema, validação e data/content.json
    └─ test/setup.ts       configuração global dos testes
@@ -82,7 +94,7 @@ Testes ficam ao lado do código (`x.ts` ↔ `x.test.ts`). Criar subpastas apenas
 
 - TypeScript `strict` + `noUncheckedIndexedAccess`. Proibido `any` e `@ts-ignore` sem justificativa em comentário.
 - Arquivos `kebab-case` ou nome do componente em `PascalCase.tsx`; funções/variáveis `camelCase`; tipos/componentes `PascalCase`; constantes globais `UPPER_SNAKE_CASE`; ids de categorias/subcategorias `kebab-case` minúsculo; ids de temas no padrão editorial `AAA-000` (ex.: `MAT-001`), estáveis.
-- Identificadores de código em inglês; textos exibidos ao usuário e documentação em português (pt-BR). Textos de UI não devem ficar espalhados: centralizar quando houver mais de uma tela.
+- Identificadores de código em inglês; textos exibidos ao usuário têm o português (pt-BR) como origem; documentação em português. Textos de UI nunca ficam nos componentes: ficam em `src/app/i18n/<idioma>.ts`. Todo texto novo entra em todos os idiomas (o tipo `Messages` exige; `messages.test.ts` acusa chave faltante ou vazia).
 - Funções pequenas, uma responsabilidade, preferir funções puras e imutabilidade. Erros explícitos (classes de erro/Result); nunca engolir exceções nem retornar valor padrão enganoso.
 - Componentes React: funcionais, hooks, lógica não trivial extraída para `core` ou hooks dedicados.
 - Acessibilidade: HTML semântico, foco visível, contraste adequado, `aria-live` apropriado para o cronômetro (sem anunciar cada segundo), respeitar `prefers-reduced-motion`.
@@ -92,6 +104,8 @@ Testes ficam ao lado do código (`x.ts` ↔ `x.test.ts`). Criar subpastas apenas
 ## 8. Testes e qualidade
 
 - Comando único de verificação: `npm run check` (typecheck + lint + testes). Deve passar antes de concluir qualquer tarefa; `npm run build` também quando tocar build/config.
+- Deploy (`.github/workflows/deploy.yml`): GitHub Pages a partir de `main` (push ou manual), sempre após `npm run check` + build; artefato `dist/`. Manter `base: './'` no Vite (funciona em `/Liceu-game/` e em domínio próprio). Ativação do Pages e merges em `main` são decisões do PO.
+- CI (`.github/workflows/ci.yml`): `npm ci` → typecheck → lint → `validate:content` → testes → build, em PRs e pushes para `main`/`feat/**`. Versão do Node em `.nvmrc`. Manter o workflow usando apenas os scripts do `package.json`.
 - Pirâmide: maioria unitário em `core`/`content`; testes de componente (Testing Library) para fluxos de UI; sem E2E até haver fluxo completo.
 - Tempo: usar `vi.useFakeTimers()` e relógio injetável. **Proibido** `sleep`/timeouts reais em testes.
 - Aleatoriedade: injetar `random`; nunca depender de sorteio real em asserts.
@@ -102,8 +116,9 @@ Testes ficam ao lado do código (`x.ts` ↔ `x.test.ts`). Criar subpastas apenas
 ## 9. Dados (conteúdo)
 
 - Modelo: `categories[{id, name, subcategories[{id, name}]}]` e `topics[{id, title, guidance, categoryId, subcategoryId, difficulty}]`. `guidance` é o direcionamento investigativo (orienta, não entrega resposta). Objetos estritos (campo desconhecido é erro). Novos campos (ex.: curiosidade) só com especificação do PO; ao adicionar, atualizar schema, validação, testes e esta seção.
+- Traduções: `data/translations/<idioma>.json` com `categories{id: nome}`, `subcategories{id: nome}` e `topics{id: {title, guidance}}`. Só textos; estrutura, ids e dificuldade vêm do `content.json`. `validateTranslation` rejeita id inexistente, texto vazio e campo desconhecido; cobertura parcial é permitida (fallback para português, marcado com `lang`). Categorias/subcategorias traduzidas por completo (teste). Tradução de tema só com revisão humana; nunca inventar tradução não verificada.
 - Regras de integridade (em `validate.ts`): ids únicos (categorias, subcategorias e temas) e no padrão, textos não vazios, dificuldade válida, categoria e subcategoria existentes e subcategoria pertencente à categoria do tema.
-- A distribuição editorial aprovada é verificada em `validate.test.ts` (não em `validate.ts`); ampliar o catálogo exige atualizar esse teste com aprovação do PO.
+- A distribuição editorial aprovada e a convenção de um prefixo de id por subcategoria são verificadas em `validate.test.ts` (não em `validate.ts`); ampliar o catálogo exige atualizar esse teste com aprovação do PO.
 - Nunca inventar conteúdo para "preencher". Não remover/alterar silenciosamente itens existentes; mudanças de conteúdo são revisáveis em diff.
 - Conteúdo é público (vai no bundle): não colocar nada sensível.
 
@@ -112,7 +127,7 @@ Testes ficam ao lado do código (`x.ts` ↔ `x.test.ts`). Criar subpastas apenas
 - App estático sem backend: sem segredos. **Nunca** commitar `.env`, chaves ou tokens; não usar `VITE_*` para dados sensíveis (vão ao bundle).
 - Sem `dangerouslySetInnerHTML`, `eval` ou injeção de HTML a partir de dados; renderizar texto via React. Se o compartilhamento exigir URL/Web Share, validar e codificar toda entrada.
 - Validar toda entrada externa (conteúdo, parâmetros de URL, se existirem) com Zod antes de usar.
-- Não coletar dados pessoais nem adicionar analytics/terceiros sem aprovação (LGPD). Sem cookies/armazenamento persistente no MVP.
+- Não coletar dados pessoais nem adicionar analytics/terceiros sem aprovação (LGPD). Sem cookies; o único armazenamento persistente é a preferência de idioma (regra 11), nunca dados da partida ou pessoais.
 - Rodar `npm audit` ao adicionar/atualizar dependências e tratar achados relevantes.
 
 ## 11. Dependências
@@ -124,9 +139,10 @@ Testes ficam ao lado do código (`x.ts` ↔ `x.test.ts`). Criar subpastas apenas
 ## 12. Documentação
 
 - Manter `README.md` e este arquivo **sincronizados com o código** no mesmo commit da mudança. Não documentar como pronto o que não existe.
-- Decisões arquiteturais relevantes: registrar em `docs/adr/NNNN-titulo.md` (contexto, decisão, alternativas, consequências) — criar a pasta quando houver a primeira ADR.
+- Decisões arquiteturais relevantes: registrar em `docs/adr/NNNN-titulo.md` (contexto, decisão, alternativas, consequências). Existentes: `0001` cronômetro por prazo final e máquina de fases pura; `0002` internacionalização.
 - Ao concluir uma funcionalidade: atualizar "Estado atual" do README e remover pendências resolvidas.
 - Comentários explicam o "porquê", não o "o quê".
+- Contribuição externa: `CONTRIBUTING.md` (prioridades: conteúdo primeiro; motor do jogo só com justificativa técnica e revisão), `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1, pt-BR), `docs/conteudo.md` e modelos em `.github/`. Ao mudar schema, validação, IDs ou scripts, atualizar esses guias no mesmo commit. Licença: pendente de decisão do PO (não criar `LICENSE` sem aprovação).
 
 ## 13. Mudanças arquiteturais
 
