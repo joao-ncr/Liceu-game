@@ -75,6 +75,7 @@ Campos desconhecidos são rejeitados (protege contra erros de digitação). Novo
 1. Acrescente a categoria em `categories` com `id`, `name` e ao menos uma subcategoria.
 2. Para uma subcategoria em categoria existente, acrescente-a em `subcategories` dessa categoria.
 3. Novas categorias e subcategorias alteram a taxonomia aprovada: **abra uma issue antes** para combinar com o mantenedor.
+4. Inclua o nome traduzido no arquivo de tradução de cada idioma (veja [Traduções](#traduções)); o teste exige todas as categorias e subcategorias traduzidas.
 
 ## Regras de qualidade do texto
 
@@ -95,6 +96,31 @@ Campos desconhecidos são rejeitados (protege contra erros de digitação). Novo
 
 **Também não aceitamos:** textos copiados de outras fontes, conteúdo ofensivo ou com dados pessoais, temas que dependam de notícias do momento e textos gerados automaticamente sem revisão humana dos fatos.
 
+## Traduções
+
+O português é o idioma de origem. Cada outro idioma tem um arquivo em `src/content/data/translations/` (hoje: [`en.json`](../src/content/data/translations/en.json)) que **sobrepõe textos por ID**, sem repetir a estrutura do catálogo:
+
+```json
+{
+  "categories": { "ciencias": "Sciences" },
+  "subcategories": { "matematica": "Mathematics" },
+  "topics": {
+    "MAT-001": {
+      "title": "Monty Hall problem",
+      "guidance": "Investigate the three-door scenario, ..."
+    }
+  }
+}
+```
+
+- Só se traduzem textos (`name`, `title`, `guidance`). IDs, categoria, subcategoria e dificuldade vêm sempre do `content.json`, então filtros e sorteio são idênticos em todos os idiomas.
+- Tema sem tradução aparece em português, marcado com `lang="pt-BR"` e um aviso discreto ao jogador. Por isso a tradução pode ser parcial e crescer aos poucos.
+- Categorias e subcategorias precisam estar todas traduzidas (aparecem nos filtros).
+- O validador acusa ID inexistente (geralmente erro de digitação), texto vazio e campo desconhecido.
+- Mantenha as mesmas regras de qualidade do português; em inglês, o direcionamento começa com “Investigate…”.
+- **Tradução precisa ser revisada por quem domina os dois idiomas.** Não envie traduções automáticas sem revisão.
+- No momento, o inglês cobre todas as categorias e subcategorias e uma amostra de 10 temas (um por subcategoria, nas três dificuldades). Os demais 40 temas estão abertos para contribuição.
+
 ## Distribuição editorial
 
 O catálogo aprovado tem 5 categorias × 2 subcategorias e 50 temas (cada subcategoria com 2 fáceis, 2 médios e 1 difícil). Essa distribuição é verificada em [`src/content/validate.test.ts`](../src/content/validate.test.ts). Ao propor uma ampliação, atualize os números esperados nesse teste **no mesmo Pull Request**; a nova distribuição só entra com aprovação do mantenedor.
@@ -103,7 +129,7 @@ O catálogo aprovado tem 5 categorias × 2 subcategorias e 50 temas (cada subcat
 
 ```bash
 npm ci                    # na primeira vez
-npm run validate:content  # valida o catálogo real
+npm run validate:content  # valida o catálogo real e suas traduções
 npm run check             # verificação completa (tipos, lint e todos os testes)
 ```
 

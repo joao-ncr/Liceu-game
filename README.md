@@ -31,7 +31,7 @@ Não há pontuação, ranking nem avaliação da apresentação. Cada partida é
 - Encerramento com "Jogar novamente" e "Voltar ao início". *Previstas para depois do MVP, a especificar pelo PO:* curiosidade complementar e compartilhamento de resumo.
 - Categorias e assuntos extensíveis por dados, sem alterar a lógica do jogo.
 - Interface com identidade própria e responsiva (desktop e mobile).
-- Interface em português e inglês, com seletor de idioma em todas as telas e preferência lembrada no navegador.
+- Interface e catálogo em português e inglês, com seletor de idioma em todas as telas e preferência lembrada no navegador (temas ainda não traduzidos aparecem em português, sinalizados).
 
 ## Stack tecnológica
 
@@ -60,7 +60,7 @@ Aplicação estática (sem backend). Três camadas com dependência em um só se
    ├─ main.tsx
    ├─ app/              interface React: telas, componentes, estilos e textos por idioma (i18n/)
    ├─ core/             dificuldades, filtragem e sorteio, preparação da partida, cronômetro e fases + testes
-   ├─ content/          schema, validação, catálogo validado e data/content.json (50 temas)
+   ├─ content/          schema, validação, catálogo validado, data/content.json (50 temas) e data/translations/
    └─ test/setup.ts
 ```
 
@@ -139,7 +139,8 @@ Existe:
 - Decisão de arquitetura do cronômetro e das fases registrada em [docs/adr/0001](docs/adr/0001-cronometro-por-prazo-e-maquina-de-fases.md).
 - Governança para contribuições (CONTRIBUTING, Código de Conduta, modelos de issue/PR, guia de conteúdo) e CI no GitHub Actions.
 - Interface em português e inglês ([ADR 0002](docs/adr/0002-internacionalizacao.md)): textos por idioma em `src/app/i18n/`, seletor acessível no cabeçalho, atributo `lang` do documento atualizado, preferência salva (`localStorage`, só o idioma) e fallback para português. Trocar o idioma durante a partida não afeta tema nem cronômetro.
+- Catálogo bilíngue: traduções por id em `src/content/data/translations/en.json`, validadas contra o catálogo, sem duplicar ids. Inglês cobre todas as categorias/subcategorias e uma amostra de 10 temas (um por subcategoria, nas três dificuldades); os outros 40 temas aparecem em português com aviso, aguardando tradução revisada.
 
 Não existe ainda: deploy. Fora do MVP por decisão do PO: curiosidade complementar e compartilhamento de resumo.
 
-Pendências dependentes do Product Owner: licença do projeto (sem ela, contribuições externas não são incorporadas); canal de contato para o Código de Conduta (provisoriamente o LinkedIn do mantenedor); formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`); provedor de hospedagem; aviso ao recarregar/fechar a página durante uma etapa (hoje a partida em andamento se perde, pois não há persistência).
+Pendências dependentes do Product Owner: revisão da tradução para o inglês (interface e amostra de temas) e tradução dos 40 temas restantes; licença do projeto (sem ela, contribuições externas não são incorporadas); canal de contato para o Código de Conduta (provisoriamente o LinkedIn do mantenedor); formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`); provedor de hospedagem; aviso ao recarregar/fechar a página durante uma etapa (hoje a partida em andamento se perde, pois não há persistência).

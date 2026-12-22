@@ -49,3 +49,22 @@ export type Subcategory = z.infer<typeof subcategorySchema>;
 export type Category = z.infer<typeof categorySchema>;
 export type Topic = z.infer<typeof topicSchema>;
 export type Content = z.infer<typeof contentSchema>;
+
+/**
+ * Tradução do catálogo para um idioma, sobreposta ao português por id: nada de
+ * estrutura duplicada (categoria, dificuldade e filtros vêm sempre do catálogo).
+ * Tudo é opcional; o que faltar aparece em português (fallback explícito).
+ */
+export const topicTranslationSchema = z.strictObject({
+  title: textSchema,
+  guidance: textSchema,
+});
+
+export const translationSchema = z.strictObject({
+  categories: z.record(z.string(), textSchema),
+  subcategories: z.record(z.string(), textSchema),
+  topics: z.record(z.string(), topicTranslationSchema),
+});
+
+export type TopicTranslation = z.infer<typeof topicTranslationSchema>;
+export type Translation = z.infer<typeof translationSchema>;

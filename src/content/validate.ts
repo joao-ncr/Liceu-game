@@ -1,4 +1,4 @@
-import { contentSchema, type Content } from './schema';
+import { contentSchema, translationSchema, type Content, type Translation } from './schema';
 
 export class ContentValidationError extends Error {
   readonly issues: readonly string[];
@@ -64,6 +64,35 @@ export function validateContent(input: unknown): Content {
       issues.push(
         `topics: "${topic.id}" associa a subcategoria "${topic.subcategoryId}" à categoria "${topic.categoryId}", mas ela pertence a "${owner}"`,
       );
+    }
+  }
+
+  if (issues.length > 0) throw new ContentValidationError(issues);
+  return parsed.data;
+}
+
+/**
+ * Valida a tradução de um idioma contra o catálogo: schema estrito e ids que
+ * existam no catálogo (tradução órfã costuma ser id digitado errado). Não exige
+ * cobertura completa: o que faltar usa o português.
+ */
+export function validateTranslation(content: Content, input: unknown): Translation {
+  const parsed = translationSchema.safeParse(input);
+  if (!parsed.success) {
+    throw new ContentValidationError(
+      parsed.error.issues.map((issue) => `${issue.path.join('.') || '(raiz)'}: ${issue.message}`),
+    );
+  }
+
+  const known = {
+    categories: new Set(content.categories.map((c) => c.id)),
+    subcategories: new Set(content.categories.flatMap((c) => c.subcategories.map((s) => s.id))),
+    topics: new Set(content.topics.map((t) => t.id)),
+  };
+  const issues: string[] = [];
+  for (const group of ['categories', 'subcategories', 'topics'] as const) {
+    for (const id of Object.keys(parsed.data[group])) {
+      if (!known[group].has(id)) issues.push(`${group}: tradução para id inexistente "${id}"`);
     }
   }
 

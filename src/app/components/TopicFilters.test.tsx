@@ -1,16 +1,24 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { createCatalogView } from '../../content/localize';
 import type { Category } from '../../content/schema';
 import { TopicFilters } from './TopicFilters';
 
 const categories: Category[] = [
   { id: 'cat-a', name: 'Categoria A', subcategories: [{ id: 'sub-a1', name: 'Sub A1' }] },
 ];
+const view = createCatalogView({ categories, topics: [] }, {}, 'pt-BR');
 
 function setup(categoryIds: string[] = [], subcategoryIds: string[] = []) {
   const handlers = { onToggleCategory: vi.fn(), onToggleSubcategory: vi.fn(), onClear: vi.fn() };
   render(
-    <TopicFilters categories={categories} categoryIds={categoryIds} subcategoryIds={subcategoryIds} {...handlers} />,
+    <TopicFilters
+      categories={categories}
+      view={view}
+      categoryIds={categoryIds}
+      subcategoryIds={subcategoryIds}
+      {...handlers}
+    />,
   );
   return handlers;
 }

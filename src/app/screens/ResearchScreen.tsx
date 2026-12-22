@@ -1,3 +1,4 @@
+import type { CatalogView } from '../../content/localize';
 import type { Topic } from '../../content/schema';
 import { formatClock, remainingMs, type Countdown } from '../../core/countdown';
 import type { PreparedMatch } from '../../core/match';
@@ -13,13 +14,13 @@ interface ResearchScreenProps {
   readonly match: PreparedMatch<Topic>;
   readonly countdown: Countdown;
   readonly now: number;
-  readonly names: ReadonlyMap<string, string>;
+  readonly view: CatalogView;
   /** Encerramento antecipado pelo jogador (D1). Sem pausa. */
   readonly onEnd: () => void;
 }
 
 /** Tela 3: o tema é o protagonista; o cronômetro fica discreto no cabeçalho. */
-export function ResearchScreen({ match, countdown, now, names, onEnd }: ResearchScreenProps) {
+export function ResearchScreen({ match, countdown, now, view, onEnd }: ResearchScreenProps) {
   const headingRef = useHeadingFocus<HTMLHeadingElement>(true);
   const { t } = useI18n();
   useDocumentTitle(t.research.documentTitle(formatClock(remainingMs(countdown, now))));
@@ -31,7 +32,7 @@ export function ResearchScreen({ match, countdown, now, names, onEnd }: Research
       </BrandHeader>
 
       <main className="research">
-        <TopicHeading topic={match.topic} names={names} headingRef={headingRef} />
+        <TopicHeading topic={match.topic} view={view} headingRef={headingRef} />
 
         <footer className="research__footer">
           <p className="research__hint">{t.research.hint}</p>

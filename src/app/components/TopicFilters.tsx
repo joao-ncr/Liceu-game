@@ -1,9 +1,12 @@
+import type { CatalogView } from '../../content/localize';
 import type { Category } from '../../content/schema';
+import { langIfDifferent } from '../i18n/lang';
 import { useI18n } from '../i18n/i18n';
 import { Icon } from './Icon';
 
 interface TopicFiltersProps {
   readonly categories: readonly Category[];
+  readonly view: CatalogView;
   readonly categoryIds: readonly string[];
   readonly subcategoryIds: readonly string[];
   readonly onToggleCategory: (id: string) => void;
@@ -18,6 +21,7 @@ interface TopicFiltersProps {
  */
 export function TopicFilters({
   categories,
+  view,
   categoryIds,
   subcategoryIds,
   onToggleCategory,
@@ -26,13 +30,16 @@ export function TopicFilters({
 }: TopicFiltersProps) {
   const { t } = useI18n();
   const selectedCount = categoryIds.length + subcategoryIds.length;
+  const langOf = (id: string) => langIfDifferent(view.name(id).lang, view.locale);
 
   return (
     <details className="topic-filters">
       <summary className="topic-filters__summary">
         <Icon name="filter" size={18} />
         <span className="topic-filters__title">{t.setup.filtersTitle}</span>
-        <span className="topic-filters__count">{selectedCount === 0 ? t.setup.filtersAll : t.setup.selectedFilters(selectedCount)}</span>
+        <span className="topic-filters__count">
+          {selectedCount === 0 ? t.setup.filtersAll : t.setup.selectedFilters(selectedCount)}
+        </span>
         <Icon name="chevron-down" size={18} className="topic-filters__chevron" />
       </summary>
 
@@ -42,14 +49,16 @@ export function TopicFilters({
         <div className="topic-filters__groups">
           {categories.map((category) => (
             <fieldset key={category.id} className="filter-group">
-              <legend className="visually-hidden">{category.name}</legend>
+              <legend className="visually-hidden" lang={langOf(category.id)}>
+                {view.name(category.id).text}
+              </legend>
               <label className="checkbox checkbox--category">
                 <input
                   type="checkbox"
                   checked={categoryIds.includes(category.id)}
                   onChange={() => onToggleCategory(category.id)}
                 />
-                <span>{category.name}</span>
+                <span lang={langOf(category.id)}>{view.name(category.id).text}</span>
               </label>
               <ul className="filter-group__subcategories">
                 {category.subcategories.map((subcategory) => (
@@ -60,7 +69,7 @@ export function TopicFilters({
                         checked={subcategoryIds.includes(subcategory.id)}
                         onChange={() => onToggleSubcategory(subcategory.id)}
                       />
-                      <span>{subcategory.name}</span>
+                      <span lang={langOf(subcategory.id)}>{view.name(subcategory.id).text}</span>
                     </label>
                   </li>
                 ))}

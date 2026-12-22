@@ -27,7 +27,7 @@ Jogo web individual de aprendizado espontâneo: o jogador escolhe uma dificuldad
 8. Sem pontuação, ranking ou avaliação da apresentação.
 9. MVP sem contas, autenticação, banco de dados ou histórico persistente. Cada partida é independente.
 10. Filtragem e sorteio (`src/core/topic-draw.ts`): dificuldade sempre obrigatória; nenhuma categoria marcada = todas; categoria principal inclui suas subcategorias; subcategoria restringe; seleções combinam por união, sem duplicar temas; sorteio só entre elegíveis, sem repetir na sessão até esgotá-los (depois, novo ciclo); sem elegíveis, resultado explícito `no-eligible-topics` (nunca tema fora do filtro).
-11. Idiomas (fase Open Source, aprovado pelo PO): interface em português (`pt-BR`, idioma de origem e fallback) e inglês (`en`), com seletor acessível no cabeçalho de todas as telas. A troca só altera textos, nunca a partida em andamento. A única preferência persistida é o idioma (`localStorage`, chave `liceu:locale`); valor ausente, inválido ou armazenamento indisponível → português.
+11. Idiomas (fase Open Source, aprovado pelo PO): interface e catálogo em português (`pt-BR`, idioma de origem e fallback) e inglês (`en`); tema sem tradução aparece em português, sinalizado; com seletor acessível no cabeçalho de todas as telas. A troca só altera textos, nunca a partida em andamento. A única preferência persistida é o idioma (`localStorage`, chave `liceu:locale`); valor ausente, inválido ou armazenamento indisponível → português.
 
 ## 3. Restrições de escopo (NÃO implementar sem aprovação explícita do PO)
 
@@ -57,7 +57,7 @@ UI (React, src/app)  ──usa──▶  Núcleo do jogo (TS puro, src/core)
 ```
 
 - **`src/core`**: regras do jogo em TypeScript puro, **sem importar React/DOM**. Relógio, aleatoriedade e armazenamento entram por parâmetro (injeção) para tornar testes determinísticos. Atualmente: configuração de dificuldades (`difficulty.ts`), filtragem/sorteio de temas (`topic-draw.ts`, com `random` injetável) preparação da partida (`match.ts`: `prepareMatch` compõe o sorteio com as durações aprovadas), cronômetro (`countdown.ts`) e máquina de fases (`match-phase.ts`).
-- **`src/content`**: catálogo. `schema.ts` (Zod), `validate.ts` (schema + integridade referencial), `catalog.ts` (`CATALOG`: catálogo validado na carga), `data/content.json` (dados editoriais).
+- **`src/content`**: catálogo. `schema.ts` (Zod), `validate.ts` (schema + integridade referencial), `catalog.ts` (`CATALOG` e `TRANSLATIONS`, validados na carga), `data/content.json` (dados editoriais em pt-BR), `data/translations/<idioma>.json` (traduções por id), `locale.ts` (idiomas suportados) e `localize.ts` (`createCatalogView`: textos no idioma pedido com fallback para o português).
 - **`src/app`**: componentes React e estilos. Sem regra de negócio; apenas apresenta estado e dispara ações do núcleo. `App.tsx` orquestra telas e estado da sessão em memória; `screens/` (uma tela por etapa), `components/` (peças reutilizáveis e `illustrations/`), `hooks/`, `styles/` (fontes → tokens → base → componentes → telas), `i18n/` (textos por idioma em `pt-BR.ts`/`en.ts`, contexto `useI18n` e preferência salva), `links.ts` (links externos) e `selection.ts` (seleção da preparação → `TopicFilter`, sem reinterpretar regras).
 - Dependência permitida: `app → core`, `app → content`, `content → core` (apenas tipos/constantes). **Proibido** `core → app`.
 
@@ -113,6 +113,7 @@ Testes ficam ao lado do código (`x.ts` ↔ `x.test.ts`). Criar subpastas apenas
 ## 9. Dados (conteúdo)
 
 - Modelo: `categories[{id, name, subcategories[{id, name}]}]` e `topics[{id, title, guidance, categoryId, subcategoryId, difficulty}]`. `guidance` é o direcionamento investigativo (orienta, não entrega resposta). Objetos estritos (campo desconhecido é erro). Novos campos (ex.: curiosidade) só com especificação do PO; ao adicionar, atualizar schema, validação, testes e esta seção.
+- Traduções: `data/translations/<idioma>.json` com `categories{id: nome}`, `subcategories{id: nome}` e `topics{id: {title, guidance}}`. Só textos; estrutura, ids e dificuldade vêm do `content.json`. `validateTranslation` rejeita id inexistente, texto vazio e campo desconhecido; cobertura parcial é permitida (fallback para português, marcado com `lang`). Categorias/subcategorias traduzidas por completo (teste). Tradução de tema só com revisão humana; nunca inventar tradução não verificada.
 - Regras de integridade (em `validate.ts`): ids únicos (categorias, subcategorias e temas) e no padrão, textos não vazios, dificuldade válida, categoria e subcategoria existentes e subcategoria pertencente à categoria do tema.
 - A distribuição editorial aprovada e a convenção de um prefixo de id por subcategoria são verificadas em `validate.test.ts` (não em `validate.ts`); ampliar o catálogo exige atualizar esse teste com aprovação do PO.
 - Nunca inventar conteúdo para "preencher". Não remover/alterar silenciosamente itens existentes; mudanças de conteúdo são revisáveis em diff.

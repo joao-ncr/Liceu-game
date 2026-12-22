@@ -1,3 +1,4 @@
+import type { CatalogView } from '../../content/localize';
 import type { Category } from '../../content/schema';
 import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/Button';
@@ -10,6 +11,8 @@ import { toggleId, type MatchSelection } from '../selection';
 
 interface SetupScreenProps {
   readonly categories: readonly Category[];
+  /** Nomes de categorias e subcategorias no idioma atual. */
+  readonly view: CatalogView;
   readonly selection: MatchSelection;
   readonly onSelectionChange: (selection: MatchSelection) => void;
   /** Último sorteio não encontrou temas elegíveis para a seleção atual. */
@@ -22,6 +25,7 @@ interface SetupScreenProps {
 
 export function SetupScreen({
   categories,
+  view,
   selection,
   onSelectionChange,
   noEligibleTopics,
@@ -64,6 +68,7 @@ export function SetupScreen({
 
           <TopicFilters
             categories={categories}
+            view={view}
             categoryIds={selection.categoryIds}
             subcategoryIds={selection.subcategoryIds}
             onToggleCategory={(id) =>

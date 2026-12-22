@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CATALOG } from '../content/catalog';
+import { CATALOG, TRANSLATIONS } from '../content/catalog';
 import type { Locale } from '../content/locale';
-import { buildNameIndex } from '../content/names';
+import { createCatalogView, type Translations } from '../content/localize';
 import type { Content, Topic } from '../content/schema';
 import { prepareMatch } from '../core/match';
 import { isTimed, matchReducer, startResearch, type MatchAction, type MatchState } from '../core/match-phase';
@@ -30,6 +30,8 @@ type Screen =
 
 interface AppProps {
   readonly catalog?: Content;
+  /** Traduções do catálogo por idioma; o que faltar aparece em português. */
+  readonly translations?: Translations;
   /** Fonte de aleatoriedade do sorteio; injetável para testes determinísticos. */
   readonly random?: () => number;
   /** Relógio em ms; injetável para testes. Só o instante atual importa (nunca ticks). */
@@ -47,7 +49,13 @@ const systemClock = () => Date.now();
  * Orquestra telas e estado da sessão (em memória; só o idioma é persistido). Regras de
  * filtragem, sorteio, durações, cronômetro e fases ficam no núcleo.
  */
-export function App({ catalog = CATALOG, random, clock = systemClock, storage }: AppProps) {
+export function App({
+  catalog = CATALOG,
+  translations = TRANSLATIONS,
+  random,
+  clock = systemClock,
+  storage,
+}: AppProps) {
   const [preferenceStorage] = useState(() => (storage === undefined ? getBrowserStorage() : storage));
   const [locale, setLocaleState] = useState<Locale>(() => readLocalePreference(preferenceStorage));
   const [screen, setScreen] = useState<Screen>({ name: 'home' });
@@ -60,7 +68,7 @@ export function App({ catalog = CATALOG, random, clock = systemClock, storage }:
   // Último instante lido do relógio, só para exibição; as transições usam o deadline.
   const [now, setNow] = useState(0);
 
-  const names = useMemo(() => buildNameIndex(catalog), [catalog]);
+  const view = useMemo(() => createCatalogView(catalog, translations, locale), [catalog, translations, locale]);
 
   // Trocar o idioma só altera textos: telas, partida e cronômetros seguem intactos.
   const i18n = useMemo<I18n>(
@@ -146,15 +154,12 @@ export function App({ catalog = CATALOG, random, clock = systemClock, storage }:
   return (
     <I18nContext value={i18n}>
       {screen.name === 'home' && (
-        <HomeScreen
-          onStart={() => goTo({ name: 'setup' })}
-          onOpenRules={openRules}
-          focusHeading={hasNavigated}
-        />
+        <HomeScreen onStart={() => goTo({ name: 'setup' })} onOpenRules={openRules} focusHeading={hasNavigated} />
       )}
       {screen.name === 'setup' && (
         <SetupScreen
           categories={catalog.categories}
+          view={view}
           selection={selection}
           onSelectionChange={changeSelection}
           noEligibleTopics={noEligibleTopics}
@@ -169,7 +174,7 @@ export function App({ catalog = CATALOG, random, clock = systemClock, storage }:
           match={screen.state.match}
           countdown={screen.state.countdown}
           now={now}
-          names={names}
+          view={view}
           onEnd={() => dispatchMatch({ type: 'end-research' })}
         />
       )}
@@ -182,6 +187,7 @@ export function App({ catalog = CATALOG, random, clock = systemClock, storage }:
       {screen.name === 'match' && screen.state.phase === 'presentation' && (
         <PresentationScreen
           topic={screen.state.match.topic}
+          view={view}
           countdown={screen.state.countdown}
           now={now}
           onEnd={() => dispatchMatch({ type: 'end-presentation' })}

@@ -567,6 +567,15 @@
   color: var(--color-ink-muted);
 }
 
+/* Tema ainda sem tradução: aviso discreto, sem competir com o título. */
+.topic-heading__note {
+  max-width: 40rem;
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
 .topic-heading .ochre-rule {
   margin-top: var(--space-5);
 }
