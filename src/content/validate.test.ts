@@ -1,0 +1,159 @@
+import { describe, expect, it } from 'vitest';
+import { filterTopics } from '../core/topic-draw';
+import { CATALOG } from './catalog';
+import realContent from './data/content.json';
+import { validateContent, ContentValidationError } from './validate';
+
+// Fixtures de teste: NÃO são o catálogo real do jogo.
+const TOPIC = {
+  id: 'AAA-001',
+  title: 'Tema 1',
+  guidance: 'Investigue o tema 1.',
+  categoryId: 'cat-a',
+  subcategoryId: 'sub-a1',
+  difficulty: 'easy',
+};
+
+const validContent = {
+  categories: [
+    { id: 'cat-a', name: 'Categoria A', subcategories: [{ id: 'sub-a1', name: 'Sub A1' }] },
+    { id: 'cat-b', name: 'Categoria B', subcategories: [{ id: 'sub-b1', name: 'Sub B1' }] },
+  ],
+  topics: [TOPIC],
+};
+
+const withTopic = (overrides: Record<string, unknown>) => ({
+  ...validContent,
+  topics: [{ ...TOPIC, ...overrides }],
+});
+
+function issuesOf(input: unknown): readonly string[] {
+  try {
+    validateContent(input);
+  } catch (error) {
+    if (error instanceof ContentValidationError) return error.issues;
+    throw error;
+  }
+  throw new Error('validateContent deveria ter lançado erro');
+}
+
+describe('validateContent', () => {
+  it('aceita conteúdo válido', () => {
+    expect(validateContent(validContent)).toEqual(validContent);
+  });
+
+  it('aceita catálogo vazio', () => {
+    expect(validateContent({ categories: [], topics: [] })).toEqual({ categories: [], topics: [] });
+  });
+
+  it('rejeita estrutura inválida', () => {
+    expect(issuesOf({ categories: 'x' }).length).toBeGreaterThan(0);
+    expect(issuesOf(null).length).toBeGreaterThan(0);
+  });
+
+  it('rejeita dificuldade inválida ou ausente', () => {
+    expect(issuesOf(withTopic({ difficulty: 'extreme' })).join()).toContain('topics.0.difficulty');
+    expect(issuesOf(withTopic({ difficulty: undefined })).join()).toContain('topics.0.difficulty');
+  });
+
+  it('rejeita tema sem direcionamento ou com textos vazios', () => {
+    const issues = issuesOf(withTopic({ guidance: undefined, title: '   ' })).join();
+    expect(issues).toContain('topics.0.guidance');
+    expect(issues).toContain('topics.0.title');
+  });
+
+  it('rejeita campo desconhecido (ex.: erro de digitação)', () => {
+    expect(issuesOf(withTopic({ guidence: 'x' })).join()).toContain('topics.0');
+  });
+
+  it('rejeita ids fora do padrão', () => {
+    const input = {
+      categories: [{ id: 'Cat A', name: 'A', subcategories: [{ id: 'sub_1', name: 'S' }] }],
+      topics: [{ ...TOPIC, id: 'mat-1' }],
+    };
+    const issues = issuesOf(input).join();
+    expect(issues).toContain('categories.0.id');
+    expect(issues).toContain('categories.0.subcategories.0.id');
+    expect(issues).toContain('topics.0.id');
+  });
+
+  it('rejeita categoria sem subcategorias', () => {
+    const input = { categories: [{ id: 'cat-a', name: 'A', subcategories: [] }], topics: [] };
+    expect(issuesOf(input).join()).toContain('categories.0.subcategories');
+  });
+
+  it('rejeita ids duplicados de categorias, subcategorias e temas', () => {
+    const input = {
+      categories: [
+        validContent.categories[0],
+        { id: 'cat-a', name: 'Outra', subcategories: [{ id: 'sub-a1', name: 'Repetida' }] },
+      ],
+      topics: [TOPIC, TOPIC],
+    };
+    const issues = issuesOf(input);
+    expect(issues).toContain('categories: id duplicado "cat-a"');
+    expect(issues).toContain('subcategories: id duplicado "sub-a1"');
+    expect(issues).toContain('topics: id duplicado "AAA-001"');
+  });
+
+  it('rejeita tema com categoria inexistente', () => {
+    expect(issuesOf(withTopic({ categoryId: 'nao-existe' }))).toContain(
+      'topics: "AAA-001" referencia categoria inexistente "nao-existe"',
+    );
+  });
+
+  it('rejeita tema com subcategoria inexistente', () => {
+    expect(issuesOf(withTopic({ subcategoryId: 'nao-existe' }))).toContain(
+      'topics: "AAA-001" referencia subcategoria inexistente "nao-existe"',
+    );
+  });
+
+  it('rejeita subcategoria associada à categoria errada', () => {
+    expect(issuesOf(withTopic({ subcategoryId: 'sub-b1' }))).toContain(
+      'topics: "AAA-001" associa a subcategoria "sub-b1" à categoria "cat-a", mas ela pertence a "cat-b"',
+    );
+  });
+});
+
+describe('catálogo real (src/content/data/content.json)', () => {
+  it('é válido segundo o schema e a integridade referencial', () => {
+    expect(() => validateContent(realContent)).not.toThrow();
+  });
+
+  it('segue a taxonomia aprovada: 5 categorias com 2 subcategorias cada', () => {
+    expect(CATALOG.categories.map((c) => [c.name, c.subcategories.map((s) => s.name)])).toEqual([
+      ['Ciências', ['Matemática', 'Física']],
+      ['Tecnologia', ['Computação', 'Engenharia']],
+      ['Humanidades', ['Filosofia', 'História']],
+      ['Artes e Cultura', ['Cinema', 'Arquitetura']],
+      ['Sociedade', ['Economia', 'Política']],
+    ]);
+  });
+
+  it('segue a distribuição editorial: 50 temas, 20 fáceis, 20 médios, 10 difíceis', () => {
+    const count = (difficulty: string) => CATALOG.topics.filter((t) => t.difficulty === difficulty).length;
+    expect(CATALOG.topics).toHaveLength(50);
+    expect([count('easy'), count('medium'), count('hard')]).toEqual([20, 20, 10]);
+  });
+
+  it('cada subcategoria tem exatamente 2 fáceis, 2 médios e 1 difícil', () => {
+    for (const subcategory of CATALOG.categories.flatMap((c) => c.subcategories)) {
+      const difficulties = CATALOG.topics
+        .filter((t) => t.subcategoryId === subcategory.id)
+        .map((t) => t.difficulty)
+        .sort();
+      expect(difficulties, subcategory.id).toEqual(['easy', 'easy', 'hard', 'medium', 'medium']);
+    }
+  });
+
+  it('integra-se ao motor de filtragem', () => {
+    const hard = filterTopics(CATALOG.topics, { difficulty: 'hard', categoryIds: [], subcategoryIds: [] });
+    expect(hard).toHaveLength(10);
+    const physicsAndSociety = filterTopics(CATALOG.topics, {
+      difficulty: 'hard',
+      categoryIds: ['sociedade'],
+      subcategoryIds: ['fisica'],
+    });
+    expect(physicsAndSociety.map((t) => t.id)).toEqual(['FIS-005', 'ECO-005', 'POL-005']);
+  });
+});

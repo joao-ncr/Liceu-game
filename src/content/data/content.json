@@ -1,0 +1,446 @@
+{
+  "categories": [
+    {
+      "id": "ciencias",
+      "name": "Ciências",
+      "subcategories": [
+        { "id": "matematica", "name": "Matemática" },
+        { "id": "fisica", "name": "Física" }
+      ]
+    },
+    {
+      "id": "tecnologia",
+      "name": "Tecnologia",
+      "subcategories": [
+        { "id": "computacao", "name": "Computação" },
+        { "id": "engenharia", "name": "Engenharia" }
+      ]
+    },
+    {
+      "id": "humanidades",
+      "name": "Humanidades",
+      "subcategories": [
+        { "id": "filosofia", "name": "Filosofia" },
+        { "id": "historia", "name": "História" }
+      ]
+    },
+    {
+      "id": "artes-e-cultura",
+      "name": "Artes e Cultura",
+      "subcategories": [
+        { "id": "cinema", "name": "Cinema" },
+        { "id": "arquitetura", "name": "Arquitetura" }
+      ]
+    },
+    {
+      "id": "sociedade",
+      "name": "Sociedade",
+      "subcategories": [
+        { "id": "economia", "name": "Economia" },
+        { "id": "politica", "name": "Política" }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "MAT-001",
+      "title": "Problema de Monty Hall",
+      "guidance": "Investigue o cenário das três portas, a decisão de trocar ou não de porta e como a probabilidade muda após a revelação de uma porta vazia.",
+      "categoryId": "ciencias",
+      "subcategoryId": "matematica",
+      "difficulty": "easy"
+    },
+    {
+      "id": "MAT-002",
+      "title": "Sequência de Fibonacci na natureza",
+      "guidance": "Investigue onde a sequência de Fibonacci aparece na natureza e até que ponto essas associações com a proporção áurea são precisas.",
+      "categoryId": "ciencias",
+      "subcategoryId": "matematica",
+      "difficulty": "easy"
+    },
+    {
+      "id": "MAT-003",
+      "title": "Paradoxo de Simpson",
+      "guidance": "Investigue como uma tendência observada em grupos separados pode desaparecer ou até se inverter quando os dados são agregados.",
+      "categoryId": "ciencias",
+      "subcategoryId": "matematica",
+      "difficulty": "medium"
+    },
+    {
+      "id": "MAT-004",
+      "title": "Teorema dos macacos infinitos",
+      "guidance": "Investigue a relação entre probabilidade, sequências aleatórias e a possibilidade de eventos extremamente improváveis ocorrerem.",
+      "categoryId": "ciencias",
+      "subcategoryId": "matematica",
+      "difficulty": "medium"
+    },
+    {
+      "id": "MAT-005",
+      "title": "Hipótese de Riemann",
+      "guidance": "Investigue o enunciado da hipótese, sua relação com a distribuição dos números primos e o papel dos zeros da função zeta. Não é necessário demonstrá-la.",
+      "categoryId": "ciencias",
+      "subcategoryId": "matematica",
+      "difficulty": "hard"
+    },
+    {
+      "id": "FIS-001",
+      "title": "Efeito Doppler",
+      "guidance": "Investigue por que o som de uma sirene parece mudar quando uma ambulância se aproxima e se afasta, e como o mesmo fenômeno se manifesta na luz.",
+      "categoryId": "ciencias",
+      "subcategoryId": "fisica",
+      "difficulty": "easy"
+    },
+    {
+      "id": "FIS-002",
+      "title": "Por que navios flutuam?",
+      "guidance": "Investigue os conceitos de densidade, empuxo e princípio de Arquimedes para compreender como objetos enormes conseguem flutuar.",
+      "categoryId": "ciencias",
+      "subcategoryId": "fisica",
+      "difficulty": "easy"
+    },
+    {
+      "id": "FIS-003",
+      "title": "Paradoxo dos gêmeos",
+      "guidance": "Investigue como a relatividade especial prevê diferenças no envelhecimento de dois observadores e qual é o papel da aceleração nesse cenário.",
+      "categoryId": "ciencias",
+      "subcategoryId": "fisica",
+      "difficulty": "medium"
+    },
+    {
+      "id": "FIS-004",
+      "title": "Entropia e seta do tempo",
+      "guidance": "Investigue a segunda lei da termodinâmica, a irreversibilidade de processos cotidianos e a relação entre entropia e a direção do tempo.",
+      "categoryId": "ciencias",
+      "subcategoryId": "fisica",
+      "difficulty": "medium"
+    },
+    {
+      "id": "FIS-005",
+      "title": "Experimento da dupla fenda",
+      "guidance": "Investigue o comportamento quântico observado no experimento, o padrão de interferência e o papel da medição. Não é necessário resolver as diferentes interpretações da mecânica quântica.",
+      "categoryId": "ciencias",
+      "subcategoryId": "fisica",
+      "difficulty": "hard"
+    },
+    {
+      "id": "COM-001",
+      "title": "Como funciona a internet?",
+      "guidance": "Investigue como dispositivos se comunicam pela internet, explorando endereços IP, servidores e protocolos.",
+      "categoryId": "tecnologia",
+      "subcategoryId": "computacao",
+      "difficulty": "easy"
+    },
+    {
+      "id": "COM-002",
+      "title": "Origem dos algoritmos",
+      "guidance": "Investigue a origem histórica do termo algoritmo, sua relação com Al-Khwarizmi e como instruções cotidianas se conectam à computação.",
+      "categoryId": "tecnologia",
+      "subcategoryId": "computacao",
+      "difficulty": "easy"
+    },
+    {
+      "id": "COM-003",
+      "title": "Problema da parada",
+      "guidance": "Investigue o problema estudado por Alan Turing e por que não existe um algoritmo universal capaz de determinar se qualquer programa terminará sua execução.",
+      "categoryId": "tecnologia",
+      "subcategoryId": "computacao",
+      "difficulty": "medium"
+    },
+    {
+      "id": "COM-004",
+      "title": "Como funcionam blockchains?",
+      "guidance": "Investigue como registros distribuídos são organizados, como mecanismos de consenso funcionam e como um histórico pode ser mantido sem uma autoridade central. Diferencie blockchain de criptomoedas.",
+      "categoryId": "tecnologia",
+      "subcategoryId": "computacao",
+      "difficulty": "medium"
+    },
+    {
+      "id": "COM-005",
+      "title": "Problema P versus NP",
+      "guidance": "Investigue o significado das classes P e NP, a diferença entre encontrar e verificar soluções e as consequências de uma eventual igualdade entre elas.",
+      "categoryId": "tecnologia",
+      "subcategoryId": "computacao",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ENG-001",
+      "title": "Como funciona GPS?",
+      "guidance": "Investigue como satélites, sinais e sincronização de relógios permitem determinar a posição de um dispositivo na Terra.",
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ENG-002",
+      "title": "Como pontes suportam peso?",
+      "guidance": "Investigue como forças de compressão e tração são distribuídas em estruturas de pontes e como diferentes projetos permitem vencer grandes vãos.",
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ENG-003",
+      "title": "Desafio da fusão nuclear",
+      "guidance": "Investigue como a fusão acontece nas estrelas, por que reproduzi-la na Terra é tão difícil e quais desafios de engenharia e viabilidade comercial permanecem.",
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ENG-004",
+      "title": "Engenharia dos semicondutores",
+      "guidance": "Investigue como materiais semicondutores permitem controlar a corrente elétrica e como transistores formam a base dos processadores modernos.",
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ENG-005",
+      "title": "Limite físico da computação",
+      "guidance": "Investigue como energia, calor e miniaturização impõem limites físicos à computação e quais alternativas tecnológicas podem ampliar esses limites.",
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia",
+      "difficulty": "hard"
+    },
+    {
+      "id": "FIL-001",
+      "title": "Mito da caverna de Platão",
+      "guidance": "Investigue a alegoria dos prisioneiros e das sombras e como Platão utiliza essa narrativa para discutir conhecimento e realidade.",
+      "categoryId": "humanidades",
+      "subcategoryId": "filosofia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "FIL-002",
+      "title": "Navio de Teseu",
+      "guidance": "Investigue o problema filosófico da identidade de um objeto quando suas partes são substituídas ao longo do tempo.",
+      "categoryId": "humanidades",
+      "subcategoryId": "filosofia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "FIL-003",
+      "title": "Imperativo categórico de Kant",
+      "guidance": "Investigue o princípio de universalização proposto por Kant e como ele pode ser aplicado à análise de dilemas éticos.",
+      "categoryId": "humanidades",
+      "subcategoryId": "filosofia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "FIL-004",
+      "title": "Cérebro na cuba",
+      "guidance": "Investigue o experimento mental de um cérebro conectado a uma simulação e suas implicações para o conhecimento do mundo externo.",
+      "categoryId": "humanidades",
+      "subcategoryId": "filosofia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "FIL-005",
+      "title": "Problema do livre-arbítrio",
+      "guidance": "Investigue o conflito entre determinismo, liberdade e responsabilidade moral, considerando também o que as ciências do cérebro podem contribuir para a discussão.",
+      "categoryId": "humanidades",
+      "subcategoryId": "filosofia",
+      "difficulty": "hard"
+    },
+    {
+      "id": "HIS-001",
+      "title": "Biblioteca de Alexandria",
+      "guidance": "Investigue a origem da Biblioteca de Alexandria, seu papel como centro de conhecimento e o que se sabe sobre seu desaparecimento. Evite tratar sua destruição como um único evento comprovado.",
+      "categoryId": "humanidades",
+      "subcategoryId": "historia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "HIS-002",
+      "title": "Origem da Rota da Seda",
+      "guidance": "Investigue a formação das rotas comerciais entre Ásia e Europa e como elas promoveram intercâmbios de mercadorias, culturas e tecnologias.",
+      "categoryId": "humanidades",
+      "subcategoryId": "historia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "HIS-003",
+      "title": "Queda de Constantinopla",
+      "guidance": "Investigue a conquista otomana de Constantinopla em 1453, os fatores envolvidos e suas consequências para o equilíbrio geopolítico da época.",
+      "categoryId": "humanidades",
+      "subcategoryId": "historia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "HIS-004",
+      "title": "Revolução Haitiana",
+      "guidance": "Investigue a revolta de pessoas escravizadas, o processo de independência do Haiti e o impacto do acontecimento na história da escravidão e do colonialismo.",
+      "categoryId": "humanidades",
+      "subcategoryId": "historia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "HIS-005",
+      "title": "Colapso da civilização maia clássica",
+      "guidance": "Investigue o declínio de importantes cidades maias durante o período clássico e as hipóteses ambientais, políticas, econômicas e sociais. Não confunda o declínio urbano com o desaparecimento dos povos maias.",
+      "categoryId": "humanidades",
+      "subcategoryId": "historia",
+      "difficulty": "hard"
+    },
+    {
+      "id": "CIN-001",
+      "title": "Como nasceu o cinema?",
+      "guidance": "Investigue os antecedentes do cinema, as experiências com imagens em movimento e o papel do cinematógrafo dos irmãos Lumière.",
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "cinema",
+      "difficulty": "easy"
+    },
+    {
+      "id": "CIN-002",
+      "title": "Origem dos efeitos especiais",
+      "guidance": "Investigue como Georges Méliès e outros pioneiros utilizaram truques de câmera, cenários e efeitos práticos para criar ilusões no cinema.",
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "cinema",
+      "difficulty": "easy"
+    },
+    {
+      "id": "CIN-003",
+      "title": "Nouvelle Vague",
+      "guidance": "Investigue o movimento cinematográfico francês, suas rupturas estéticas e narrativas e sua influência sobre o cinema posterior.",
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "cinema",
+      "difficulty": "medium"
+    },
+    {
+      "id": "CIN-004",
+      "title": "Como cinema constrói suspense?",
+      "guidance": "Investigue como montagem, enquadramento, som, iluminação e controle de informação são utilizados para construir suspense.",
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "cinema",
+      "difficulty": "medium"
+    },
+    {
+      "id": "CIN-005",
+      "title": "Cinema de autor e teoria dos autores",
+      "guidance": "Investigue a origem da teoria dos autores, a ideia do diretor como força criativa e os limites dessa interpretação em uma produção coletiva.",
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "cinema",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ARQ-001",
+      "title": "Por que construções góticas são tão altas?",
+      "guidance": "Investigue como arcos ogivais, abóbadas e arcobotantes permitiram construir catedrais com grandes alturas e espaços internos.",
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "arquitetura",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ARQ-002",
+      "title": "Origem dos arranha-céus",
+      "guidance": "Investigue como o aço, os elevadores e novas técnicas construtivas permitiram o surgimento dos arranha-céus nas cidades modernas.",
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "arquitetura",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ARQ-003",
+      "title": "Movimento Bauhaus",
+      "guidance": "Investigue a proposta da Bauhaus e como sua integração entre arte, arquitetura e indústria influenciou o design contemporâneo.",
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "arquitetura",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ARQ-004",
+      "title": "Brutalismo brasileiro",
+      "guidance": "Investigue o desenvolvimento do brutalismo no Brasil, suas características arquitetônicas e suas diferenças em relação às manifestações europeias.",
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "arquitetura",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ARQ-005",
+      "title": "Arquitetura de Antoni Gaudí",
+      "guidance": "Investigue como geometria, formas da natureza e experimentação estrutural aparecem nas obras de Antoni Gaudí e sua relação com a arquitetura moderna.",
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "arquitetura",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ECO-001",
+      "title": "Por que existe inflação?",
+      "guidance": "Investigue o que é inflação, como ela é medida, quais fatores podem causá-la e como seus efeitos sobre o poder de compra variam entre grupos sociais.",
+      "categoryId": "sociedade",
+      "subcategoryId": "economia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ECO-002",
+      "title": "Paradoxo dos diamantes e da água",
+      "guidance": "Investigue por que um bem essencial como a água pode ter preço inferior ao de um diamante e como utilidade marginal e escassez ajudam a explicar esse fenômeno.",
+      "categoryId": "sociedade",
+      "subcategoryId": "economia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ECO-003",
+      "title": "Tragédia dos comuns",
+      "guidance": "Investigue por que recursos compartilhados podem ser sobre-explorados e como instituições, incentivos e formas de cooperação podem enfrentar esse problema.",
+      "categoryId": "sociedade",
+      "subcategoryId": "economia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ECO-004",
+      "title": "Como funcionam taxas de juros?",
+      "guidance": "Investigue como taxas de juros influenciam crédito, consumo, investimento e inflação, considerando também o papel dos bancos centrais e a transmissão da política monetária.",
+      "categoryId": "sociedade",
+      "subcategoryId": "economia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ECO-005",
+      "title": "Hipótese da renda permanente",
+      "guidance": "Investigue a hipótese de Milton Friedman sobre consumo e expectativas de renda futura e suas implicações para decisões individuais e políticas econômicas.",
+      "categoryId": "sociedade",
+      "subcategoryId": "economia",
+      "difficulty": "hard"
+    },
+    {
+      "id": "POL-001",
+      "title": "O que é democracia?",
+      "guidance": "Investigue as origens da democracia, suas características fundamentais e as diferenças entre formas diretas e representativas de participação política.",
+      "categoryId": "sociedade",
+      "subcategoryId": "politica",
+      "difficulty": "easy"
+    },
+    {
+      "id": "POL-002",
+      "title": "Por que existem três poderes?",
+      "guidance": "Investigue a separação dos poderes, a contribuição de Montesquieu e os mecanismos de controle entre Executivo, Legislativo e Judiciário.",
+      "categoryId": "sociedade",
+      "subcategoryId": "politica",
+      "difficulty": "easy"
+    },
+    {
+      "id": "POL-003",
+      "title": "Dilema da ação coletiva",
+      "guidance": "Investigue por que indivíduos podem deixar de cooperar mesmo quando possuem interesses comuns e como organizações e incentivos podem alterar esse comportamento.",
+      "categoryId": "sociedade",
+      "subcategoryId": "politica",
+      "difficulty": "medium"
+    },
+    {
+      "id": "POL-004",
+      "title": "Como funcionam sistemas eleitorais?",
+      "guidance": "Investigue as diferenças entre sistemas majoritários e proporcionais, como votos são convertidos em representação e quais consequências cada modelo pode produzir.",
+      "categoryId": "sociedade",
+      "subcategoryId": "politica",
+      "difficulty": "medium"
+    },
+    {
+      "id": "POL-005",
+      "title": "Paradoxo da tolerância de Karl Popper",
+      "guidance": "Investigue a discussão de Karl Popper sobre tolerância e ameaças de movimentos intolerantes, considerando os limites filosóficos e políticos do argumento de forma analítica e equilibrada.",
+      "categoryId": "sociedade",
+      "subcategoryId": "politica",
+      "difficulty": "hard"
+    }
+  ]
+}

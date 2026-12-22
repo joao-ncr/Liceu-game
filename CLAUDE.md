@@ -1,0 +1,139 @@
+# CLAUDE.md — Liceu
+
+Governança técnica para sessões do Claude Code. Leia inteiro antes de alterar o projeto. Em conflito entre este arquivo e uma suposição sua, este arquivo prevalece. Em conflito com uma instrução explícita do Product Owner (PO), siga o PO e atualize este arquivo.
+
+## 1. Projeto
+
+Jogo web individual de aprendizado espontâneo: o jogador escolhe uma dificuldade, recebe um assunto aleatório, pesquisa por tempo limitado e depois o apresenta oralmente. Objetivo: entretenimento, curiosidade e aprendizado. Acessível pela internet (desktop e mobile), hospedagem estática gratuita.
+
+**Papéis:** o PO define regras, mecânicas, categorias, experiência e prioridades. Um agente de arquitetura apoia especificação e documentação. O Claude Code analisa, implementa, testa e mantém a documentação.
+
+## 2. Regras de produto APROVADAS (não alterar sem autorização do PO)
+
+1. Partida em 3 etapas: (1) escolha da dificuldade, (2) sorteio de assunto da dificuldade escolhida, (3) pesquisa cronometrada seguida de apresentação cronometrada.
+2. Dificuldade escolhida pelo jogador; **somente o assunto é sorteado**.
+3. Durações (fonte única: `src/core/difficulty.ts`):
+
+   | Dificuldade | Pesquisa | Apresentação |
+   |---|---:|---:|
+   | Fácil | 15 min | 5 min |
+   | Médio | 10 min | 4 min |
+   | Difícil | 10 min | 4 min |
+
+4. Complexidade do assunto compatível com a dificuldade, atribuída editorialmente como atributo fixo do tema (nunca inferida por IA ou calculada). Fácil: conceito acessível, explicável com exemplos. Médio: conectar conceitos, mecanismos ou comparar perspectivas. Difícil: questão específica, implicações ou controvérsias, sem exigir conhecimento especializado inacessível.
+5. Categorias, subcategorias e temas são definidos pelo PO (catálogo editorial aprovado em `src/content/data/content.json`: 5 categorias × 2 subcategorias, 50 temas; cada subcategoria com 2 fáceis, 2 médios e 1 difícil). **Nunca inventar, reescrever ou acrescentar temas sem autorização.** Deve ser possível cadastrar/editar/ampliar conteúdo sem alterar a lógica central.
+6. Cronômetros: avanço manual para a próxima etapa; transição automática ao zerar; tempo restante claro; sem deriva por atrasos/re-renders da UI; comportamento consistente durante a interação.
+7. Encerramento oferece: curiosidade complementar do assunto, nova partida, compartilhar resumo da partida. Detalhes serão especificados depois.
+8. Sem pontuação, ranking ou avaliação da apresentação.
+9. MVP sem contas, autenticação, banco de dados ou histórico persistente. Cada partida é independente.
+10. Filtragem e sorteio (`src/core/topic-draw.ts`): dificuldade sempre obrigatória; nenhuma categoria marcada = todas; categoria principal inclui suas subcategorias; subcategoria restringe; seleções combinam por união, sem duplicar temas; sorteio só entre elegíveis, sem repetir na sessão até esgotá-los (depois, novo ciclo); sem elegíveis, resultado explícito `no-eligible-topics` (nunca tema fora do filtro).
+
+## 3. Restrições de escopo (NÃO implementar sem aprovação explícita do PO)
+
+Interface visual definitiva, fluxo completo de partida, máquina de fases/cronômetros, curiosidades, compartilhamento, banco de dados, autenticação, usuários, histórico, pontuação, rankings, backend, analytics, serviços pagos, qualquer funcionalidade não listada na seção 2. Se uma tarefa exigir decisão de produto ausente, **pergunte ao PO** em vez de assumir; registre a pendência no README (seção "Estado atual").
+
+## 4. Stack e justificativa
+
+| Camada | Escolha | Motivo |
+|---|---|---|
+| Build/dev | Vite | Gera site 100% estático (hospedagem gratuita), rápido, config mínima |
+| UI | React + TypeScript (strict) | Estado de UI complexo (fases, timers) com ecossistema de testes maduro; UI isolada do núcleo, o que mantém a troca de framework barata |
+| Dados | JSON + Zod | Conteúdo editável sem código; validação de schema em testes e na carga |
+| Testes | Vitest + Testing Library (jsdom) | Mesma config do Vite, relógio falso nativo (`vi.useFakeTimers`) |
+| Qualidade | ESLint (flat config) + `tsc --noEmit` | Detecção estática barata |
+| Gerenciador | npm | Já disponível; sem dependência extra de tooling |
+
+Alternativas descartadas: Svelte/Solid (bundle menor, mas ecossistema de testes/contribuidores menor — sem ganho que justifique), JS puro (estado de fases/timers fica frágil sem tipagem e componentização), Next/Astro/SSR (complexidade e risco de exigir servidor sem necessidade: não há SEO nem conteúdo dinâmico no servidor). Revisar se surgir necessidade de backend (ex.: compartilhamento com link persistente) — via ADR.
+
+Estilo: CSS próprio com variáveis (tokens) em `src/app/`; sem framework de UI. Identidade visual ainda não definida pelo PO.
+
+## 5. Arquitetura
+
+```
+UI (React, src/app)  ──usa──▶  Núcleo do jogo (TS puro, src/core)
+        │                              ▲
+        └──────usa──▶  Conteúdo (src/content: schema + validação + dados JSON)
+```
+
+- **`src/core`**: regras do jogo em TypeScript puro, **sem importar React/DOM**. Relógio, aleatoriedade e armazenamento entram por parâmetro (injeção) para tornar testes determinísticos. Atualmente: configuração de dificuldades (`difficulty.ts`) e filtragem/sorteio de temas (`topic-draw.ts`, com `random` injetável).
+- **`src/content`**: catálogo. `schema.ts` (Zod), `validate.ts` (schema + integridade referencial), `catalog.ts` (`CATALOG`: catálogo validado na carga), `data/content.json` (dados editoriais).
+- **`src/app`**: componentes React e estilos. Sem regra de negócio; apenas apresenta estado e dispara ações do núcleo.
+- Dependência permitida: `app → core`, `app → content`, `content → core` (apenas tipos/constantes). **Proibido** `core → app`.
+
+Diretrizes para as próximas peças (ainda NÃO implementadas): máquina de fases como função pura/reducer em `core`; cronômetro baseado em **timestamp-alvo** (deadline via relógio injetável), nunca em contagem de ticks, e a UI apenas consulta o tempo restante periodicamente.
+
+## 6. Estrutura de diretórios
+
+```
+/
+├─ CLAUDE.md  README.md  package.json  tsconfig.json  vite.config.ts
+├─ eslint.config.js  .editorconfig  .gitignore  index.html
+└─ src/
+   ├─ main.tsx            entrada React
+   ├─ app/                UI (App.tsx, styles.css, componentes futuros)
+   ├─ core/               regras puras do jogo (+ *.test.ts ao lado)
+   ├─ content/            schema, validação e data/content.json
+   └─ test/setup.ts       configuração global dos testes
+```
+
+Testes ficam ao lado do código (`x.ts` ↔ `x.test.ts`). Criar subpastas apenas quando houver 3+ arquivos coesos.
+
+## 7. Convenções de código
+
+- TypeScript `strict` + `noUncheckedIndexedAccess`. Proibido `any` e `@ts-ignore` sem justificativa em comentário.
+- Arquivos `kebab-case` ou nome do componente em `PascalCase.tsx`; funções/variáveis `camelCase`; tipos/componentes `PascalCase`; constantes globais `UPPER_SNAKE_CASE`; ids de categorias/subcategorias `kebab-case` minúsculo; ids de temas no padrão editorial `AAA-000` (ex.: `MAT-001`), estáveis.
+- Identificadores de código em inglês; textos exibidos ao usuário e documentação em português (pt-BR). Textos de UI não devem ficar espalhados: centralizar quando houver mais de uma tela.
+- Funções pequenas, uma responsabilidade, preferir funções puras e imutabilidade. Erros explícitos (classes de erro/Result); nunca engolir exceções nem retornar valor padrão enganoso.
+- Componentes React: funcionais, hooks, lógica não trivial extraída para `core` ou hooks dedicados.
+- Acessibilidade: HTML semântico, foco visível, contraste adequado, `aria-live` apropriado para o cronômetro (sem anunciar cada segundo), respeitar `prefers-reduced-motion`.
+- Princípios: KISS, DRY, SOLID quando pertinente, separação de responsabilidades. Sem abstração sem 2º uso real.
+- Modularização: valores aprovados (durações etc.) em um único lugar; reutilizar antes de criar.
+
+## 8. Testes e qualidade
+
+- Comando único de verificação: `npm run check` (typecheck + lint + testes). Deve passar antes de concluir qualquer tarefa; `npm run build` também quando tocar build/config.
+- Pirâmide: maioria unitário em `core`/`content`; testes de componente (Testing Library) para fluxos de UI; sem E2E até haver fluxo completo.
+- Tempo: usar `vi.useFakeTimers()` e relógio injetável. **Proibido** `sleep`/timeouts reais em testes.
+- Aleatoriedade: injetar `random`; nunca depender de sorteio real em asserts.
+- Dados: o teste em `validate.test.ts` valida o `content.json` real; todo novo conteúdo deve passar nele. Fixtures de teste ficam no teste, **nunca** misturadas ao conteúdo real.
+- Bug: escrever primeiro um teste que falhe pela razão certa. **Nunca** enfraquecer/remover asserts ou pular testes para ficar verde; se um teste estiver errado, justifique.
+- Relate fielmente: o que foi executado, o que falhou, o que não foi verificado.
+
+## 9. Dados (conteúdo)
+
+- Modelo: `categories[{id, name, subcategories[{id, name}]}]` e `topics[{id, title, guidance, categoryId, subcategoryId, difficulty}]`. `guidance` é o direcionamento investigativo (orienta, não entrega resposta). Objetos estritos (campo desconhecido é erro). Novos campos (ex.: curiosidade) só com especificação do PO; ao adicionar, atualizar schema, validação, testes e esta seção.
+- Regras de integridade (em `validate.ts`): ids únicos (categorias, subcategorias e temas) e no padrão, textos não vazios, dificuldade válida, categoria e subcategoria existentes e subcategoria pertencente à categoria do tema.
+- A distribuição editorial aprovada é verificada em `validate.test.ts` (não em `validate.ts`); ampliar o catálogo exige atualizar esse teste com aprovação do PO.
+- Nunca inventar conteúdo para "preencher". Não remover/alterar silenciosamente itens existentes; mudanças de conteúdo são revisáveis em diff.
+- Conteúdo é público (vai no bundle): não colocar nada sensível.
+
+## 10. Segurança
+
+- App estático sem backend: sem segredos. **Nunca** commitar `.env`, chaves ou tokens; não usar `VITE_*` para dados sensíveis (vão ao bundle).
+- Sem `dangerouslySetInnerHTML`, `eval` ou injeção de HTML a partir de dados; renderizar texto via React. Se o compartilhamento exigir URL/Web Share, validar e codificar toda entrada.
+- Validar toda entrada externa (conteúdo, parâmetros de URL, se existirem) com Zod antes de usar.
+- Não coletar dados pessoais nem adicionar analytics/terceiros sem aprovação (LGPD). Sem cookies/armazenamento persistente no MVP.
+- Rodar `npm audit` ao adicionar/atualizar dependências e tratar achados relevantes.
+
+## 11. Dependências
+
+- Mínimo possível. Antes de adicionar: o problema é real? A plataforma/TS resolve? Mantida, licença compatível, tamanho/impacto no bundle, e sem custo ou conta externa.
+- Justificar no PR/commit e registrar no README (seção Stack) se for estrutural. Versões fixadas pelo `package-lock.json` (commitado). Usar `npm install`; sem misturar gerenciadores.
+- Proibido: serviços pagos, SDKs de terceiros com rastreamento, dependência de CDN em runtime.
+
+## 12. Documentação
+
+- Manter `README.md` e este arquivo **sincronizados com o código** no mesmo commit da mudança. Não documentar como pronto o que não existe.
+- Decisões arquiteturais relevantes: registrar em `docs/adr/NNNN-titulo.md` (contexto, decisão, alternativas, consequências) — criar a pasta quando houver a primeira ADR.
+- Ao concluir uma funcionalidade: atualizar "Estado atual" do README e remover pendências resolvidas.
+- Comentários explicam o "porquê", não o "o quê".
+
+## 13. Mudanças arquiteturais
+
+Antes de alterar estrutura, stack, persistência, contratos de dados ou introduzir backend: (1) descrever problema e requisitos reais; (2) comparar ao menos uma alternativa mais simples; (3) registrar ADR; (4) obter aprovação do PO quando afetar produto/custo; (5) implementar em passos pequenos e reversíveis com testes. Evitar escalabilidade especulativa; definir gatilhos mensuráveis para evoluir (ex.: necessidade comprovada de persistência ou compartilhamento por link).
+
+## 14. Fluxo de trabalho
+
+1. Ler este arquivo e o "Estado atual" do README. 2. Confirmar que a tarefa está no escopo aprovado. 3. Planejar critérios de teste. 4. Implementar o mínimo coerente. 5. `npm run check`. 6. Atualizar docs. 7. Relatar resultado, pendências e decisões que dependem do PO.
+
+Comandos: `npm install` · `npm run dev` · `npm run check` · `npm test` · `npm run build` · `npm run preview`.
