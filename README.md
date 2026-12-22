@@ -48,11 +48,13 @@ Aplicação estática (sem backend). Três camadas com dependência em um só se
 
 ```
 ├─ CLAUDE.md            governança técnica (sessões do Claude Code)
-├─ README.md
+├─ README.md  CONTRIBUTING.md  CODE_OF_CONDUCT.md
+├─ .github/           modelos de issue e de Pull Request
 ├─ package.json  tsconfig.json  vite.config.ts  eslint.config.js
 ├─ index.html
 ├─ public/            arquivos estáticos copiados como estão (favicon)
 ├─ docs/adr/          decisões arquiteturais (ADR)
+├─ docs/conteudo.md   guia de contribuição de conteúdo
 └─ src/
    ├─ main.tsx
    ├─ app/              interface React: telas, componentes, estilos e textos
@@ -63,7 +65,7 @@ Aplicação estática (sem backend). Três camadas com dependência em um só se
 
 ## Pré-requisitos
 
-- Node.js 20 ou superior (desenvolvido com Node 24) e npm.
+- Node.js 22 ou superior (desenvolvido com Node 24) e npm.
 - Git (opcional, para contribuir).
 
 ## Instalação
@@ -84,10 +86,15 @@ npm run preview   # serve o build localmente
 
 ```bash
 npm test          # testes (Vitest)
+npm run validate:content # só a validação do catálogo real
 npm run typecheck # checagem de tipos
 npm run lint      # ESLint
 npm run check     # typecheck + lint + testes
 ```
+
+## Como contribuir
+
+Contribuições de conteúdo (novos temas, revisões e traduções) são a prioridade do projeto e não exigem experiência com programação. Leia o [guia de contribuição](CONTRIBUTING.md), o [guia de conteúdo](docs/conteudo.md) e o [Código de Conduta](CODE_OF_CONDUCT.md). Ideias de tema podem ser enviadas pelo formulário **Sugestão de tema** em Issues.
 
 ## Catálogo de temas
 
@@ -130,4 +137,4 @@ Existe:
 
 Não existe ainda: deploy. Fora do MVP por decisão do PO: curiosidade complementar e compartilhamento de resumo.
 
-Pendências dependentes do Product Owner: formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`); provedor de hospedagem; idioma(s) do jogo; aviso ao recarregar/fechar a página durante uma etapa (hoje a partida em andamento se perde, pois não há persistência).
+Pendências dependentes do Product Owner: licença do projeto (sem ela, contribuições externas não são incorporadas); canal de contato para o Código de Conduta (provisoriamente o LinkedIn do mantenedor); formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`); provedor de hospedagem; idioma(s) do jogo; aviso ao recarregar/fechar a página durante uma etapa (hoje a partida em andamento se perde, pois não há persistência).

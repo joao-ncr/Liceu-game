@@ -1,0 +1,76 @@
+name: Sugestão de tema
+description: Proponha um novo tema para o catálogo, sem precisar programar.
+title: "[Tema] "
+labels: ["conteúdo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Preencha os campos abaixo; o mantenedor revisa o texto e cuida do restante (ID, arquivo e validação).
+        Regras de qualidade: veja o [guia de conteúdo](https://github.com/joao-ncr/Liceu-game/blob/main/docs/conteudo.md#regras-de-qualidade-do-texto).
+  - type: input
+    id: titulo
+    attributes:
+      label: Título do tema
+      description: Curto e específico, sem ponto final.
+      placeholder: "Ex.: Paradoxo do aniversário"
+    validations:
+      required: true
+  - type: textarea
+    id: direcionamento
+    attributes:
+      label: Direcionamento da pesquisa
+      description: Uma ou duas frases começando com "Investigue…". Indique o que pesquisar, sem entregar a resposta.
+      placeholder: "Investigue por que, em um grupo de apenas 23 pessoas, a chance de duas fazerem aniversário no mesmo dia já passa de 50%, e por que a intuição costuma errar."
+    validations:
+      required: true
+  - type: dropdown
+    id: subcategoria
+    attributes:
+      label: Categoria e subcategoria
+      options:
+        - Ciências › Matemática
+        - Ciências › Física
+        - Tecnologia › Computação
+        - Tecnologia › Engenharia
+        - Humanidades › Filosofia
+        - Humanidades › História
+        - Artes e Cultura › Cinema
+        - Artes e Cultura › Arquitetura
+        - Sociedade › Economia
+        - Sociedade › Política
+        - Outra (explique abaixo)
+    validations:
+      required: true
+  - type: dropdown
+    id: dificuldade
+    attributes:
+      label: Dificuldade
+      description: "Fácil: conceito acessível, explicável com exemplos. Médio: conectar conceitos, explicar um mecanismo ou comparar perspectivas. Difícil: questão específica, implicações ou controvérsias, sem exigir conhecimento especializado inacessível."
+      options:
+        - Fácil
+        - Médio
+        - Difícil
+    validations:
+      required: true
+  - type: textarea
+    id: fontes
+    attributes:
+      label: Fontes confiáveis para verificar o tema
+      description: Uma ou mais referências (livros, artigos, enciclopédias) que confirmem que o tema é real e pesquisável.
+    validations:
+      required: true
+  - type: textarea
+    id: traducao
+    attributes:
+      label: Tradução para o inglês (opcional)
+      description: Título e direcionamento em inglês, se você souber.
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Confirmações
+      options:
+        - label: O texto é de minha autoria (não foi copiado de outra fonte).
+          required: true
+        - label: O direcionamento orienta a pesquisa sem entregar a resposta.
+          required: true

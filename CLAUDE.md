@@ -70,10 +70,13 @@ Cronômetro e fases (implementados; manter estas garantias ao estender):
 
 ```
 /
-├─ CLAUDE.md  README.md  package.json  tsconfig.json  vite.config.ts
+├─ CLAUDE.md  README.md  CONTRIBUTING.md  CODE_OF_CONDUCT.md
+├─ package.json  tsconfig.json  vite.config.ts
 ├─ eslint.config.js  .editorconfig  .gitignore  index.html
 ├─ public/               estáticos servidos como estão (favicon.svg)
+├─ .github/              modelos de issue/PR (e workflows de CI/deploy)
 ├─ docs/adr/             decisões arquiteturais (ADR)
+├─ docs/conteudo.md      guia de contribuição de conteúdo (manter alinhado a schema/validação)
 └─ src/
    ├─ main.tsx            entrada React
    ├─ app/                UI: App.tsx, screens/, components/, hooks/, styles/, copy.ts, links.ts, selection.ts
@@ -109,7 +112,7 @@ Testes ficam ao lado do código (`x.ts` ↔ `x.test.ts`). Criar subpastas apenas
 
 - Modelo: `categories[{id, name, subcategories[{id, name}]}]` e `topics[{id, title, guidance, categoryId, subcategoryId, difficulty}]`. `guidance` é o direcionamento investigativo (orienta, não entrega resposta). Objetos estritos (campo desconhecido é erro). Novos campos (ex.: curiosidade) só com especificação do PO; ao adicionar, atualizar schema, validação, testes e esta seção.
 - Regras de integridade (em `validate.ts`): ids únicos (categorias, subcategorias e temas) e no padrão, textos não vazios, dificuldade válida, categoria e subcategoria existentes e subcategoria pertencente à categoria do tema.
-- A distribuição editorial aprovada é verificada em `validate.test.ts` (não em `validate.ts`); ampliar o catálogo exige atualizar esse teste com aprovação do PO.
+- A distribuição editorial aprovada e a convenção de um prefixo de id por subcategoria são verificadas em `validate.test.ts` (não em `validate.ts`); ampliar o catálogo exige atualizar esse teste com aprovação do PO.
 - Nunca inventar conteúdo para "preencher". Não remover/alterar silenciosamente itens existentes; mudanças de conteúdo são revisáveis em diff.
 - Conteúdo é público (vai no bundle): não colocar nada sensível.
 
@@ -133,6 +136,7 @@ Testes ficam ao lado do código (`x.ts` ↔ `x.test.ts`). Criar subpastas apenas
 - Decisões arquiteturais relevantes: registrar em `docs/adr/NNNN-titulo.md` (contexto, decisão, alternativas, consequências). Existentes: `0001` cronômetro por prazo final e máquina de fases pura.
 - Ao concluir uma funcionalidade: atualizar "Estado atual" do README e remover pendências resolvidas.
 - Comentários explicam o "porquê", não o "o quê".
+- Contribuição externa: `CONTRIBUTING.md` (prioridades: conteúdo primeiro; motor do jogo só com justificativa técnica e revisão), `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1, pt-BR), `docs/conteudo.md` e modelos em `.github/`. Ao mudar schema, validação, IDs ou scripts, atualizar esses guias no mesmo commit. Licença: pendente de decisão do PO (não criar `LICENSE` sem aprovação).
 
 ## 13. Mudanças arquiteturais
 

@@ -146,6 +146,18 @@ describe('catálogo real (src/content/data/content.json)', () => {
     }
   });
 
+  it('usa um único prefixo de id por subcategoria (evita colisões entre contribuições)', () => {
+    const subcategoriesByPrefix = new Map<string, Set<string>>();
+    const prefixesBySubcategory = new Map<string, Set<string>>();
+    for (const topic of CATALOG.topics) {
+      const prefix = topic.id.slice(0, 3);
+      subcategoriesByPrefix.set(prefix, (subcategoriesByPrefix.get(prefix) ?? new Set()).add(topic.subcategoryId));
+      prefixesBySubcategory.set(topic.subcategoryId, (prefixesBySubcategory.get(topic.subcategoryId) ?? new Set()).add(prefix));
+    }
+    for (const [prefix, subcategories] of subcategoriesByPrefix) expect([...subcategories], prefix).toHaveLength(1);
+    for (const [subcategory, prefixes] of prefixesBySubcategory) expect([...prefixes], subcategory).toHaveLength(1);
+  });
+
   it('integra-se ao motor de filtragem', () => {
     const hard = filterTopics(CATALOG.topics, { difficulty: 'hard', categoryIds: [], subcategoryIds: [] });
     expect(hard).toHaveLength(10);
