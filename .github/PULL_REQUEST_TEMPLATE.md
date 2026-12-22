@@ -16,7 +16,7 @@
 
 ## Checklist
 
-- [ ] Li o [guia de contribuição](../CONTRIBUTING.md) e, se for conteúdo, o [guia de conteúdo](../docs/conteudo.md).
+- [ ] Li o [guia de contribuição](https://github.com/joao-ncr/Liceu-game/blob/main/CONTRIBUTING.md) e, se for conteúdo, o [guia de conteúdo](https://github.com/joao-ncr/Liceu-game/blob/main/docs/conteudo.md).
 - [ ] `npm run check` e `npm run build` passam localmente.
 - [ ] Mudanças de comportamento têm testes; nenhum teste foi enfraquecido ou removido para passar.
 - [ ] Textos de interface estão nos arquivos de textos por idioma, não nos componentes.

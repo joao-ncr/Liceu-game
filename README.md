@@ -131,6 +131,8 @@ Endereço previsto: **https://joao-ncr.github.io/Liceu-game/** (HTTPS automátic
 1. No GitHub, abra o repositório → **Settings** → **Pages**.
 2. Em **Build and deployment** → **Source**, escolha **GitHub Actions**.
 3. Leve o código para `main` (por Pull Request de `feat/mvp-jogavel` para `main`). O push em `main` dispara o deploy; o endereço aparece em **Settings → Pages** e no resumo da execução em **Actions**.
+Se o código chegar a `main` antes do passo 2, o deploy falha na etapa `configure-pages` (Pages ainda desativado): depois de ativar, abra **Actions → Deploy (GitHub Pages)** e use **Re-run all jobs** (ou **Run workflow**).
+
 4. Opcional: em **Settings → Pages**, confirme **Enforce HTTPS** (já ativo por padrão em `github.io`).
 
 Para publicar a partir de outra branch sem passar por `main`, é preciso liberá-la em **Settings → Environments → github-pages → Deployment branches** e disparar o workflow manualmente.
