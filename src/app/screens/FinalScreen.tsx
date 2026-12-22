@@ -1,7 +1,7 @@
 import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/Button';
 import { FinalIllustration } from '../components/illustrations/LibraryIllustration';
-import { FINAL_COPY } from '../copy';
+import { useI18n } from '../i18n/i18n';
 import { useHeadingFocus } from '../hooks/use-heading-focus';
 
 interface FinalScreenProps {
@@ -12,6 +12,7 @@ interface FinalScreenProps {
 /** Tela 7: encerramento definitivo, com ilustração e SOMENTE as duas ações aprovadas (D3). */
 export function FinalScreen({ onPlayAgain, onHome }: FinalScreenProps) {
   const headingRef = useHeadingFocus<HTMLHeadingElement>(true);
+  const { t } = useI18n();
 
   return (
     <div className="screen screen--final">
@@ -22,16 +23,16 @@ export function FinalScreen({ onPlayAgain, onHome }: FinalScreenProps) {
         </div>
         <section className="final__content" aria-labelledby="final-title">
           <h1 id="final-title" ref={headingRef} tabIndex={-1} className="final__title">
-            {FINAL_COPY.title}
+            {t.final.title}
           </h1>
-          <p className="final__message">{FINAL_COPY.message}</p>
-          <p className="final__closing">{FINAL_COPY.closing}</p>
+          <p className="final__message">{t.final.message}</p>
+          <p className="final__closing">{t.final.closing}</p>
           <div className="final__actions">
             <Button trailingIcon="refresh" onClick={onPlayAgain}>
-              {FINAL_COPY.playAgain}
+              {t.final.playAgain}
             </Button>
             <Button variant="secondary" onClick={onHome}>
-              {FINAL_COPY.home}
+              {t.final.home}
             </Button>
           </div>
         </section>

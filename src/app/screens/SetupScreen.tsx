@@ -4,7 +4,7 @@ import { Button } from '../components/Button';
 import { DifficultyPicker } from '../components/DifficultyPicker';
 import { SiteLinks } from '../components/SiteLinks';
 import { TopicFilters } from '../components/TopicFilters';
-import { SETUP_COPY } from '../copy';
+import { useI18n } from '../i18n/i18n';
 import { useHeadingFocus } from '../hooks/use-heading-focus';
 import { toggleId, type MatchSelection } from '../selection';
 
@@ -31,11 +31,12 @@ export function SetupScreen({
   focusHeading,
 }: SetupScreenProps) {
   const headingRef = useHeadingFocus<HTMLHeadingElement>(focusHeading);
+  const { t } = useI18n();
   const canStart = selection.difficulty !== null;
 
   let status: { text: string; alert: boolean } | null = null;
-  if (!canStart) status = { text: SETUP_COPY.needsDifficulty, alert: false };
-  else if (noEligibleTopics) status = { text: SETUP_COPY.noEligibleTopics, alert: true };
+  if (!canStart) status = { text: t.setup.needsDifficulty, alert: false };
+  else if (noEligibleTopics) status = { text: t.setup.noEligibleTopics, alert: true };
 
   return (
     <div className="screen screen--setup">
@@ -46,14 +47,14 @@ export function SetupScreen({
       <main className="setup">
         <div className="setup__main">
           <Button variant="quiet" leadingIcon="arrow-left" onClick={onBack} className="setup__back">
-            {SETUP_COPY.back}
+            {t.setup.back}
           </Button>
 
           <header className="setup__header">
             <h1 id="setup-title" ref={headingRef} tabIndex={-1}>
-              {SETUP_COPY.title}
+              {t.setup.title}
             </h1>
-            <p className="setup__subtitle">{SETUP_COPY.subtitle}</p>
+            <p className="setup__subtitle">{t.setup.subtitle}</p>
           </header>
 
           <DifficultyPicker
@@ -82,7 +83,7 @@ export function SetupScreen({
             disabled={!canStart}
             aria-describedby={status ? 'setup-status' : undefined}
           >
-            {SETUP_COPY.start}
+            {t.setup.start}
           </Button>
           {/* Região viva sempre montada: leitores de tela só anunciam mudanças de conteúdo. */}
           <p

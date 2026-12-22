@@ -4,7 +4,7 @@ import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/Button';
 import { Emblem } from '../components/Emblem';
 import { StageTimer } from '../components/StageTimer';
-import { PRESENTATION_COPY } from '../copy';
+import { useI18n } from '../i18n/i18n';
 import { useDocumentTitle } from '../hooks/use-document-title';
 import { useHeadingFocus } from '../hooks/use-heading-focus';
 
@@ -19,24 +19,25 @@ interface PresentationScreenProps {
 /** Tela 5: indica claramente o início da apresentação; o tempo restante em destaque. */
 export function PresentationScreen({ topic, countdown, now, onEnd }: PresentationScreenProps) {
   const headingRef = useHeadingFocus<HTMLHeadingElement>(true);
-  useDocumentTitle(PRESENTATION_COPY.documentTitle(formatClock(remainingMs(countdown, now))));
+  const { t } = useI18n();
+  useDocumentTitle(t.presentation.documentTitle(formatClock(remainingMs(countdown, now))));
 
   return (
     <div className="screen screen--presentation">
       <BrandHeader>
-        <StageTimer countdown={countdown} now={now} stageLabel={PRESENTATION_COPY.stage} />
+        <StageTimer countdown={countdown} now={now} stageLabel={t.presentation.stage} />
       </BrandHeader>
       <main className="transition presentation">
         <Emblem icon="mic" variant="plain" />
         <h1 ref={headingRef} tabIndex={-1}>
-          {PRESENTATION_COPY.title}
+          {t.presentation.title}
         </h1>
-        <p className="transition__message">{PRESENTATION_COPY.message}</p>
+        <p className="transition__message">{t.presentation.message}</p>
         <p className="presentation__topic">
-          <span>{PRESENTATION_COPY.topicLabel}</span> {topic.title}
+          <span>{t.presentation.topicLabel}</span> {topic.title}
         </p>
         <Button variant="quiet" onClick={onEnd} className="presentation__end">
-          {PRESENTATION_COPY.end}
+          {t.presentation.end}
         </Button>
       </main>
     </div>

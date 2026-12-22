@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CATALOG } from '../content/catalog';
 import { FIXTURE } from '../test/fixtures';
@@ -142,9 +142,14 @@ describe('Encerramento', () => {
     expect(heading('Parabéns!')).toHaveFocus();
     expect(screen.getByText('Você concluiu sua partida no Liceu.')).toBeInTheDocument();
     expect(screen.getByText('Continuar aprendendo é sempre uma boa ideia.')).toBeInTheDocument();
-    expect(screen.getAllByRole('button').map((button) => button.textContent)).toEqual([
+    // Ações da tela (D3): só as duas aprovadas. O cabeçalho traz apenas o seletor de idioma, global.
+    expect(within(screen.getByRole('main')).getAllByRole('button').map((button) => button.textContent)).toEqual([
       'Jogar novamente',
       'Voltar ao início',
+    ]);
+    expect(within(screen.getByRole('banner')).getAllByRole('button').map((button) => button.textContent)).toEqual([
+      'PTPortuguês (Brasil)',
+      'ENEnglish',
     ]);
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
     expect(screen.queryByText(/pontos|pontuação|nota/i)).not.toBeInTheDocument();

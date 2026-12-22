@@ -364,11 +364,35 @@
 }
 
 @media (max-width: 36rem) {
+  /* Cabeçalho da partida (marca + cronômetro + idioma) precisa caber em 360 px. */
+  .brand-header,
+  .brand-header__aside {
+    gap: var(--space-3);
+  }
+
+  .stage-timer {
+    gap: var(--space-2);
+  }
+
   .stage-timer__track {
-    width: 4rem;
+    width: 3rem;
+  }
+
+  .language-switch__option {
+    min-width: 2rem;
   }
 
   .research {
     gap: var(--space-7);
+  }
+}
+
+@media (max-width: 24rem) {
+  .brand__name {
+    font-size: 1.3rem;
+  }
+
+  .stage-timer__track {
+    width: 2.5rem;
   }
 }

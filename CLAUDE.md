@@ -27,6 +27,7 @@ Jogo web individual de aprendizado espontâneo: o jogador escolhe uma dificuldad
 8. Sem pontuação, ranking ou avaliação da apresentação.
 9. MVP sem contas, autenticação, banco de dados ou histórico persistente. Cada partida é independente.
 10. Filtragem e sorteio (`src/core/topic-draw.ts`): dificuldade sempre obrigatória; nenhuma categoria marcada = todas; categoria principal inclui suas subcategorias; subcategoria restringe; seleções combinam por união, sem duplicar temas; sorteio só entre elegíveis, sem repetir na sessão até esgotá-los (depois, novo ciclo); sem elegíveis, resultado explícito `no-eligible-topics` (nunca tema fora do filtro).
+11. Idiomas (fase Open Source, aprovado pelo PO): interface em português (`pt-BR`, idioma de origem e fallback) e inglês (`en`), com seletor acessível no cabeçalho de todas as telas. A troca só altera textos, nunca a partida em andamento. A única preferência persistida é o idioma (`localStorage`, chave `liceu:locale`); valor ausente, inválido ou armazenamento indisponível → português.
 
 ## 3. Restrições de escopo (NÃO implementar sem aprovação explícita do PO)
 
@@ -57,7 +58,7 @@ UI (React, src/app)  ──usa──▶  Núcleo do jogo (TS puro, src/core)
 
 - **`src/core`**: regras do jogo em TypeScript puro, **sem importar React/DOM**. Relógio, aleatoriedade e armazenamento entram por parâmetro (injeção) para tornar testes determinísticos. Atualmente: configuração de dificuldades (`difficulty.ts`), filtragem/sorteio de temas (`topic-draw.ts`, com `random` injetável) preparação da partida (`match.ts`: `prepareMatch` compõe o sorteio com as durações aprovadas), cronômetro (`countdown.ts`) e máquina de fases (`match-phase.ts`).
 - **`src/content`**: catálogo. `schema.ts` (Zod), `validate.ts` (schema + integridade referencial), `catalog.ts` (`CATALOG`: catálogo validado na carga), `data/content.json` (dados editoriais).
-- **`src/app`**: componentes React e estilos. Sem regra de negócio; apenas apresenta estado e dispara ações do núcleo. `App.tsx` orquestra telas e estado da sessão em memória; `screens/` (uma tela por etapa), `components/` (peças reutilizáveis e `illustrations/`), `hooks/`, `styles/` (fontes → tokens → base → componentes → telas), `copy.ts` (textos de UI), `links.ts` (links externos) e `selection.ts` (seleção da preparação → `TopicFilter`, sem reinterpretar regras).
+- **`src/app`**: componentes React e estilos. Sem regra de negócio; apenas apresenta estado e dispara ações do núcleo. `App.tsx` orquestra telas e estado da sessão em memória; `screens/` (uma tela por etapa), `components/` (peças reutilizáveis e `illustrations/`), `hooks/`, `styles/` (fontes → tokens → base → componentes → telas), `i18n/` (textos por idioma em `pt-BR.ts`/`en.ts`, contexto `useI18n` e preferência salva), `links.ts` (links externos) e `selection.ts` (seleção da preparação → `TopicFilter`, sem reinterpretar regras).
 - Dependência permitida: `app → core`, `app → content`, `content → core` (apenas tipos/constantes). **Proibido** `core → app`.
 
 Cronômetro e fases (implementados; manter estas garantias ao estender):
@@ -79,7 +80,7 @@ Cronômetro e fases (implementados; manter estas garantias ao estender):
 ├─ docs/conteudo.md      guia de contribuição de conteúdo (manter alinhado a schema/validação)
 └─ src/
    ├─ main.tsx            entrada React
-   ├─ app/                UI: App.tsx, screens/, components/, hooks/, styles/, copy.ts, links.ts, selection.ts
+   ├─ app/                UI: App.tsx, screens/, components/, hooks/, styles/, i18n/, links.ts, selection.ts
    ├─ core/               regras puras do jogo (+ *.test.ts ao lado)
    ├─ content/            schema, validação e data/content.json
    └─ test/setup.ts       configuração global dos testes
@@ -91,7 +92,7 @@ Testes ficam ao lado do código (`x.ts` ↔ `x.test.ts`). Criar subpastas apenas
 
 - TypeScript `strict` + `noUncheckedIndexedAccess`. Proibido `any` e `@ts-ignore` sem justificativa em comentário.
 - Arquivos `kebab-case` ou nome do componente em `PascalCase.tsx`; funções/variáveis `camelCase`; tipos/componentes `PascalCase`; constantes globais `UPPER_SNAKE_CASE`; ids de categorias/subcategorias `kebab-case` minúsculo; ids de temas no padrão editorial `AAA-000` (ex.: `MAT-001`), estáveis.
-- Identificadores de código em inglês; textos exibidos ao usuário e documentação em português (pt-BR). Textos de UI não devem ficar espalhados: centralizar quando houver mais de uma tela.
+- Identificadores de código em inglês; textos exibidos ao usuário têm o português (pt-BR) como origem; documentação em português. Textos de UI nunca ficam nos componentes: ficam em `src/app/i18n/<idioma>.ts`. Todo texto novo entra em todos os idiomas (o tipo `Messages` exige; `messages.test.ts` acusa chave faltante ou vazia).
 - Funções pequenas, uma responsabilidade, preferir funções puras e imutabilidade. Erros explícitos (classes de erro/Result); nunca engolir exceções nem retornar valor padrão enganoso.
 - Componentes React: funcionais, hooks, lógica não trivial extraída para `core` ou hooks dedicados.
 - Acessibilidade: HTML semântico, foco visível, contraste adequado, `aria-live` apropriado para o cronômetro (sem anunciar cada segundo), respeitar `prefers-reduced-motion`.
@@ -122,7 +123,7 @@ Testes ficam ao lado do código (`x.ts` ↔ `x.test.ts`). Criar subpastas apenas
 - App estático sem backend: sem segredos. **Nunca** commitar `.env`, chaves ou tokens; não usar `VITE_*` para dados sensíveis (vão ao bundle).
 - Sem `dangerouslySetInnerHTML`, `eval` ou injeção de HTML a partir de dados; renderizar texto via React. Se o compartilhamento exigir URL/Web Share, validar e codificar toda entrada.
 - Validar toda entrada externa (conteúdo, parâmetros de URL, se existirem) com Zod antes de usar.
-- Não coletar dados pessoais nem adicionar analytics/terceiros sem aprovação (LGPD). Sem cookies/armazenamento persistente no MVP.
+- Não coletar dados pessoais nem adicionar analytics/terceiros sem aprovação (LGPD). Sem cookies; o único armazenamento persistente é a preferência de idioma (regra 11), nunca dados da partida ou pessoais.
 - Rodar `npm audit` ao adicionar/atualizar dependências e tratar achados relevantes.
 
 ## 11. Dependências
@@ -134,7 +135,7 @@ Testes ficam ao lado do código (`x.ts` ↔ `x.test.ts`). Criar subpastas apenas
 ## 12. Documentação
 
 - Manter `README.md` e este arquivo **sincronizados com o código** no mesmo commit da mudança. Não documentar como pronto o que não existe.
-- Decisões arquiteturais relevantes: registrar em `docs/adr/NNNN-titulo.md` (contexto, decisão, alternativas, consequências). Existentes: `0001` cronômetro por prazo final e máquina de fases pura.
+- Decisões arquiteturais relevantes: registrar em `docs/adr/NNNN-titulo.md` (contexto, decisão, alternativas, consequências). Existentes: `0001` cronômetro por prazo final e máquina de fases pura; `0002` internacionalização.
 - Ao concluir uma funcionalidade: atualizar "Estado atual" do README e remover pendências resolvidas.
 - Comentários explicam o "porquê", não o "o quê".
 - Contribuição externa: `CONTRIBUTING.md` (prioridades: conteúdo primeiro; motor do jogo só com justificativa técnica e revisão), `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1, pt-BR), `docs/conteudo.md` e modelos em `.github/`. Ao mudar schema, validação, IDs ou scripts, atualizar esses guias no mesmo commit. Licença: pendente de decisão do PO (não criar `LICENSE` sem aprovação).

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, type KeyboardEvent } from 'react';
 import { DIFFICULTIES, DIFFICULTY_CONFIG } from '../../core/difficulty';
-import { DIFFICULTY_COPY, RULES_COPY, formatMinutes } from '../copy';
+import { useI18n } from '../i18n/i18n';
 import { Icon } from './Icon';
 
 interface RulesDialogProps {
@@ -14,6 +14,7 @@ const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabi
  * painel (Tab/Shift+Tab), Esc fecha e o foco volta para quem abriu.
  */
 export function RulesDialog({ onClose }: RulesDialogProps) {
+  const { t } = useI18n();
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -54,41 +55,41 @@ export function RulesDialog({ onClose }: RulesDialogProps) {
         aria-labelledby={titleId}
       >
         <header className="dialog__header">
-          <h2 id={titleId}>{RULES_COPY.title}</h2>
+          <h2 id={titleId}>{t.rules.title}</h2>
           <button ref={closeRef} type="button" className="icon-link" onClick={onClose}>
             <Icon name="close" size={20} />
-            <span className="visually-hidden">{RULES_COPY.close}</span>
+            <span className="visually-hidden">{t.rules.close}</span>
           </button>
         </header>
 
         <ol className="dialog__steps">
-          {RULES_COPY.steps.map((step) => (
+          {t.rules.steps.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
 
         <table className="dialog__times">
-          <caption>{RULES_COPY.timesCaption}</caption>
+          <caption>{t.rules.timesCaption}</caption>
           <thead>
             <tr>
-              <th scope="col">{RULES_COPY.columns.difficulty}</th>
-              <th scope="col">{RULES_COPY.columns.research}</th>
-              <th scope="col">{RULES_COPY.columns.presentation}</th>
+              <th scope="col">{t.rules.columns.difficulty}</th>
+              <th scope="col">{t.rules.columns.research}</th>
+              <th scope="col">{t.rules.columns.presentation}</th>
             </tr>
           </thead>
           <tbody>
             {DIFFICULTIES.map((difficulty) => (
               <tr key={difficulty}>
-                <th scope="row">{DIFFICULTY_COPY[difficulty].label}</th>
-                <td>{formatMinutes(DIFFICULTY_CONFIG[difficulty].researchSeconds)}</td>
-                <td>{formatMinutes(DIFFICULTY_CONFIG[difficulty].presentationSeconds)}</td>
+                <th scope="row">{t.difficulty[difficulty]}</th>
+                <td>{t.minutes(DIFFICULTY_CONFIG[difficulty].researchSeconds)}</td>
+                <td>{t.minutes(DIFFICULTY_CONFIG[difficulty].presentationSeconds)}</td>
               </tr>
             ))}
           </tbody>
         </table>
 
         <ul className="dialog__notes">
-          {RULES_COPY.notes.map((note) => (
+          {t.rules.notes.map((note) => (
             <li key={note}>{note}</li>
           ))}
         </ul>

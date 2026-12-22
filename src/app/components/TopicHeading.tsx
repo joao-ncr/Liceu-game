@@ -1,6 +1,6 @@
 import type { Ref } from 'react';
 import type { Topic } from '../../content/schema';
-import { DIFFICULTY_COPY } from '../copy';
+import { useI18n } from '../i18n/i18n';
 
 interface TopicHeadingProps {
   readonly topic: Topic;
@@ -12,15 +12,16 @@ interface TopicHeadingProps {
 
 /** Tema sorteado como protagonista: classificação discreta, título e direcionamento. */
 export function TopicHeading({ topic, names, headingRef }: TopicHeadingProps) {
+  const { t } = useI18n();
   const labels = [
     names.get(topic.categoryId) ?? topic.categoryId,
     names.get(topic.subcategoryId) ?? topic.subcategoryId,
-    DIFFICULTY_COPY[topic.difficulty].label,
+    t.difficulty[topic.difficulty],
   ];
 
   return (
     <div className="topic-heading">
-      <ul className="topic-heading__labels" aria-label="Classificação do tema">
+      <ul className="topic-heading__labels" aria-label={t.topic.classification}>
         {labels.map((label) => (
           <li key={label}>{label}</li>
         ))}

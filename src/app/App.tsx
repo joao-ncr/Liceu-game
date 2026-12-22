@@ -1,11 +1,19 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CATALOG } from '../content/catalog';
+import type { Locale } from '../content/locale';
 import { buildNameIndex } from '../content/names';
 import type { Content, Topic } from '../content/schema';
 import { prepareMatch } from '../core/match';
 import { isTimed, matchReducer, startResearch, type MatchAction, type MatchState } from '../core/match-phase';
 import { RulesDialog } from './components/RulesDialog';
 import { useTicker } from './hooks/use-ticker';
+import { I18nContext, MESSAGES, type I18n } from './i18n/i18n';
+import {
+  getBrowserStorage,
+  readLocalePreference,
+  writeLocalePreference,
+  type PreferenceStorage,
+} from './i18n/preference';
 import { FinalScreen } from './screens/FinalScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { PresentationDoneScreen } from './screens/PresentationDoneScreen';
@@ -26,15 +34,22 @@ interface AppProps {
   readonly random?: () => number;
   /** Relógio em ms; injetável para testes. Só o instante atual importa (nunca ticks). */
   readonly clock?: () => number;
+  /**
+   * Onde a preferência de idioma é lembrada; `null` desativa a persistência.
+   * Padrão: `localStorage` do navegador, quando disponível.
+   */
+  readonly storage?: PreferenceStorage | null;
 }
 
 const systemClock = () => Date.now();
 
 /**
- * Orquestra telas e estado da sessão (em memória, sem persistência). Regras de
+ * Orquestra telas e estado da sessão (em memória; só o idioma é persistido). Regras de
  * filtragem, sorteio, durações, cronômetro e fases ficam no núcleo.
  */
-export function App({ catalog = CATALOG, random, clock = systemClock }: AppProps) {
+export function App({ catalog = CATALOG, random, clock = systemClock, storage }: AppProps) {
+  const [preferenceStorage] = useState(() => (storage === undefined ? getBrowserStorage() : storage));
+  const [locale, setLocaleState] = useState<Locale>(() => readLocalePreference(preferenceStorage));
   const [screen, setScreen] = useState<Screen>({ name: 'home' });
   const [selection, setSelection] = useState<MatchSelection>(EMPTY_SELECTION);
   const [drawnIds, setDrawnIds] = useState<ReadonlySet<string>>(() => new Set());
@@ -46,6 +61,23 @@ export function App({ catalog = CATALOG, random, clock = systemClock }: AppProps
   const [now, setNow] = useState(0);
 
   const names = useMemo(() => buildNameIndex(catalog), [catalog]);
+
+  // Trocar o idioma só altera textos: telas, partida e cronômetros seguem intactos.
+  const i18n = useMemo<I18n>(
+    () => ({
+      locale,
+      t: MESSAGES[locale],
+      setLocale: (next) => {
+        setLocaleState(next);
+        writeLocalePreference(preferenceStorage, next);
+      },
+    }),
+    [locale, preferenceStorage],
+  );
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   function goTo(next: Screen) {
     setHasNavigated(true);
@@ -112,7 +144,7 @@ export function App({ catalog = CATALOG, random, clock = systemClock }: AppProps
   const goHome = () => goTo({ name: 'home' });
 
   return (
-    <>
+    <I18nContext value={i18n}>
       {screen.name === 'home' && (
         <HomeScreen
           onStart={() => goTo({ name: 'setup' })}
@@ -162,6 +194,6 @@ export function App({ catalog = CATALOG, random, clock = systemClock }: AppProps
         <FinalScreen onPlayAgain={playAgain} onHome={goHome} />
       )}
       {rulesOpen && <RulesDialog onClose={() => setRulesOpen(false)} />}
-    </>
+    </I18nContext>
   );
 }

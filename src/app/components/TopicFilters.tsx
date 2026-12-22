@@ -1,5 +1,5 @@
 import type { Category } from '../../content/schema';
-import { SETUP_COPY, selectedFiltersLabel } from '../copy';
+import { useI18n } from '../i18n/i18n';
 import { Icon } from './Icon';
 
 interface TopicFiltersProps {
@@ -24,19 +24,20 @@ export function TopicFilters({
   onToggleSubcategory,
   onClear,
 }: TopicFiltersProps) {
+  const { t } = useI18n();
   const selectedCount = categoryIds.length + subcategoryIds.length;
 
   return (
     <details className="topic-filters">
       <summary className="topic-filters__summary">
         <Icon name="filter" size={18} />
-        <span className="topic-filters__title">{SETUP_COPY.filtersTitle}</span>
-        <span className="topic-filters__count">{selectedFiltersLabel(selectedCount)}</span>
+        <span className="topic-filters__title">{t.setup.filtersTitle}</span>
+        <span className="topic-filters__count">{selectedCount === 0 ? t.setup.filtersAll : t.setup.selectedFilters(selectedCount)}</span>
         <Icon name="chevron-down" size={18} className="topic-filters__chevron" />
       </summary>
 
       <div className="topic-filters__content">
-        <p className="topic-filters__hint">{SETUP_COPY.filtersHint}</p>
+        <p className="topic-filters__hint">{t.setup.filtersHint}</p>
 
         <div className="topic-filters__groups">
           {categories.map((category) => (
@@ -70,7 +71,7 @@ export function TopicFilters({
 
         {selectedCount > 0 && (
           <button type="button" className="text-link topic-filters__clear" onClick={onClear}>
-            {SETUP_COPY.filtersClear}
+            {t.setup.filtersClear}
           </button>
         )}
       </div>

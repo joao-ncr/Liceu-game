@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { Icon } from './Icon';
+import { LanguageSwitch } from './LanguageSwitch';
 
 interface BrandHeaderProps {
-  /** Conteúdo à direita: navegação na home, cronômetro durante a partida. */
+  /** Conteúdo à direita, antes do idioma: navegação na home, cronômetro durante a partida. */
   readonly children?: ReactNode;
 }
 
@@ -17,7 +18,10 @@ export function BrandHeader({ children }: BrandHeaderProps) {
         <Icon name="book" size={26} />
         <span className="brand__name">Liceu</span>
       </p>
-      {children && <div className="brand-header__aside">{children}</div>}
+      <div className="brand-header__aside">
+        {children}
+        <LanguageSwitch />
+      </div>
     </header>
   );
 }

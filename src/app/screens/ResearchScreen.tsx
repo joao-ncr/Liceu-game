@@ -5,7 +5,7 @@ import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/Button';
 import { StageTimer } from '../components/StageTimer';
 import { TopicHeading } from '../components/TopicHeading';
-import { RESEARCH_COPY } from '../copy';
+import { useI18n } from '../i18n/i18n';
 import { useDocumentTitle } from '../hooks/use-document-title';
 import { useHeadingFocus } from '../hooks/use-heading-focus';
 
@@ -21,21 +21,22 @@ interface ResearchScreenProps {
 /** Tela 3: o tema é o protagonista; o cronômetro fica discreto no cabeçalho. */
 export function ResearchScreen({ match, countdown, now, names, onEnd }: ResearchScreenProps) {
   const headingRef = useHeadingFocus<HTMLHeadingElement>(true);
-  useDocumentTitle(RESEARCH_COPY.documentTitle(formatClock(remainingMs(countdown, now))));
+  const { t } = useI18n();
+  useDocumentTitle(t.research.documentTitle(formatClock(remainingMs(countdown, now))));
 
   return (
     <div className="screen screen--research">
       <BrandHeader>
-        <StageTimer countdown={countdown} now={now} stageLabel={RESEARCH_COPY.stage} />
+        <StageTimer countdown={countdown} now={now} stageLabel={t.research.stage} />
       </BrandHeader>
 
       <main className="research">
         <TopicHeading topic={match.topic} names={names} headingRef={headingRef} />
 
         <footer className="research__footer">
-          <p className="research__hint">{RESEARCH_COPY.hint}</p>
+          <p className="research__hint">{t.research.hint}</p>
           <Button variant="quiet" onClick={onEnd}>
-            {RESEARCH_COPY.end}
+            {t.research.end}
           </Button>
         </footer>
       </main>

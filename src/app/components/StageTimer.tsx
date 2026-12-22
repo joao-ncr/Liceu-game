@@ -5,7 +5,7 @@ import {
   remainingMs,
   type Countdown,
 } from '../../core/countdown';
-import { TIMER_COPY } from '../copy';
+import { useI18n } from '../i18n/i18n';
 import { Icon } from './Icon';
 
 interface StageTimerProps {
@@ -22,6 +22,7 @@ interface StageTimerProps {
  * depois disso, então não há novo anúncio (D4). Sem som.
  */
 export function StageTimer({ countdown, now, stageLabel }: StageTimerProps) {
+  const { t } = useI18n();
   const remaining = remainingMs(countdown, now);
   const finalStretch = isFinalStretch(countdown, now);
   const fraction = remainingFraction(countdown, now);
@@ -30,14 +31,14 @@ export function StageTimer({ countdown, now, stageLabel }: StageTimerProps) {
     <div className={['stage-timer', finalStretch && 'stage-timer--final'].filter(Boolean).join(' ')}>
       <Icon name="clock" size={20} />
       <span role="timer" className="stage-timer__clock">
-        <span className="visually-hidden">{TIMER_COPY.remaining(stageLabel)} </span>
+        <span className="visually-hidden">{t.timer.remaining(stageLabel)} </span>
         {formatClock(remaining)}
       </span>
       <span className="stage-timer__track" aria-hidden="true">
         <span className="stage-timer__bar" style={{ transform: `scaleX(${fraction})` }} />
       </span>
       <span className="visually-hidden" aria-live="polite">
-        {finalStretch || remaining === 0 ? TIMER_COPY.finalMinute : ''}
+        {finalStretch || remaining === 0 ? t.timer.finalMinute : ''}
       </span>
     </div>
   );
