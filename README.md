@@ -27,6 +27,7 @@ Não há pontuação, ranking nem avaliação da apresentação. Cada partida é
 > Detalhes em [Estado atual](#estado-atual-do-desenvolvimento).
 
 - Seleção de dificuldade e, opcionalmente, de categorias/subcategorias; sorteio de tema com direcionamento investigativo.
+- Aviso do navegador ao tentar fechar ou recarregar a página durante a pesquisa ou a apresentação.
 - Cronômetros de pesquisa e apresentação sem pausa, com encerramento antecipado, transição automática ao fim do tempo, alerta visual no último minuto e contagem imune a atrasos da interface e à troca de abas.
 - Encerramento com "Jogar novamente" e "Voltar ao início". *Previstas para depois do MVP, a especificar pelo PO:* curiosidade complementar e compartilhamento de resumo.
 - Categorias e assuntos extensíveis por dados, sem alterar a lógica do jogo.
@@ -139,8 +140,9 @@ Existe:
 - Decisão de arquitetura do cronômetro e das fases registrada em [docs/adr/0001](docs/adr/0001-cronometro-por-prazo-e-maquina-de-fases.md).
 - Governança para contribuições (CONTRIBUTING, Código de Conduta, modelos de issue/PR, guia de conteúdo) e CI no GitHub Actions.
 - Interface em português e inglês ([ADR 0002](docs/adr/0002-internacionalizacao.md)): textos por idioma em `src/app/i18n/`, seletor acessível no cabeçalho, atributo `lang` do documento atualizado, preferência salva (`localStorage`, só o idioma) e fallback para português. Trocar o idioma durante a partida não afeta tema nem cronômetro.
+- Aviso de saída: durante pesquisa e apresentação, o navegador pede confirmação antes de fechar ou recarregar (`beforeunload`; mensagem padrão do navegador, pouco confiável em iOS/Safari móvel). Inativo nas demais telas.
 - Catálogo bilíngue: traduções por id em `src/content/data/translations/en.json`, validadas contra o catálogo, sem duplicar ids. Inglês cobre todas as categorias/subcategorias e uma amostra de 10 temas (um por subcategoria, nas três dificuldades); os outros 40 temas aparecem em português com aviso, aguardando tradução revisada.
 
 Não existe ainda: deploy. Fora do MVP por decisão do PO: curiosidade complementar e compartilhamento de resumo.
 
-Pendências dependentes do Product Owner: revisão da tradução para o inglês (interface e amostra de temas) e tradução dos 40 temas restantes; licença do projeto (sem ela, contribuições externas não são incorporadas); canal de contato para o Código de Conduta (provisoriamente o LinkedIn do mantenedor); formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`); provedor de hospedagem; aviso ao recarregar/fechar a página durante uma etapa (hoje a partida em andamento se perde, pois não há persistência).
+Pendências dependentes do Product Owner: revisão da tradução para o inglês (interface e amostra de temas) e tradução dos 40 temas restantes; licença do projeto (sem ela, contribuições externas não são incorporadas); canal de contato para o Código de Conduta (provisoriamente o LinkedIn do mantenedor); formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`); provedor de hospedagem.

@@ -28,6 +28,7 @@ Jogo web individual de aprendizado espontâneo: o jogador escolhe uma dificuldad
 9. MVP sem contas, autenticação, banco de dados ou histórico persistente. Cada partida é independente.
 10. Filtragem e sorteio (`src/core/topic-draw.ts`): dificuldade sempre obrigatória; nenhuma categoria marcada = todas; categoria principal inclui suas subcategorias; subcategoria restringe; seleções combinam por união, sem duplicar temas; sorteio só entre elegíveis, sem repetir na sessão até esgotá-los (depois, novo ciclo); sem elegíveis, resultado explícito `no-eligible-topics` (nunca tema fora do filtro).
 11. Idiomas (fase Open Source, aprovado pelo PO): interface e catálogo em português (`pt-BR`, idioma de origem e fallback) e inglês (`en`); tema sem tradução aparece em português, sinalizado; com seletor acessível no cabeçalho de todas as telas. A troca só altera textos, nunca a partida em andamento. A única preferência persistida é o idioma (`localStorage`, chave `liceu:locale`); valor ausente, inválido ou armazenamento indisponível → português.
+12. Aviso de saída (aprovado pelo PO): durante pesquisa e apresentação, fechar ou recarregar a página pede confirmação do navegador (`beforeunload`, mensagem genérica do navegador); inativo em todas as outras telas. Sem persistência da partida; não interfere nos cronômetros.
 
 ## 3. Restrições de escopo (NÃO implementar sem aprovação explícita do PO)
 
@@ -65,6 +66,7 @@ Cronômetro e fases (implementados; manter estas garantias ao estender):
 - `countdown.ts`: cronômetro baseado em **timestamp-alvo** (`deadline`); tempo restante sempre recalculado de `now`, nunca por contagem de ticks.
 - `match-phase.ts`: máquina de fases como reducer puro (pesquisa → pesquisa concluída → apresentação → apresentação concluída → finalizada); o tempo entra pelas ações. Toda transição parte só da fase de origem, então ações repetidas/atrasadas devolvem o **mesmo** estado (transição exatamente uma vez).
 - Detalhes e alternativas: `docs/adr/0001-cronometro-por-prazo-e-maquina-de-fases.md`.
+- `app/hooks/use-leave-guard.ts`: registra `beforeunload` só enquanto há cronômetro em andamento (mesma condição do ticker); limites dos navegadores documentados no hook.
 - `app/hooks/use-ticker.ts`: a UI só consulta o relógio (a cada 250 ms e imediatamente em `visibilitychange`/`pageshow`, pois abas ocultas estrangulam `setInterval`); o relógio é injetável (`App` prop `clock`).
 
 ## 6. Estrutura de diretórios

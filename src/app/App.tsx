@@ -6,6 +6,7 @@ import type { Content, Topic } from '../content/schema';
 import { prepareMatch } from '../core/match';
 import { isTimed, matchReducer, startResearch, type MatchAction, type MatchState } from '../core/match-phase';
 import { RulesDialog } from './components/RulesDialog';
+import { useLeaveGuard } from './hooks/use-leave-guard';
 import { useTicker } from './hooks/use-ticker';
 import { I18nContext, MESSAGES, type I18n } from './i18n/i18n';
 import {
@@ -115,6 +116,8 @@ export function App({
     },
     clock,
   );
+  // Sair ou recarregar durante uma etapa cronometrada perderia a partida: o navegador confirma antes.
+  useLeaveGuard(timing);
 
   function changeSelection(next: MatchSelection) {
     setSelection(next);
