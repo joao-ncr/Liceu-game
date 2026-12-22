@@ -20,6 +20,7 @@ const researchDone = matchReducer(research, { type: 'end-research' });
 const T1 = T0 + 900_000;
 const presentation = matchReducer(researchDone, { type: 'continue', now: T1 });
 const presentationDone = matchReducer(presentation, { type: 'end-presentation' });
+const curiosity = matchReducer(presentationDone, { type: 'conclude' });
 
 /** Todas as ações possíveis, para provar que fases ignoram as que não lhes cabem. */
 const ALL_ACTIONS: MatchAction[] = [
@@ -28,6 +29,7 @@ const ALL_ACTIONS: MatchAction[] = [
   { type: 'continue', now: T0 + 10_000_000 },
   { type: 'end-presentation' },
   { type: 'conclude' },
+  { type: 'finish' },
 ];
 
 describe('startResearch', () => {
@@ -57,7 +59,7 @@ describe('pesquisa', () => {
   });
 
   it('não pula etapas: continuar, encerrar apresentação ou concluir não têm efeito', () => {
-    for (const type of ['end-presentation', 'conclude'] as const) {
+    for (const type of ['end-presentation', 'conclude', 'finish'] as const) {
       expect(matchReducer(research, { type })).toBe(research);
     }
     expect(matchReducer(research, { type: 'continue', now: T0 })).toBe(research);
@@ -93,13 +95,24 @@ describe('apresentação', () => {
   });
 });
 
-describe('encerramento', () => {
-  it('conclui a partida a partir da apresentação encerrada', () => {
-    expect(matchReducer(presentationDone, { type: 'conclude' })).toEqual({ phase: 'finished', match });
+describe('curiosidade e encerramento', () => {
+  it('concluir a apresentação leva à curiosidade do mesmo tema, sem cronômetro', () => {
+    expect(curiosity).toEqual({ phase: 'curiosity', match });
+  });
+
+  it('a apresentação encerrada não pula a curiosidade', () => {
+    expect(matchReducer(presentationDone, { type: 'finish' })).toBe(presentationDone);
+  });
+
+  it('a curiosidade só avança com "finish" e ignora ações repetidas ou atrasadas', () => {
+    for (const action of ALL_ACTIONS.filter((a) => a.type !== 'finish')) {
+      expect(matchReducer(curiosity, action)).toBe(curiosity);
+    }
+    expect(matchReducer(curiosity, { type: 'finish' })).toEqual({ phase: 'finished', match });
   });
 
   it('a partida finalizada ignora qualquer ação', () => {
-    const finished = matchReducer(presentationDone, { type: 'conclude' });
+    const finished = matchReducer(curiosity, { type: 'finish' });
     for (const action of ALL_ACTIONS) expect(matchReducer(finished, action)).toBe(finished);
   });
 });
@@ -123,9 +136,8 @@ describe('transições exatamente uma vez', () => {
   });
 
   it('percorre a partida completa na ordem aprovada', () => {
-    const phases = [research, researchDone, presentation, presentationDone, matchReducer(presentationDone, { type: 'conclude' })].map(
-      (state) => state.phase,
-    );
-    expect(phases).toEqual(['research', 'research-done', 'presentation', 'presentation-done', 'finished']);
+    const finished = matchReducer(curiosity, { type: 'finish' });
+    const phases = [research, researchDone, presentation, presentationDone, curiosity, finished].map((state) => state.phase);
+    expect(phases).toEqual(['research', 'research-done', 'presentation', 'presentation-done', 'curiosity', 'finished']);
   });
 });

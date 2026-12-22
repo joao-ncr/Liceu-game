@@ -15,6 +15,7 @@ import {
   writeLocalePreference,
   type PreferenceStorage,
 } from './i18n/preference';
+import { CuriosityScreen } from './screens/CuriosityScreen';
 import { FinalScreen } from './screens/FinalScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { PresentationDoneScreen } from './screens/PresentationDoneScreen';
@@ -127,7 +128,9 @@ export function App({
   function startMatch() {
     const filter = toTopicFilter(selection);
     if (!filter) return;
-    const result = prepareMatch(catalog.topics, filter, drawnIds, random);
+    // Só temas completos no idioma ativo são sorteáveis: nada de tema em outro idioma.
+    const available = catalog.topics.filter((topic) => view.isAvailable(topic));
+    const result = prepareMatch(available, filter, drawnIds, random);
     if (result.status === 'no-eligible-topics') {
       setNoEligibleTopics(true);
       return;
@@ -198,6 +201,13 @@ export function App({
       )}
       {screen.name === 'match' && screen.state.phase === 'presentation-done' && (
         <PresentationDoneScreen onConclude={() => dispatchMatch({ type: 'conclude' })} />
+      )}
+      {screen.name === 'match' && screen.state.phase === 'curiosity' && (
+        <CuriosityScreen
+          topic={screen.state.match.topic}
+          view={view}
+          onContinue={() => dispatchMatch({ type: 'finish' })}
+        />
       )}
       {screen.name === 'match' && screen.state.phase === 'finished' && (
         <FinalScreen onPlayAgain={playAgain} onHome={goHome} />

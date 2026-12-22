@@ -150,6 +150,8 @@ describe('Troca de idioma durante a partida', () => {
     advance(3 * 60_000);
     expect(heading('Presentation finished!')).toHaveFocus();
     click('Finish');
+    expect(heading('Did you know?')).toHaveFocus();
+    click('Continue');
     expect(screen.getByRole('button', { name: 'Play again' })).toBeInTheDocument();
   });
 });

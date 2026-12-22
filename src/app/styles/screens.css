@@ -259,6 +259,28 @@
   color: var(--color-ink-muted);
 }
 
+/* ---------- Curiosidade ("Você sabia?") ---------- */
+.curiosity__text {
+  max-width: 36rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.curiosity__source {
+  max-width: 36rem;
+  margin-bottom: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.curiosity__source a {
+  color: var(--color-moss);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- Apresentação ---------- */
 .presentation__topic {
   max-width: 34rem;

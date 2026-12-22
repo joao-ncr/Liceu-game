@@ -21,43 +21,503 @@
   "topics": {
     "MAT-001": {
       "title": "Monty Hall problem",
-      "guidance": "Investigate the three-door scenario, the decision to switch doors or not, and how the probability changes after an empty door is revealed."
+      "guidance": "Investigate the three-door scenario, the decision to switch doors or not, and how the probability changes after an empty door is revealed.",
+      "curiosity": "In 1990, Marilyn vos Savant answered the puzzle in her \"Ask Marilyn\" column in Parade magazine, recommending a switch. About 10,000 readers wrote in to say she was wrong, and even the mathematician Paul Erdős was convinced only after seeing a computer simulation."
+    },
+    "MAT-002": {
+      "title": "The Fibonacci sequence in nature",
+      "guidance": "Investigate where the Fibonacci sequence appears in nature and how accurate its associations with the golden ratio really are.",
+      "curiosity": "Liber abaci, from 1202, is remembered for introducing the Hindu-Arabic place-value decimal system and Arabic numerals to Europe. The sequence appears there as the answer to a puzzle: how many pairs of rabbits are born in a year if every pair produces a new pair each month from its second month on?"
+    },
+    "MAT-003": {
+      "title": "Simpson's paradox",
+      "guidance": "Investigate how a trend observed in separate groups can disappear or even reverse when the data are combined.",
+      "curiosity": "In 1975, a paper in Science examined graduate admissions at the University of California, Berkeley, for fall 1973. The aggregate figures suggested bias against women, but when broken down by department, few showed significant deviations, and about as many favoured women as favoured men."
+    },
+    "MAT-004": {
+      "title": "Infinite monkey theorem",
+      "guidance": "Investigate the relationship between probability, random sequences and the possibility of extremely unlikely events happening.",
+      "curiosity": "In 2003, students and lecturers from the University of Plymouth placed a computer in an enclosure with six monkeys at Paignton Zoo. After a month, the BBC reported, the animals had damaged the machine and produced five pages made up mostly of the letter \"s\", with nothing remotely like a word."
+    },
+    "MAT-005": {
+      "title": "Riemann hypothesis",
+      "guidance": "Investigate the statement of the hypothesis, its relationship with the distribution of prime numbers and the role of the zeros of the zeta function. You do not need to prove it.",
+      "curiosity": "The hypothesis was put forward by Bernhard Riemann in an 1859 paper and is one of the Clay Mathematics Institute’s Millennium Prize Problems. According to the institute, it has been checked for the first ten trillion \"interesting\" zeros of the zeta function, but checking many cases is not the same as proving it for all of them."
+    },
+    "MAT-006": {
+      "title": "Birthday paradox",
+      "guidance": "Investigate how many people are needed for it to be likely that two share a birthday and why intuition tends to get this estimate wrong.",
+      "curiosity": "In a random group of just 23 people, the chance that two share a birthday is already about 50%. It seems too few because we think about ourselves, but what matters is every possible pair: with 23 people, there are already 253 of them."
+    },
+    "MAT-007": {
+      "title": "The origin of zero",
+      "guidance": "Investigate how zero came to be used as a placeholder and as a number, and why this idea mattered for number systems and calculation.",
+      "curiosity": "In the seventh century, the Indian mathematician Brahmagupta wrote rules for calculating with zero as a number. One of the oldest records of zero as a digit is an inscription from AD 876 in Gwalior, India, and the Bakhshali manuscript already used a dot as a symbol."
+    },
+    "MAT-008": {
+      "title": "Hilbert's Hotel",
+      "guidance": "Investigate how the thought experiment of a hotel with infinitely many rooms, all occupied, illustrates counterintuitive properties of infinite sets.",
+      "curiosity": "David Hilbert presented the infinite hotel in a lecture in 1924–1925. The idea became widely known thanks to the physicist George Gamow, who included it in his 1947 popular science book One Two Three... Infinity."
+    },
+    "MAT-009": {
+      "title": "Bridges of Königsberg",
+      "guidance": "Investigate the problem of crossing each of the city's bridges exactly once, Euler's answer and how this reasoning gave rise to graph theory.",
+      "curiosity": "Leonhard Euler solved the problem in 1736. Today the city is called Kaliningrad, in Russia, and the setting has changed: two of the seven bridges were destroyed by bombing in the Second World War, and only two still date from Euler's time."
+    },
+    "MAT-010": {
+      "title": "Gödel's incompleteness theorems",
+      "guidance": "Investigate what the theorems state about the limits of formal systems, why they shook the project of grounding all of mathematics and which popular interpretations are mistaken. You do not need to reproduce the proof.",
+      "curiosity": "Before becoming famous for incompleteness, Kurt Gödel proved the opposite in another setting: his doctoral thesis, completed in Vienna in 1929, established the completeness of first-order predicate calculus. The incompleteness theorems, about systems capable of expressing arithmetic, followed in 1931."
+    },
+    "FIS-001": {
+      "title": "Doppler effect",
+      "guidance": "Investigate why the sound of a siren seems to change as an ambulance approaches and moves away, and how the same phenomenon shows up in light.",
+      "curiosity": "Christian Doppler presented the principle on 25 May 1842 to the Royal Bohemian Society of Sciences in Prague, in a paper on \"the coloured light of the double stars\". He was not thinking about sirens: he was trying to explain the colours of stars through their motion relative to us."
+    },
+    "FIS-002": {
+      "title": "Why do ships float?",
+      "guidance": "Investigate the concepts of density, buoyancy and Archimedes' principle to understand how enormous objects manage to float.",
+      "curiosity": "Ships do not need to be made of wood or steel to float: during both world wars, steel shortages led to the construction of concrete ships. The remains of one of them, the SS Atlantus, can still be seen off the coast of Cape May, New Jersey."
     },
     "FIS-003": {
       "title": "Twin paradox",
-      "guidance": "Investigate how special relativity predicts differences in the aging of two observers and what role acceleration plays in this scenario."
+      "guidance": "Investigate how special relativity predicts differences in the ageing of two observers and what role acceleration plays in this scenario.",
+      "curiosity": "In October 1971, four caesium atomic clocks flew around the world on commercial flights, once eastward and once westward. Compared with the US Naval Observatory’s time scale, they lost 59 nanoseconds on the eastward trip and gained 273 on the westward trip, as relativity predicted."
+    },
+    "FIS-004": {
+      "title": "Entropy and the arrow of time",
+      "guidance": "Investigate the second law of thermodynamics, the irreversibility of everyday processes and the relationship between entropy and the direction of time.",
+      "curiosity": "In his Nobel lecture, Max Planck recalled that his idea of an irreversible radiation process was challenged by Ludwig Boltzmann. Boltzmann showed that, under the laws of classical mechanics, each process could run in exactly the opposite direction. Planck went on to adopt Boltzmann’s idea of linking entropy and probability."
+    },
+    "FIS-005": {
+      "title": "Double-slit experiment",
+      "guidance": "Investigate the quantum behaviour observed in the experiment, the interference pattern and the role of measurement. You do not need to settle the different interpretations of quantum mechanics.",
+      "curiosity": "In Hitachi’s electron version, the source emitted only about 10 electrons per second, so there was never more than one electron in the microscope at a time. Each arrived as a single dot; after about 20 minutes, the accumulated dots formed clear interference fringes."
+    },
+    "FIS-006": {
+      "title": "Why is the sky blue?",
+      "guidance": "Investigate how sunlight interacts with the atmosphere and why this interaction gives the sky its colour during the day and at sunset.",
+      "curiosity": "Violet light is scattered by the atmosphere even more than blue, so why does the sky not look violet? Partly because sunlight contains less violet and because our eyes are less sensitive to that colour."
+    },
+    "FIS-007": {
+      "title": "Why do astronauts float?",
+      "guidance": "Investigate why astronauts in orbit seem weightless, even though they are at an altitude where Earth's gravity is still strong.",
+      "curiosity": "The International Space Station orbits at an altitude of 200 to 250 miles, where Earth’s gravity is still about 90 percent of what we feel at the surface. Astronauts float because they, the station and everything inside it are all falling together, around the planet."
+    },
+    "FIS-008": {
+      "title": "Superconductivity",
+      "guidance": "Investigate what happens to the electrical resistance of certain materials at very low temperatures, what applications this enables and why it is hard to achieve the effect at room temperature.",
+      "curiosity": "Superconductivity was discovered in 1911 by the Dutch physicist Heike Kamerlingh Onnes while studying the resistance of mercury at very low temperatures, using as a refrigerant liquid helium, which had only recently been produced for the first time."
+    },
+    "FIS-009": {
+      "title": "Black holes",
+      "guidance": "Investigate how black holes form, what the event horizon is and how scientists manage to study objects that emit no light.",
+      "curiosity": "The first image of a black hole, the one at the centre of the galaxy Messier 87, was released on 10 April 2019. It did not come from a single instrument: the Event Horizon Telescope combined eight radio telescopes spread across the planet into a virtual Earth-sized telescope."
+    },
+    "FIS-010": {
+      "title": "Dark matter",
+      "guidance": "Investigate which observations led scientists to propose the existence of dark matter, what hypotheses exist about its nature and which alternative explanations are debated.",
+      "curiosity": "In 1933, Fritz Zwicky noticed that the galaxies in the Coma Cluster were moving too fast for the gravity of the visible matter: they should have been escaping. He called the missing mass \"dunkle Materie\". The idea only gained ground in the 1970s, with Vera Rubin’s observations of spiral galaxies."
+    },
+    "COM-001": {
+      "title": "How does the internet work?",
+      "guidance": "Investigate how devices communicate over the internet, exploring IP addresses, servers and protocols.",
+      "curiosity": "At 10:30 p.m. on 29 October 1969, UCLA tried to \"login\" to a computer at the Stanford Research Institute over ARPANET, the forerunner of the internet. Only the \"l\" and the \"o\" got through before the system crashed. The full login worked about an hour later."
+    },
+    "COM-002": {
+      "title": "The origin of algorithms",
+      "guidance": "Investigate the historical origin of the term algorithm, its relationship with Al-Khwarizmi and how everyday instructions connect to computing.",
+      "curiosity": "Al-Khwarizmi, a ninth-century mathematician linked to Baghdad’s House of Wisdom, left his mark on language: his arithmetic book spread Hindu numerals in Europe, and his name gave rise to \"algorism\", the source of \"algorithm\". His treatise Al-Jabr gave algebra its name."
+    },
+    "COM-003": {
+      "title": "Halting problem",
+      "guidance": "Investigate the problem studied by Alan Turing and why there is no universal algorithm able to determine whether any program will finish running.",
+      "curiosity": "Turing was not the only one to prove that some questions have no decision method. Alonzo Church independently reached the same negative result about Hilbert’s \"decision problem\", and both published in 1936, Church a few months earlier. Church’s proof made no reference to machines at all."
+    },
+    "COM-004": {
+      "title": "How do blockchains work?",
+      "guidance": "Investigate how distributed ledgers are organized, how consensus mechanisms work and how a history can be maintained without a central authority. Distinguish blockchain from cryptocurrencies.",
+      "curiosity": "The idea of chaining time-stamped records predates Bitcoin. Satoshi Nakamoto’s paper introducing the cryptocurrency lists among its references \"How to time-stamp a digital document\", published in 1991 by Stuart Haber and W. Scott Stornetta in the Journal of Cryptology."
     },
     "COM-005": {
       "title": "P versus NP problem",
-      "guidance": "Investigate the meaning of the P and NP classes, the difference between finding and verifying solutions, and the consequences if the two classes turned out to be equal."
+      "guidance": "Investigate the meaning of the P and NP classes, the difference between finding and verifying solutions, and the consequences if the two classes turned out to be equal.",
+      "curiosity": "Stephen Cook and Leonid Levin formulated the problem independently in 1971. To illustrate it, the Clay Mathematics Institute uses a dormitory with 100 places and 400 applicants: checking a proposed list is easy, but the number of possible choices exceeds the number of atoms in the known universe."
+    },
+    "COM-006": {
+      "title": "The binary system",
+      "guidance": "Investigate how numbers and information can be represented using only 0 and 1 and why this system became the basis of computers.",
+      "curiosity": "Gottfried Leibniz had perfected his system of binary arithmetic by 1679, but he published nothing about it until 1701, when he sent an essay to the Paris Academy of Sciences to mark his election as a member. Centuries later, the same system would become the basis of computers."
+    },
+    "COM-007": {
+      "title": "Ada Lovelace and the Analytical Engine",
+      "guidance": "Investigate Ada Lovelace's collaboration with Charles Babbage, the Analytical Engine and why her notes are remembered in the history of computing.",
+      "curiosity": "While translating an article about Charles Babbage's Analytical Engine, Ada Lovelace added notes about three times longer than the translation. In Note G, she described a method for the machine to calculate Bernoulli numbers, often considered the first computer program."
+    },
+    "COM-008": {
+      "title": "Public-key cryptography",
+      "guidance": "Investigate how two people can communicate securely without having agreed on a password beforehand and what role public and private keys play.",
+      "curiosity": "Public-key cryptography became known through the work of Diffie and Hellman in 1976. But at the British intelligence agency GCHQ, James Ellis had already conceived the idea, and in 1973 Clifford Cocks created a method similar to RSA. It all remained secret until 1997."
+    },
+    "COM-009": {
+      "title": "Turing test",
+      "guidance": "Investigate Alan Turing's proposal for assessing whether a machine can exhibit intelligent behaviour and the main criticisms of this criterion.",
+      "curiosity": "To Turing himself, the question \"can machines think?\" was \"too meaningless\" to deserve discussion. In his 1950 paper, he replaced it with one he considered more precise: can a digital computer do well in a certain game, which he called \"the imitation game\"?"
+    },
+    "COM-010": {
+      "title": "Quantum computing",
+      "guidance": "Investigate how qubits, superposition and entanglement differ from classical computing, what kinds of problems could benefit and what technical obstacles remain. Avoid treating quantum computers as faster at every task.",
+      "curiosity": "In 2001, a team at the IBM Almaden Research Center demonstrated Shor’s algorithm in practice by factoring the number 15 into 3 × 5. The qubits were seven atomic nuclei in a single molecule, controlled with nuclear magnetic resonance at room temperature."
     },
     "ENG-001": {
       "title": "How does GPS work?",
-      "guidance": "Investigate how satellites, signals and clock synchronization make it possible to determine a device's position on Earth."
+      "guidance": "Investigate how satellites, signals and clock synchronization make it possible to determine a device's position on Earth.",
+      "curiosity": "General relativity makes GPS satellite clocks run ahead by 45 microseconds a day; special relativity makes them lag by 7. The net effect is about 38 microseconds a day, or 38,000 nanoseconds, a huge gap for a system that needs nanosecond accuracy."
+    },
+    "ENG-002": {
+      "title": "How do bridges carry weight?",
+      "guidance": "Investigate how compression and tension forces are distributed in bridge structures and how different designs make it possible to span long distances.",
+      "curiosity": "The only victim of the Tacoma Narrows Bridge collapse on 7 November 1940 was Tubby, a dog left in journalist Leonard Coatsworth’s car. Professor Farquharson reached the car to rescue him, but the frightened dog bit his hand, and he retreated moments before the bridge fell."
+    },
+    "ENG-003": {
+      "title": "The challenge of nuclear fusion",
+      "guidance": "Investigate how fusion happens in stars, why reproducing it on Earth is so difficult and what engineering and commercial viability challenges remain.",
+      "curiosity": "On 5 December 2022, the National Ignition Facility in the United States produced 3.15 megajoules of fusion energy from 2.05 megajoules of laser energy delivered to the target, passing the ignition threshold for the first time. Later experiments repeated the feat with higher yields."
+    },
+    "ENG-004": {
+      "title": "Semiconductor engineering",
+      "guidance": "Investigate how semiconductor materials make it possible to control electric current and how transistors form the basis of modern processors.",
+      "curiosity": "John Bardeen appears on NobelPrize.org’s list of people awarded the prize more than once. He received the 1956 Nobel Prize in Physics for research on semiconductors and the discovery of the transistor effect, and the 1972 prize for the jointly developed theory of superconductivity known as the BCS theory."
+    },
+    "ENG-005": {
+      "title": "The physical limits of computing",
+      "guidance": "Investigate how energy, heat and miniaturization impose physical limits on computing and what technological alternatives could push those limits further.",
+      "curiosity": "Rolf Landauer argued in 1961 that erasing one bit of information must produce a minimum amount of heat. The prediction was only confirmed in the lab in 2012, in Lyon, using a single colloidal particle trapped in a double-well potential that worked as a one-bit memory."
+    },
+    "ENG-006": {
+      "title": "How does an airplane stay in the air?",
+      "guidance": "Investigate the forces acting on an airplane in flight, how wings generate lift and which popular explanations of this are incomplete.",
+      "curiosity": "According to NASA, one of the most widespread explanations of lift, the \"equal transit time\" theory, is wrong. The air over the top does not have to meet the air underneath at the trailing edge: it gets there first. Paper planes also have flat wings and still fly, and real planes can fly upside down."
+    },
+    "ENG-007": {
+      "title": "The Panama Canal locks",
+      "guidance": "Investigate how locks allow ships to cross terrain higher than sea level and why the canal has been important for world trade.",
+      "curiosity": "The lowest toll ever paid to cross the Panama Canal was 36 cents, equivalent to about 6.75 dollars in 2025. It was charged in 1928 to the American Richard Halliburton, who swam the canal."
+    },
+    "ENG-008": {
+      "title": "Roman concrete",
+      "guidance": "Investigate how the concrete used by the Romans was made, why many of their structures have lasted so long and what present-day researchers are trying to learn from it.",
+      "curiosity": "In Roman harbours and breakwaters, seawater reacted with the volcanic ash in the concrete and formed crystals of a rare mineral, tobermorite, which may resist fracturing and helps explain the durability of this concrete."
+    },
+    "ENG-009": {
+      "title": "Lithium-ion batteries",
+      "guidance": "Investigate how a lithium-ion battery stores and releases energy, why it became dominant in phones and electric cars and what its limits and risks are.",
+      "curiosity": "John B. Goodenough, one of the creators of the lithium-ion battery, received the 2019 Nobel Prize in Chemistry, shared with Stanley Whittingham and Akira Yoshino. Awarded at 97 \"for the development of lithium-ion batteries\", he is the oldest Nobel laureate in any category."
+    },
+    "ENG-010": {
+      "title": "Space elevator",
+      "guidance": "Investigate the idea of a cable linking Earth's surface to orbit, the physical principles involved and why materials and costs still make the project unfeasible.",
+      "curiosity": "The Russian Konstantin Tsiolkovsky, considered one of the fathers of spaceflight, is regarded as the first person to conceive a space elevator. The inspiration came in 1895, from the Eiffel Tower, newly built in Paris."
+    },
+    "FIL-001": {
+      "title": "Plato's allegory of the cave",
+      "guidance": "Investigate the allegory of the prisoners and the shadows and how Plato uses this story to discuss knowledge and reality.",
+      "curiosity": "In Book VII of the Republic, after hearing about the prisoners who see only shadows, Glaucon remarks that it is a strange image, and they are strange prisoners. Socrates’ reply is brief: \"Like ourselves.\" The allegory is about the human condition, not imaginary people."
     },
     "FIL-002": {
       "title": "Ship of Theseus",
-      "guidance": "Investigate the philosophical problem of an object's identity when its parts are replaced over time."
+      "guidance": "Investigate the philosophical problem of an object's identity when its parts are replaced over time.",
+      "curiosity": "The historian Plutarch tells how the ship, with all of its parts gradually replaced, was displayed in Athens while philosophers argued over whether it was the same ship. Centuries later, Thomas Hobbes imagined someone collecting the original planks and reassembling them, leaving us with two candidate ships."
+    },
+    "FIL-003": {
+      "title": "Kant's categorical imperative",
+      "guidance": "Investigate the universalization principle proposed by Kant and how it can be applied to analysing ethical dilemmas.",
+      "curiosity": "In 1797, Kant wrote a reply to Benjamin Constant, who had criticized \"a German philosopher\" for holding that it would be a crime to lie to a murderer asking whether the friend he is chasing has taken refuge in our house. In the essay, Kant maintained that truthfulness is an unconditional duty."
+    },
+    "FIL-004": {
+      "title": "Brain in a vat",
+      "guidance": "Investigate the thought experiment of a brain connected to a simulation and its implications for knowledge of the external world.",
+      "curiosity": "One of the most famous responses to the scenario came from Hilary Putnam, in his 1981 book Reason, Truth and History. He argued that we cannot be brains in a vat, because if we were, our words would not refer to real brains or vats. The argument sparked a long debate."
+    },
+    "FIL-005": {
+      "title": "The problem of free will",
+      "guidance": "Investigate the conflict between determinism, freedom and moral responsibility, also considering what the brain sciences can contribute to the discussion.",
+      "curiosity": "In the study by Benjamin Libet and colleagues published in 1983, the brain activity that precedes a voluntary movement began, on average, about 350 milliseconds before the moment the volunteers reported feeling the urge to act. The experiment involved only five participants."
+    },
+    "FIL-006": {
+      "title": "Occam's razor",
+      "guidance": "Investigate the principle that recommends preferring simpler explanations, how it is used in science and everyday life and what its limits are.",
+      "curiosity": "The principle is named after William of Ockham, a fourteenth-century friar and philosopher. But according to the Stanford Encyclopedia of Philosophy, the famous wording, \"entities must not be multiplied beyond necessity\", is nowhere to be found in his writings, although the idea of parsimony is his."
+    },
+    "FIL-007": {
+      "title": "Zeno's paradoxes",
+      "guidance": "Investigate Zeno of Elea's arguments against motion, such as Achilles and the tortoise, and how different eras have tried to answer them.",
+      "curiosity": "The book in which Zeno of Elea collected his paradoxes has not survived. What we know is second-hand, mainly through Aristotle and his commentators, such as Simplicius, who wrote a thousand years after Zeno but apparently had at least some of the book. There were apparently 40 paradoxes of plurality."
+    },
+    "FIL-008": {
+      "title": "Trolley problem",
+      "guidance": "Investigate the dilemma of diverting a trolley to save more people, its variations and what it reveals about different ethical theories.",
+      "curiosity": "The dilemma got a self-driving-car version in MIT’s Moral Machine experiment. The online platform gathered 40 million decisions in ten languages from millions of people in 233 countries and territories. The results, published in Nature in 2018, revealed cultural variation in moral preferences."
+    },
+    "FIL-009": {
+      "title": "Gettier problem",
+      "guidance": "Investigate the definition of knowledge as justified true belief and the cases put forward by Edmund Gettier to show that it may be insufficient.",
+      "curiosity": "An irony: the 1963 paper that explicitly laid out the definition of knowledge as \"justified true belief\" was Edmund Gettier’s own, the very paper that attacked it. According to the Stanford Encyclopedia of Philosophy, he listed three slightly different versions of the definition before challenging them."
+    },
+    "FIL-010": {
+      "title": "Hard problem of consciousness",
+      "guidance": "Investigate why explaining subjective experience seems different from explaining brain functions, what philosophical positions exist on the subject and what the cognitive sciences can contribute.",
+      "curiosity": "The philosopher David Chalmers named the \"hard problem\" in works from 1995 and 1996. According to the Internet Encyclopedia of Philosophy, however, the problem is not wholly new: it is a key element of the venerable mind-body problem, which has occupied philosophers for centuries."
+    },
+    "HIS-001": {
+      "title": "Library of Alexandria",
+      "guidance": "Investigate the origin of the Library of Alexandria, its role as a centre of knowledge and what is known about its disappearance. Avoid treating its destruction as a single proven event.",
+      "curiosity": "According to the physician Galen, Ptolemy III ordered that every book found on ships arriving in Alexandria be taken and copied: the library kept the original and the owners got the copy. Scholars treat such accounts with caution, since they may exaggerate what actually happened."
+    },
+    "HIS-002": {
+      "title": "The origins of the Silk Road",
+      "guidance": "Investigate how the trade routes between Asia and Europe took shape and how they promoted exchanges of goods, cultures and technologies.",
+      "curiosity": "The name \"Silk Road\" is usually credited to the German geographer Ferdinand von Richthofen, who popularized it. But the historian Matthias Mertens showed that the geographer Carl Ritter was already using the word Seidenstraße in 1838, in his work Die Erdkunde. When the routes were in use, nobody called them that."
+    },
+    "HIS-003": {
+      "title": "Fall of Constantinople",
+      "guidance": "Investigate the Ottoman conquest of Constantinople in 1453, the factors involved and its consequences for the geopolitical balance of the time.",
+      "curiosity": "To get around the chain blocking the entrance to the Golden Horn, Sultan Mehmed II had a road of greased logs built across Galata. On 22 April 1453, ships were dragged overland into the harbour."
     },
     "HIS-004": {
       "title": "Haitian Revolution",
-      "guidance": "Investigate the revolt of enslaved people, Haiti's independence process and the event's impact on the history of slavery and colonialism."
+      "guidance": "Investigate the revolt of enslaved people, Haiti's independence process and the event's impact on the history of slavery and colonialism.",
+      "curiosity": "On 17 April 1825, with French warships off its coast, Haiti agreed to pay France 150 million gold francs in exchange for recognition of its independence. In April 2025, on the bicentenary, France announced a joint commission of Haitian and French historians to examine the impact of that indemnity."
+    },
+    "HIS-005": {
+      "title": "Collapse of the Classic Maya civilization",
+      "guidance": "Investigate the decline of important Maya cities during the Classic period and the environmental, political, economic and social hypotheses. Do not confuse urban decline with the disappearance of the Maya peoples.",
+      "curiosity": "In 1995, a study of sediments from Lake Chichancanab, in Mexico, found signs of a severe drought in the ninth century, precisely the period when several Maya cities declined. Drought is one of the hypotheses discussed, alongside political and social factors."
+    },
+    "HIS-006": {
+      "title": "Rosetta Stone",
+      "guidance": "Investigate the discovery of the Rosetta Stone, the texts inscribed on it and how it helped decipher Egyptian hieroglyphs.",
+      "curiosity": "Found in 1799, during Napoleon's campaign in Egypt, the stone was taken to London and has been on display at the British Museum almost continuously since 1802. It is the most visited object in the museum."
+    },
+    "HIS-007": {
+      "title": "Gutenberg's printing press",
+      "guidance": "Investigate how Gutenberg's movable-type printing press worked and how it transformed the circulation of books and ideas in Europe.",
+      "curiosity": "In Mainz in the mid-1450s, Johann Gutenberg and his partner Johann Fust published more than 150 copies of the Bible in Latin. The copy at the Harry Ransom Center, at the University of Texas, is one of only 20 complete copies that survive intact, and it is always on view."
+    },
+    "HIS-008": {
+      "title": "The Black Death",
+      "guidance": "Investigate how the plague spread through Europe and other regions in the fourteenth century, how the societies of the time reacted and what its demographic and social consequences were.",
+      "curiosity": "In 1377, the city of Ragusa, today's Dubrovnik, imposed a 30-day isolation, the trentino, on anyone arriving from areas hit by the plague. The word \"quarantine\" comes from the Italian quaranta giorni, the forty days of isolation adopted later."
+    },
+    "HIS-009": {
+      "title": "Mansa Musa and the Mali Empire",
+      "guidance": "Investigate the wealth and organization of the Mali Empire, Mansa Musa's pilgrimage to Mecca and how it resonated in the Mediterranean world.",
+      "curiosity": "On his pilgrimage to Mecca in 1324, Mansa Musa spent and gave away so much gold in Cairo that the value of the metal in the region was affected. European maps, such as the 1375 Catalan Atlas, began to depict a wealthy West African monarch."
+    },
+    "HIS-010": {
+      "title": "Late Bronze Age collapse",
+      "guidance": "Investigate the collapse of several societies in the eastern Mediterranean around 1200 BC and the hypotheses discussed, such as droughts, earthquakes, trade crises and invasions. Avoid attributing the collapse to a single cause.",
+      "curiosity": "Reliefs of the pharaoh Ramesses III at Medinet Habu, in Egypt, show battles against invaders. The term \"Sea Peoples\" used for them is not Egyptian: the modern concept comes from nineteenth-century Egyptologists such as Emmanuel de Rougé and Gaston Maspero."
+    },
+    "CIN-001": {
+      "title": "How was cinema born?",
+      "guidance": "Investigate the forerunners of cinema, the experiments with moving images and the role of the Lumière brothers' cinématographe.",
+      "curiosity": "The story that audiences fled in terror from the Lumière brothers’ train has been repeated for more than a century. The historian Martin Loiperdinger looked for evidence and found none: no Paris police records, no press reports from the time and no mention in the Lumière brothers’ published letters."
+    },
+    "CIN-002": {
+      "title": "The origins of special effects",
+      "guidance": "Investigate how Georges Méliès and other pioneers used camera tricks, sets and practical effects to create illusions in film.",
+      "curiosity": "According to Méliès himself, his camera jammed and then restarted while he was filming the Place de l’Opéra in Paris. Watching the footage, he said, \"I suddenly saw a Madeleine-Bastille omnibus change into a hearse and men into women.\" He realized he could stop the camera to create illusions."
+    },
+    "CIN-003": {
+      "title": "French New Wave",
+      "guidance": "Investigate the French film movement, its aesthetic and narrative breaks and its influence on later cinema.",
+      "curiosity": "Several French New Wave directors started out as critics for the magazine Cahiers du cinéma. The famous jump cuts in Godard's Breathless came partly from the need to shorten the film, at the suggestion of director Jean-Pierre Melville."
     },
     "CIN-004": {
       "title": "How does film build suspense?",
-      "guidance": "Investigate how editing, framing, sound, lighting and control of information are used to build suspense."
+      "guidance": "Investigate how editing, framing, sound, lighting and control of information are used to build suspense.",
+      "curiosity": "In a 1966 interview with François Truffaut, Alfred Hitchcock explained the \"MacGuffin\", the object that drives the plot without mattering in itself, with a joke: a man says the package is for trapping lions in the Scottish Highlands; the other replies that there are no lions there. \"Then that's no MacGuffin.\""
+    },
+    "CIN-005": {
+      "title": "Auteur cinema and auteur theory",
+      "guidance": "Investigate the origin of auteur theory, the idea of the director as the creative force and the limits of this interpretation in a collective production.",
+      "curiosity": "The idea of the director as author gained ground with an essay by François Truffaut published in 1954. In 1962, the American critic Andrew Sarris called it the \"auteur theory\", a name that spread through English-language criticism."
+    },
+    "CIN-006": {
+      "title": "From silent films to talkies",
+      "guidance": "Investigate how synchronized sound came to film, what technical and artistic changes it brought and how it affected actors and productions of the time.",
+      "curiosity": "The Jazz Singer, from 1927, is remembered as the first feature film with synchronized dialogue, although synchronized speech appears only in a few sequences. Al Jolson's first words are: \"Wait a minute, wait a minute, you ain't heard nothin' yet!\""
+    },
+    "CIN-007": {
+      "title": "The origins of animation",
+      "guidance": "Investigate the first experiments in animation, the techniques used to create the illusion of movement from drawings and how they evolved.",
+      "curiosity": "Fantasmagorie, released on 17 August 1908 by the Frenchman Émile Cohl, is considered one of the first animated cartoons. It runs almost two minutes and was made from 700 drawings, each one photographed twice."
+    },
+    "CIN-008": {
+      "title": "Kuleshov effect",
+      "guidance": "Investigate the editing experiment attributed to Lev Kuleshov and how the order of shots can change the audience's interpretation of a scene.",
+      "curiosity": "Before the 1960s, the phenomenon was sometimes known as the \"Pudovkin effect\" or the \"Mozzhukhin experiment\". It is not precisely known when, where and how Kuleshov carried out the experiment: he and his collaborator Vsevolod Pudovkin told differing versions."
+    },
+    "CIN-009": {
+      "title": "Italian neorealism",
+      "guidance": "Investigate the post-war Italian film movement, its choices of shooting and casting and the social themes it brought to the screen.",
+      "curiosity": "In Bicycle Thieves, from 1948, Vittorio De Sica filmed on the streets of Rome with non-professional actors. The lead, Lamberto Maggiorani, was a factory worker. The film received an honorary Academy Award in 1950."
+    },
+    "CIN-010": {
+      "title": "The Hays Code",
+      "guidance": "Investigate the self-censorship rules adopted by Hollywood, how they shaped the content of films and why they were eventually abandoned. Analyse the subject considering the historical context and different points of view.",
+      "curiosity": "Hollywood's Production Code was applied to most films by the major studios from 1934 to 1968 and became known by the name of Will Hays, who headed the producers' association from 1922 to 1945. In 1968 it was replaced by a film rating system."
+    },
+    "ARQ-001": {
+      "title": "Why are Gothic buildings so tall?",
+      "guidance": "Investigate how pointed arches, vaults and flying buttresses made it possible to build cathedrals with great heights and interior spaces.",
+      "curiosity": "With its central tower and the spire that crowned it, Lincoln Cathedral, in England, is said to have reached about 160 metres and to have been the tallest structure in the world until the spire fell in 1548. Some historians, however, doubt that height."
+    },
+    "ARQ-002": {
+      "title": "The origins of the skyscraper",
+      "guidance": "Investigate how steel, elevators and new building techniques made skyscrapers possible in modern cities.",
+      "curiosity": "The Home Insurance Building, by William LeBaron Jenney, completed in 1885 in Chicago, was only ten storeys tall. Its innovation was inside: a cast-iron \"skeleton\" carried the building’s weight instead of its walls. The building, seen as a forerunner of the skyscraper, has since been demolished."
+    },
+    "ARQ-003": {
+      "title": "The Bauhaus movement",
+      "guidance": "Investigate the Bauhaus proposal and how its integration of art, architecture and industry influenced contemporary design.",
+      "curiosity": "The so-called White City of Tel Aviv brings together more than 4,000 buildings built in the 1930s in the International Style, commonly known as Bauhaus, by German Jewish architects who had fled Europe. In 2003, the ensemble was declared a UNESCO World Heritage Site."
+    },
+    "ARQ-004": {
+      "title": "Brazilian Brutalism",
+      "guidance": "Investigate the development of Brutalism in Brazil, its architectural features and how it differs from its European expressions.",
+      "curiosity": "The MASP building, designed by Lina Bo Bardi and built between 1956 and 1968, rests its main body on four lateral pillars, leaving a 74-metre free span beneath it that is used as a public space on Avenida Paulista."
     },
     "ARQ-005": {
       "title": "Architecture of Antoni Gaudí",
-      "guidance": "Investigate how geometry, natural forms and structural experimentation appear in Antoni Gaudí's works, and their relationship with modern architecture."
+      "guidance": "Investigate how geometry, natural forms and structural experimentation appear in Antoni Gaudí's works, and their relationship with modern architecture.",
+      "curiosity": "Gaudí used the catenary arch, the shape of a chain hanging from its ends, because it works almost entirely in compression. For the church of the Colònia Güell, he built a 1:10 scale model, 4 metres tall, made of strings with small bags of birdshot hanging from them."
+    },
+    "ARQ-006": {
+      "title": "The pyramids of Giza",
+      "guidance": "Investigate how and why the pyramids of Giza were built, who worked on them and which hypotheses about building techniques are debated.",
+      "curiosity": "The oldest inscribed papyri ever found include the diary of Merer, an official who recorded the transport of limestone blocks from Tura to Giza, probably for the Great Pyramid. They were discovered at Wadi al-Jarf, in Egypt."
+    },
+    "ARQ-007": {
+      "title": "The dome of the Pantheon in Rome",
+      "guidance": "Investigate how the Romans designed the dome of the Pantheon — its shape, the oculus and the strategies used to reduce its weight — and why it is still standing almost two thousand years later.",
+      "curiosity": "Almost two thousand years after it was built, the dome of the Pantheon is still the largest unreinforced concrete dome in the world. The height to the oculus, the opening at the top, equals the interior diameter: 43 metres."
+    },
+    "ARQ-008": {
+      "title": "Lúcio Costa's Brasília",
+      "guidance": "Investigate Lúcio Costa's urban plan for Brasília, the modernist principles that guided it and the debates about how the city works in practice.",
+      "curiosity": "Brasília's pilot plan has the shape of an airplane. The \"fuselage\" is the Monumental Axis, and in the \"cockpit\" sits the Three Powers Square, surrounded by the seats of the executive, legislative and judicial branches."
+    },
+    "ARQ-009": {
+      "title": "Windcatchers",
+      "guidance": "Investigate how the windcatchers of traditional Persian and Arab architecture use wind and temperature differences to ventilate and cool buildings without electricity.",
+      "curiosity": "Windcatchers tend to have one, four or eight openings, and their cooling effect is strongest in very dry climates, such as that of the Iranian plateau. In the city of Yazd, in Iran, they all have four or eight sides."
+    },
+    "ARQ-010": {
+      "title": "Pruitt–Igoe housing project",
+      "guidance": "Investigate the construction and demolition of the Pruitt–Igoe housing project in St. Louis, and the debate about the weight of architectural design, public policy and social conditions in its failure.",
+      "curiosity": "The critic Charles Jencks called the demolition of Pruitt–Igoe, which began in 1972, \"the day Modern architecture died\". The project's architect, Minoru Yamasaki, also designed the original World Trade Center towers in New York."
+    },
+    "ECO-001": {
+      "title": "Why does inflation exist?",
+      "guidance": "Investigate what inflation is, how it is measured, what factors can cause it and how its effects on purchasing power vary between social groups.",
+      "curiosity": "The world record for hyperinflation belongs to Hungary. In July 1946, monthly inflation reached about 4.19 × 10¹⁶ %, roughly 207% a day: prices doubled every 15 hours, according to the survey by Steve Hanke and Nicholas Krus."
+    },
+    "ECO-002": {
+      "title": "The diamond–water paradox",
+      "guidance": "Investigate why an essential good like water can cost less than a diamond and how marginal utility and scarcity help explain this phenomenon.",
+      "curiosity": "In The Wealth of Nations, published in 1776, Adam Smith summed up the paradox: \"Nothing is more useful than water; but it will purchase scarce any thing.\" A diamond, by contrast, \"has scarce any value in use\", yet can be exchanged for a great quantity of other goods. Smith distinguished \"value in use\" from \"value in exchange\"."
     },
     "ECO-003": {
       "title": "Tragedy of the commons",
-      "guidance": "Investigate why shared resources can be overexploited and how institutions, incentives and forms of cooperation can address this problem."
+      "guidance": "Investigate why shared resources can be overexploited and how institutions, incentives and forms of cooperation can address this problem.",
+      "curiosity": "Elinor Ostrom received the Prize in Economic Sciences in Memory of Alfred Nobel in 2009 \"for her analysis of economic governance, especially the commons\". She was the first woman to win in that category. To this day, of the 101 people awarded the prize, only three are women."
+    },
+    "ECO-004": {
+      "title": "How do interest rates work?",
+      "guidance": "Investigate how interest rates influence credit, consumption, investment and inflation, also considering the role of central banks and the transmission of monetary policy.",
+      "curiosity": "Interest rates can even be negative. In June 2014, with euro area inflation expected to stay well below target, the European Central Bank cut all three of its key rates, taking the deposit rate below zero. Some banks passed negative rates on to customers with large deposits."
+    },
+    "ECO-005": {
+      "title": "Permanent income hypothesis",
+      "guidance": "Investigate Milton Friedman's hypothesis about consumption and expectations of future income and its implications for individual decisions and economic policy.",
+      "curiosity": "When Milton Friedman received the Prize in Economic Sciences in Memory of Alfred Nobel on his own in 1976, \"consumption analysis\", the field of the permanent income hypothesis, was the first achievement cited, ahead of monetary history and theory and the complexity of stabilization policy."
+    },
+    "ECO-006": {
+      "title": "The origins of money",
+      "guidance": "Investigate how exchange worked before coins, which objects have served as money and which functions make something accepted as money.",
+      "curiosity": "On the island of Yap, in Micronesia, large stone discs served as money. According to the island’s oral tradition, one of these stones sank to the bottom of the sea in a storm while being brought back. Everyone agreed it was still good, and it went on having an owner, even though no one ever saw it again."
+    },
+    "ECO-007": {
+      "title": "Opportunity cost",
+      "guidance": "Investigate the idea that every choice means giving up alternatives and how this concept helps evaluate personal decisions and public policy.",
+      "curiosity": "In 1850, the French economist Frédéric Bastiat told the parable of the broken window: the glazier gains from the repair, but the owner loses what he would have done with that money. For Bastiat, the mistake is to look only at what is seen and ignore what is not seen."
+    },
+    "ECO-008": {
+      "title": "Tulip mania",
+      "guidance": "Investigate the rise in tulip prices in seventeenth-century Holland, how it is usually used as an example of a speculative bubble and what historians question in this narrative.",
+      "curiosity": "The most expensive tulip of the time was the Semper Augustus. The historian Anne Goldgar, in a 2007 study, argued however that the phenomenon was limited to a fairly small group and that many accounts rest on one or two contemporary pieces of propaganda."
+    },
+    "ECO-009": {
+      "title": "Comparative advantage",
+      "guidance": "Investigate David Ricardo's theory of comparative advantage, why it shows gains from trade even between unequal countries and what limitations and criticisms it faces.",
+      "curiosity": "The mathematician Stanislaw Ulam challenged the economist Paul Samuelson to name an idea from the social sciences that was both true and non-trivial. Samuelson chose Ricardo's comparative advantage: its logical truth need not be argued before a mathematician, and it is not trivial, as shown by the thousands of intelligent people who have never managed to grasp or accept it."
+    },
+    "ECO-010": {
+      "title": "Paradox of thrift",
+      "guidance": "Investigate how everyone saving more at the same time can reduce aggregate demand and income, under what conditions the Keynesian argument applies and what criticisms it faces.",
+      "curiosity": "In The General Theory, Keynes recalls Bernard Mandeville’s The Fable of the Bees, which a Middlesex grand jury condemned as a nuisance in 1723. The poem describes a prosperous community that declines when everyone decides to give up luxury, an early version of the idea that too much saving can harm the economy."
     },
     "POL-001": {
       "title": "What is democracy?",
-      "guidance": "Investigate the origins of democracy, its fundamental characteristics and the differences between direct and representative forms of political participation."
+      "guidance": "Investigate the origins of democracy, its fundamental characteristics and the differences between direct and representative forms of political participation.",
+      "curiosity": "In ancient Athens, citizens could vote to exile someone considered a threat to democracy. The name of this procedure, ostracism, comes from ostraka, pottery shards on which the chosen person's name was written; they were then banished for ten years."
+    },
+    "POL-002": {
+      "title": "Why are there three branches of government?",
+      "guidance": "Investigate the separation of powers, Montesquieu's contribution and the checks between the executive, legislative and judicial branches.",
+      "curiosity": "Montesquieu's The Spirit of the Laws, which argues for the separation of powers, was published anonymously in 1748. In 1751, the Catholic Church placed the work on its Index of Prohibited Books."
+    },
+    "POL-003": {
+      "title": "The collective action problem",
+      "guidance": "Investigate why individuals may fail to cooperate even when they share common interests and how organizations and incentives can change this behaviour.",
+      "curiosity": "Mancur Olson observed that the benefits won by a labour union or lobby go to everyone in the group, whether or not they helped bear the costs. That is why, just as governments levy compulsory taxes, large organizations often need special devices to raise resources, something small groups need less."
+    },
+    "POL-004": {
+      "title": "How do electoral systems work?",
+      "guidance": "Investigate the differences between majoritarian and proportional systems, how votes are converted into representation and what consequences each model can produce.",
+      "curiosity": "So-called Duverger's law, formulated by the French political scientist Maurice Duverger, observes that plurality elections in single-member districts tend to favour systems with two large parties. He attributed this partly to a mechanical effect: smaller parties have difficulty winning seats."
+    },
+    "POL-005": {
+      "title": "Karl Popper's paradox of tolerance",
+      "guidance": "Investigate Karl Popper's discussion of tolerance and the threats posed by intolerant movements, considering the philosophical and political limits of the argument in an analytical and balanced way.",
+      "curiosity": "In 1937, Karl Popper took up a post teaching philosophy at the University of Canterbury in New Zealand, where he spent the Second World War. The annexation of Austria in 1938 prompted him to turn to social and political philosophy. The result was The Open Society and Its Enemies, published in 1945."
+    },
+    "POL-006": {
+      "title": "Secret ballot",
+      "guidance": "Investigate why the secret ballot was adopted, what problems it was meant to prevent and how it relates to voters' freedom.",
+      "curiosity": "The modern secret ballot, with official ballots printed by the government, was first implemented in Tasmania, Australia, on 7 February 1856. That is why it was once called the \"Australian ballot\"."
+    },
+    "POL-007": {
+      "title": "Magna Carta",
+      "guidance": "Investigate the context in which Magna Carta was sealed in 1215, what it established and why it became a symbol of limits on power.",
+      "curiosity": "The original Magna Carta of 1215 did not last long: it was annulled by Pope Innocent III, which led to the First Barons' War. Even so, three of its clauses, preserved in the 1297 version, remain in force in England and Wales."
+    },
+    "POL-008": {
+      "title": "Gerrymandering",
+      "guidance": "Investigate how the drawing of electoral districts can favour parties or groups, which techniques are used and what mechanisms exist to limit this practice.",
+      "curiosity": "The term emerged in 1812, in Massachusetts, when a district created by a law signed by Governor Elbridge Gerry took on a shape compared to a salamander. Combining \"Gerry\" with \"salamander\" produced \"gerrymander\"."
+    },
+    "POL-009": {
+      "title": "The social contract",
+      "guidance": "Investigate the idea that political authority arises from an agreement between individuals and compare the views of Hobbes, Locke and Rousseau on this pact.",
+      "curiosity": "The frontispiece of Thomas Hobbes's Leviathan, published in 1651, shows a giant sovereign whose torso and arms are made up of more than three hundred people. The etching, made by Abraham Bosse, is one of the best-known images in political philosophy."
+    },
+    "POL-010": {
+      "title": "Arrow's impossibility theorem",
+      "guidance": "Investigate what the theorem states about aggregating individual preferences into a collective choice, which conditions it considers and what this implies for voting systems. You do not need to reproduce the proof.",
+      "curiosity": "Announcing the 1972 economics prize for John Hicks and Kenneth Arrow, the Royal Swedish Academy of Sciences singled out Arrow’s theorem as perhaps his most important contribution to welfare theory. Curiously, the press release calls it the \"possibility theorem\", even though it shows that it is impossible to construct a social welfare function out of individual preferences."
     }
   }
 }

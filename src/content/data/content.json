@@ -4,40 +4,70 @@
       "id": "ciencias",
       "name": "Ciências",
       "subcategories": [
-        { "id": "matematica", "name": "Matemática" },
-        { "id": "fisica", "name": "Física" }
+        {
+          "id": "matematica",
+          "name": "Matemática"
+        },
+        {
+          "id": "fisica",
+          "name": "Física"
+        }
       ]
     },
     {
       "id": "tecnologia",
       "name": "Tecnologia",
       "subcategories": [
-        { "id": "computacao", "name": "Computação" },
-        { "id": "engenharia", "name": "Engenharia" }
+        {
+          "id": "computacao",
+          "name": "Computação"
+        },
+        {
+          "id": "engenharia",
+          "name": "Engenharia"
+        }
       ]
     },
     {
       "id": "humanidades",
       "name": "Humanidades",
       "subcategories": [
-        { "id": "filosofia", "name": "Filosofia" },
-        { "id": "historia", "name": "História" }
+        {
+          "id": "filosofia",
+          "name": "Filosofia"
+        },
+        {
+          "id": "historia",
+          "name": "História"
+        }
       ]
     },
     {
       "id": "artes-e-cultura",
       "name": "Artes e Cultura",
       "subcategories": [
-        { "id": "cinema", "name": "Cinema" },
-        { "id": "arquitetura", "name": "Arquitetura" }
+        {
+          "id": "cinema",
+          "name": "Cinema"
+        },
+        {
+          "id": "arquitetura",
+          "name": "Arquitetura"
+        }
       ]
     },
     {
       "id": "sociedade",
       "name": "Sociedade",
       "subcategories": [
-        { "id": "economia", "name": "Economia" },
-        { "id": "politica", "name": "Política" }
+        {
+          "id": "economia",
+          "name": "Economia"
+        },
+        {
+          "id": "politica",
+          "name": "Política"
+        }
       ]
     }
   ],
@@ -46,6 +76,11 @@
       "id": "MAT-001",
       "title": "Problema de Monty Hall",
       "guidance": "Investigue o cenário das três portas, a decisão de trocar ou não de porta e como a probabilidade muda após a revelação de uma porta vazia.",
+      "curiosity": "Em 1990, Marilyn vos Savant respondeu ao problema em sua coluna \"Ask Marilyn\", na revista Parade, recomendando trocar de porta. Cerca de 10 mil leitores escreveram para dizer que ela estava errada, e até o matemático Paul Erdős só se convenceu ao ver uma simulação de computador.",
+      "source": {
+        "label": "Monty Hall problem — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Monty_Hall_problem"
+      },
       "categoryId": "ciencias",
       "subcategoryId": "matematica",
       "difficulty": "easy"
@@ -54,6 +89,11 @@
       "id": "MAT-002",
       "title": "Sequência de Fibonacci na natureza",
       "guidance": "Investigue onde a sequência de Fibonacci aparece na natureza e até que ponto essas associações com a proporção áurea são precisas.",
+      "curiosity": "O Liber abaci, de 1202, é lembrado por introduzir na Europa o sistema decimal posicional e os algarismos indo-arábicos. A sequência aparece ali como resposta a um problema: quantos pares de coelhos nascem em um ano, se cada par gera um novo par por mês a partir do segundo mês de vida?",
+      "source": {
+        "label": "MacTutor History of Mathematics (University of St Andrews) — Leonardo Pisano Fibonacci",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci/"
+      },
       "categoryId": "ciencias",
       "subcategoryId": "matematica",
       "difficulty": "easy"
@@ -62,6 +102,11 @@
       "id": "MAT-003",
       "title": "Paradoxo de Simpson",
       "guidance": "Investigue como uma tendência observada em grupos separados pode desaparecer ou até se inverter quando os dados são agregados.",
+      "curiosity": "Em 1975, um artigo na revista Science analisou as admissões da pós-graduação da Universidade da Califórnia em Berkeley no outono de 1973. Os números agregados sugeriam viés contra mulheres, mas, separados por departamento, poucos mostravam desvios significativos, e quase tantos favoreciam mulheres quanto homens.",
+      "source": {
+        "label": "Bickel, Hammel e O’Connell, Science (1975) — PubMed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17835295/"
+      },
       "categoryId": "ciencias",
       "subcategoryId": "matematica",
       "difficulty": "medium"
@@ -70,6 +115,11 @@
       "id": "MAT-004",
       "title": "Teorema dos macacos infinitos",
       "guidance": "Investigue a relação entre probabilidade, sequências aleatórias e a possibilidade de eventos extremamente improváveis ocorrerem.",
+      "curiosity": "Em 2003, alunos e professores da Universidade de Plymouth colocaram um computador no recinto de seis macacos no zoológico de Paignton. Depois de um mês, segundo a BBC, os animais tinham danificado a máquina e produzido cinco páginas, quase só com a letra \"s\", sem nada parecido com uma palavra.",
+      "source": {
+        "label": "BBC News (9 May 2003) — No words to describe monkeys’ play",
+        "url": "https://news.bbc.co.uk/2/hi/uk_news/england/devon/3013959.stm"
+      },
       "categoryId": "ciencias",
       "subcategoryId": "matematica",
       "difficulty": "medium"
@@ -78,6 +128,76 @@
       "id": "MAT-005",
       "title": "Hipótese de Riemann",
       "guidance": "Investigue o enunciado da hipótese, sua relação com a distribuição dos números primos e o papel dos zeros da função zeta. Não é necessário demonstrá-la.",
+      "curiosity": "A hipótese foi formulada por Bernhard Riemann em um artigo de 1859 e é um dos Problemas do Prêmio do Milênio do Clay Mathematics Institute. Segundo o instituto, ela já foi verificada para os primeiros 10 trilhões de zeros \"interessantes\" da função zeta, mas conferir muitos casos não equivale a demonstrá-la para todos.",
+      "source": {
+        "label": "Clay Mathematics Institute — Riemann Hypothesis",
+        "url": "https://www.claymath.org/millennium/riemann-hypothesis/"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "matematica",
+      "difficulty": "hard"
+    },
+    {
+      "id": "MAT-006",
+      "title": "Paradoxo do aniversário",
+      "guidance": "Investigue quantas pessoas são necessárias para que seja provável que duas façam aniversário no mesmo dia e por que a intuição costuma errar essa estimativa.",
+      "curiosity": "Em um grupo aleatório de apenas 23 pessoas, a chance de duas fazerem aniversário no mesmo dia já é de cerca de 50%. Parece pouco porque pensamos em nós mesmos, mas o que conta são todos os pares possíveis: com 23 pessoas, eles já são 253.",
+      "source": {
+        "label": "Scientific American (Science Buddies) — Using Probability to Understand the Birthday Paradox",
+        "url": "https://www.scientificamerican.com/article/bring-science-home-probability-birthday-paradox/"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "matematica",
+      "difficulty": "easy"
+    },
+    {
+      "id": "MAT-007",
+      "title": "Origem do zero",
+      "guidance": "Investigue como o zero passou a ser usado como marcador de posição e como número, e por que essa ideia foi importante para os sistemas de numeração e o cálculo.",
+      "curiosity": "No século VII, o matemático indiano Brahmagupta escreveu regras para operar com o zero como número. Um dos registros mais antigos do zero como algarismo é uma inscrição de 876 d.C. em Gwalior, na Índia, e o manuscrito Bakhshali já usava um ponto como símbolo.",
+      "source": {
+        "label": "0 (number) — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/0"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "matematica",
+      "difficulty": "easy"
+    },
+    {
+      "id": "MAT-008",
+      "title": "Hotel de Hilbert",
+      "guidance": "Investigue como o experimento mental de um hotel com infinitos quartos, todos ocupados, ilustra propriedades contraintuitivas de conjuntos infinitos.",
+      "curiosity": "David Hilbert apresentou o hotel infinito em uma palestra de 1924–1925. A ideia ficou conhecida do grande público graças ao físico George Gamow, que a incluiu em seu livro de divulgação Um, Dois, Três... Infinito, de 1947.",
+      "source": {
+        "label": "Hilbert's paradox of the Grand Hotel — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Hilbert's_paradox_of_the_Grand_Hotel"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "matematica",
+      "difficulty": "medium"
+    },
+    {
+      "id": "MAT-009",
+      "title": "Pontes de Königsberg",
+      "guidance": "Investigue o problema de atravessar cada ponte da cidade uma única vez, a resposta de Euler e como esse raciocínio deu origem à teoria dos grafos.",
+      "curiosity": "Leonhard Euler resolveu o problema em 1736. Hoje a cidade se chama Kaliningrado, na Rússia, e o cenário mudou: duas das sete pontes foram destruídas por bombardeios na Segunda Guerra Mundial, e apenas duas ainda são da época de Euler.",
+      "source": {
+        "label": "Seven Bridges of Königsberg — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "matematica",
+      "difficulty": "medium"
+    },
+    {
+      "id": "MAT-010",
+      "title": "Teoremas da incompletude de Gödel",
+      "guidance": "Investigue o que os teoremas afirmam sobre os limites dos sistemas formais, por que abalaram o projeto de fundamentar toda a matemática e quais interpretações populares são equivocadas. Não é necessário reproduzir a demonstração.",
+      "curiosity": "Antes de ficar famoso pela incompletude, Kurt Gödel provou o contrário em outro contexto: sua tese de doutorado, concluída em Viena em 1929, demonstrou a completude do cálculo de predicados de primeira ordem. Os teoremas da incompletude, sobre sistemas capazes de expressar a aritmética, vieram em 1931.",
+      "source": {
+        "label": "MacTutor History of Mathematics (University of St Andrews) — Kurt Gödel",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Godel/"
+      },
       "categoryId": "ciencias",
       "subcategoryId": "matematica",
       "difficulty": "hard"
@@ -86,6 +206,11 @@
       "id": "FIS-001",
       "title": "Efeito Doppler",
       "guidance": "Investigue por que o som de uma sirene parece mudar quando uma ambulância se aproxima e se afasta, e como o mesmo fenômeno se manifesta na luz.",
+      "curiosity": "Christian Doppler apresentou o princípio em 25 de maio de 1842, à Real Sociedade Boêmia de Ciências, em Praga, em um trabalho sobre \"a luz colorida das estrelas duplas\". Ele não pensava em sirenes: tentava explicar a cor das estrelas pelo movimento delas em relação a nós.",
+      "source": {
+        "label": "MacTutor History of Mathematics (University of St Andrews) — Christian Doppler",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Doppler/"
+      },
       "categoryId": "ciencias",
       "subcategoryId": "fisica",
       "difficulty": "easy"
@@ -94,6 +219,11 @@
       "id": "FIS-002",
       "title": "Por que navios flutuam?",
       "guidance": "Investigue os conceitos de densidade, empuxo e princípio de Arquimedes para compreender como objetos enormes conseguem flutuar.",
+      "curiosity": "Navios não precisam ser de madeira ou aço para flutuar: durante as duas guerras mundiais, a falta de aço levou à construção de navios de concreto. Os restos de um deles, o SS Atlantus, ainda podem ser vistos perto da costa de Cape May, em Nova Jersey.",
+      "source": {
+        "label": "Concrete ship — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Concrete_ship"
+      },
       "categoryId": "ciencias",
       "subcategoryId": "fisica",
       "difficulty": "easy"
@@ -102,6 +232,11 @@
       "id": "FIS-003",
       "title": "Paradoxo dos gêmeos",
       "guidance": "Investigue como a relatividade especial prevê diferenças no envelhecimento de dois observadores e qual é o papel da aceleração nesse cenário.",
+      "curiosity": "Em outubro de 1971, quatro relógios atômicos de césio deram a volta ao mundo em voos comerciais, uma vez para leste e outra para oeste. Comparados à escala do Observatório Naval dos EUA, perderam 59 nanossegundos na viagem para leste e ganharam 273 na viagem para oeste, como previa a relatividade.",
+      "source": {
+        "label": "Hafele e Keating, Science (1972) — PubMed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17779918/"
+      },
       "categoryId": "ciencias",
       "subcategoryId": "fisica",
       "difficulty": "medium"
@@ -110,6 +245,11 @@
       "id": "FIS-004",
       "title": "Entropia e seta do tempo",
       "guidance": "Investigue a segunda lei da termodinâmica, a irreversibilidade de processos cotidianos e a relação entre entropia e a direção do tempo.",
+      "curiosity": "Na palestra do Nobel, Max Planck contou que sua hipótese de um processo de radiação irreversível foi contestada por Ludwig Boltzmann. Boltzmann mostrou que, pelas leis da mecânica clássica, cada processo poderia ocorrer exatamente no sentido inverso. Planck acabou adotando a ideia de Boltzmann de ligar entropia e probabilidade.",
+      "source": {
+        "label": "NobelPrize.org — Max Planck, Nobel Lecture (1920)",
+        "url": "https://www.nobelprize.org/prizes/physics/1918/planck/lecture/"
+      },
       "categoryId": "ciencias",
       "subcategoryId": "fisica",
       "difficulty": "medium"
@@ -118,6 +258,76 @@
       "id": "FIS-005",
       "title": "Experimento da dupla fenda",
       "guidance": "Investigue o comportamento quântico observado no experimento, o padrão de interferência e o papel da medição. Não é necessário resolver as diferentes interpretações da mecânica quântica.",
+      "curiosity": "Na versão da Hitachi com elétrons, a fonte emitia só cerca de 10 elétrons por segundo, então nunca havia mais de um elétron no microscópio. Cada um chegava como um ponto isolado; depois de uns 20 minutos, os pontos acumulados formavam franjas de interferência nítidas.",
+      "source": {
+        "label": "Hitachi R&D — Double-slit experiment with single electrons",
+        "url": "https://www.hitachi.com/rd/research/materials/quantum/doubleslit/index.html"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "fisica",
+      "difficulty": "hard"
+    },
+    {
+      "id": "FIS-006",
+      "title": "Por que o céu é azul?",
+      "guidance": "Investigue como a luz do Sol interage com a atmosfera e por que essa interação dá cor ao céu durante o dia e ao pôr do sol.",
+      "curiosity": "A luz violeta é espalhada pela atmosfera ainda mais que a azul, então por que o céu não parece violeta? Em parte porque a luz do Sol tem menos violeta e porque nossos olhos são menos sensíveis a essa cor.",
+      "source": {
+        "label": "Rayleigh scattering — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Rayleigh_scattering"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "fisica",
+      "difficulty": "easy"
+    },
+    {
+      "id": "FIS-007",
+      "title": "Por que astronautas flutuam?",
+      "guidance": "Investigue por que astronautas em órbita parecem não ter peso, mesmo estando a uma altitude onde a gravidade da Terra continua forte.",
+      "curiosity": "A Estação Espacial Internacional orbita entre 320 e 400 quilômetros de altitude, onde a gravidade da Terra ainda é cerca de 90% da que sentimos na superfície. Os astronautas flutuam porque eles, a estação e tudo o que há dentro dela estão caindo juntos, em volta do planeta.",
+      "source": {
+        "label": "NASA — What Is Microgravity?",
+        "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-2/"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "fisica",
+      "difficulty": "easy"
+    },
+    {
+      "id": "FIS-008",
+      "title": "Supercondutividade",
+      "guidance": "Investigue o que acontece com a resistência elétrica de certos materiais a temperaturas muito baixas, quais aplicações isso permite e por que é difícil obter o efeito em temperatura ambiente.",
+      "curiosity": "A supercondutividade foi descoberta em 1911 pelo físico holandês Heike Kamerlingh Onnes, ao estudar a resistência do mercúrio a temperaturas muito baixas, usando como refrigerante o hélio líquido, que havia acabado de ser produzido pela primeira vez.",
+      "source": {
+        "label": "Superconductivity — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Superconductivity"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "fisica",
+      "difficulty": "medium"
+    },
+    {
+      "id": "FIS-009",
+      "title": "Buracos negros",
+      "guidance": "Investigue como buracos negros se formam, o que é o horizonte de eventos e como cientistas conseguem estudar objetos que não emitem luz.",
+      "curiosity": "A primeira imagem de um buraco negro, o do centro da galáxia Messier 87, foi divulgada em 10 de abril de 2019. Ela não veio de um único aparelho: o Event Horizon Telescope combinou oito radiotelescópios espalhados pelo planeta, formando um telescópio virtual do tamanho da Terra.",
+      "source": {
+        "label": "Event Horizon Telescope — Press release (10 April 2019)",
+        "url": "https://eventhorizontelescope.org/press-release-april-10-2019-astronomers-capture-first-image-black-hole"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "fisica",
+      "difficulty": "medium"
+    },
+    {
+      "id": "FIS-010",
+      "title": "Matéria escura",
+      "guidance": "Investigue quais observações levaram cientistas a propor a existência de matéria escura, que hipóteses existem sobre sua natureza e quais explicações alternativas são debatidas.",
+      "curiosity": "Em 1933, Fritz Zwicky notou que as galáxias do aglomerado de Coma se moviam rápido demais para a gravidade da matéria visível: deveriam escapar. Ele chamou a massa que faltava de \"dunkle Materie\". A ideia só ganhou força nos anos 1970, com as observações de Vera Rubin em galáxias espirais.",
+      "source": {
+        "label": "NASA Science — Dark Matter",
+        "url": "https://science.nasa.gov/dark-matter/"
+      },
       "categoryId": "ciencias",
       "subcategoryId": "fisica",
       "difficulty": "hard"
@@ -126,6 +336,11 @@
       "id": "COM-001",
       "title": "Como funciona a internet?",
       "guidance": "Investigue como dispositivos se comunicam pela internet, explorando endereços IP, servidores e protocolos.",
+      "curiosity": "Às 22h30 de 29 de outubro de 1969, a UCLA tentou fazer \"login\" em um computador do Instituto de Pesquisa de Stanford pela ARPANET, precursora da internet. Só \"l\" e \"o\" foram transmitidos antes de o sistema travar. O login completo funcionou cerca de uma hora depois.",
+      "source": {
+        "label": "Leonard Kleinrock (UCLA) — The Day the Infant Internet Uttered its First Words",
+        "url": "https://www.lk.cs.ucla.edu/internet_first_words.html"
+      },
       "categoryId": "tecnologia",
       "subcategoryId": "computacao",
       "difficulty": "easy"
@@ -134,6 +349,11 @@
       "id": "COM-002",
       "title": "Origem dos algoritmos",
       "guidance": "Investigue a origem histórica do termo algoritmo, sua relação com Al-Khwarizmi e como instruções cotidianas se conectam à computação.",
+      "curiosity": "Al-Khwarizmi, matemático do século IX ligado à Casa da Sabedoria de Bagdá, deixou marcas na língua: seu livro de aritmética difundiu os numerais hindus na Europa, e o nome dele deu origem a \"algorismo\", de onde vem \"algoritmo\". Seu tratado Al-Jabr deu nome à álgebra.",
+      "source": {
+        "label": "MacTutor History of Mathematics (University of St Andrews) — Al-Khwarizmi",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/"
+      },
       "categoryId": "tecnologia",
       "subcategoryId": "computacao",
       "difficulty": "easy"
@@ -142,6 +362,11 @@
       "id": "COM-003",
       "title": "Problema da parada",
       "guidance": "Investigue o problema estudado por Alan Turing e por que não existe um algoritmo universal capaz de determinar se qualquer programa terminará sua execução.",
+      "curiosity": "Turing não foi o único a provar que certas perguntas não têm método de decisão. Alonzo Church chegou, de forma independente, ao mesmo resultado negativo sobre o \"problema da decisão\" de Hilbert, e os dois publicaram em 1936, Church alguns meses antes. A prova de Church nem mencionava máquinas.",
+      "source": {
+        "label": "Stanford Encyclopedia of Philosophy — The Church-Turing Thesis",
+        "url": "https://plato.stanford.edu/entries/church-turing/"
+      },
       "categoryId": "tecnologia",
       "subcategoryId": "computacao",
       "difficulty": "medium"
@@ -150,6 +375,11 @@
       "id": "COM-004",
       "title": "Como funcionam blockchains?",
       "guidance": "Investigue como registros distribuídos são organizados, como mecanismos de consenso funcionam e como um histórico pode ser mantido sem uma autoridade central. Diferencie blockchain de criptomoedas.",
+      "curiosity": "A ideia de encadear registros com carimbo de tempo é anterior ao Bitcoin. O artigo de Satoshi Nakamoto que apresentou a criptomoeda cita, entre suas referências, \"How to time-stamp a digital document\", publicado em 1991 por Stuart Haber e W. Scott Stornetta no Journal of Cryptology.",
+      "source": {
+        "label": "Satoshi Nakamoto — Bitcoin: A Peer-to-Peer Electronic Cash System (bitcoin.org)",
+        "url": "https://bitcoin.org/bitcoin.pdf"
+      },
       "categoryId": "tecnologia",
       "subcategoryId": "computacao",
       "difficulty": "medium"
@@ -158,6 +388,76 @@
       "id": "COM-005",
       "title": "Problema P versus NP",
       "guidance": "Investigue o significado das classes P e NP, a diferença entre encontrar e verificar soluções e as consequências de uma eventual igualdade entre elas.",
+      "curiosity": "Stephen Cook e Leonid Levin formularam o problema de forma independente em 1971. Para ilustrá-lo, o Clay Mathematics Institute usa um alojamento com 100 vagas e 400 candidatos: conferir uma lista pronta é fácil, mas o número de escolhas possíveis supera o de átomos do universo conhecido.",
+      "source": {
+        "label": "Clay Mathematics Institute — P vs NP",
+        "url": "https://www.claymath.org/millennium/p-vs-np/"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "computacao",
+      "difficulty": "hard"
+    },
+    {
+      "id": "COM-006",
+      "title": "Sistema binário",
+      "guidance": "Investigue como números e informações podem ser representados apenas com 0 e 1 e por que esse sistema se tornou a base dos computadores.",
+      "curiosity": "Gottfried Leibniz aperfeiçoou seu sistema de aritmética binária por volta de 1679, mas só publicou algo sobre ele em 1701, quando enviou um ensaio à Academia de Ciências de Paris para marcar sua eleição como membro. Séculos depois, esse mesmo sistema se tornaria a base dos computadores.",
+      "source": {
+        "label": "MacTutor History of Mathematics (University of St Andrews) — Gottfried Wilhelm Leibniz",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "computacao",
+      "difficulty": "easy"
+    },
+    {
+      "id": "COM-007",
+      "title": "Ada Lovelace e a Máquina Analítica",
+      "guidance": "Investigue a colaboração de Ada Lovelace com Charles Babbage, a Máquina Analítica e por que suas notas são lembradas na história da computação.",
+      "curiosity": "Ao traduzir um artigo sobre a Máquina Analítica de Charles Babbage, Ada Lovelace acrescentou notas cerca de três vezes mais longas que a tradução. Na Nota G, descreveu um método para a máquina calcular números de Bernoulli, frequentemente considerado o primeiro programa de computador.",
+      "source": {
+        "label": "Ada Lovelace — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Ada_Lovelace"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "computacao",
+      "difficulty": "easy"
+    },
+    {
+      "id": "COM-008",
+      "title": "Criptografia de chave pública",
+      "guidance": "Investigue como duas pessoas podem se comunicar com segurança sem ter combinado uma senha antes e qual o papel das chaves pública e privada.",
+      "curiosity": "A criptografia de chave pública ficou conhecida com o trabalho de Diffie e Hellman, em 1976. Mas, no serviço de inteligência britânico GCHQ, James Ellis já havia concebido a ideia, e Clifford Cocks criou em 1973 um método semelhante ao RSA. Tudo permaneceu secreto até 1997.",
+      "source": {
+        "label": "Public-key cryptography — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Public-key_cryptography"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "computacao",
+      "difficulty": "medium"
+    },
+    {
+      "id": "COM-009",
+      "title": "Teste de Turing",
+      "guidance": "Investigue a proposta de Alan Turing para avaliar se uma máquina pode exibir comportamento inteligente e as principais críticas feitas a esse critério.",
+      "curiosity": "Para o próprio Turing, a pergunta \"as máquinas podem pensar?\" era \"sem sentido demais\" para merecer discussão. Em seu artigo de 1950, ele a trocou por outra, que considerava mais precisa: um computador digital consegue se sair bem em um certo jogo, que chamou de \"jogo da imitação\"?",
+      "source": {
+        "label": "Stanford Encyclopedia of Philosophy — The Turing Test",
+        "url": "https://plato.stanford.edu/entries/turing-test/"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "computacao",
+      "difficulty": "medium"
+    },
+    {
+      "id": "COM-010",
+      "title": "Computação quântica",
+      "guidance": "Investigue como qubits, superposição e emaranhamento diferem da computação clássica, que tipos de problema podem se beneficiar e quais obstáculos técnicos ainda existem. Evite tratar computadores quânticos como mais rápidos em qualquer tarefa.",
+      "curiosity": "Em 2001, uma equipe do centro de pesquisa IBM Almaden demonstrou o algoritmo de Shor na prática, fatorando o número 15 em 3 × 5. Os qubits eram sete núcleos atômicos de uma única molécula, controlados por ressonância magnética nuclear em temperatura ambiente.",
+      "source": {
+        "label": "Vandersypen et al., Nature (2001) — PubMed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11780055/"
+      },
       "categoryId": "tecnologia",
       "subcategoryId": "computacao",
       "difficulty": "hard"
@@ -166,6 +466,11 @@
       "id": "ENG-001",
       "title": "Como funciona GPS?",
       "guidance": "Investigue como satélites, sinais e sincronização de relógios permitem determinar a posição de um dispositivo na Terra.",
+      "curiosity": "Pela relatividade geral, os relógios dos satélites de GPS adiantariam 45 microssegundos por dia; pela relatividade especial, atrasariam 7. O saldo é de cerca de 38 microssegundos diários, ou 38 mil nanossegundos, uma diferença enorme para um sistema que precisa de precisão de nanossegundos.",
+      "source": {
+        "label": "Ohio State University (Richard Pogge) — Real-World Relativity: The GPS Navigation System",
+        "url": "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html"
+      },
       "categoryId": "tecnologia",
       "subcategoryId": "engenharia",
       "difficulty": "easy"
@@ -174,6 +479,11 @@
       "id": "ENG-002",
       "title": "Como pontes suportam peso?",
       "guidance": "Investigue como forças de compressão e tração são distribuídas em estruturas de pontes e como diferentes projetos permitem vencer grandes vãos.",
+      "curiosity": "A única vítima do colapso da ponte de Tacoma Narrows, em 7 de novembro de 1940, foi Tubby, um cão deixado no carro do jornalista Leonard Coatsworth. O professor Farquharson chegou a alcançar o carro para resgatá-lo, mas o cão, assustado, mordeu sua mão, e ele recuou pouco antes de a ponte cair.",
+      "source": {
+        "label": "Washington State Department of Transportation — Tacoma Narrows Bridge history: Tubby trivia",
+        "url": "https://wsdot.wa.gov/TNBhistory/tubby-trivia.htm"
+      },
       "categoryId": "tecnologia",
       "subcategoryId": "engenharia",
       "difficulty": "easy"
@@ -182,6 +492,11 @@
       "id": "ENG-003",
       "title": "Desafio da fusão nuclear",
       "guidance": "Investigue como a fusão acontece nas estrelas, por que reproduzi-la na Terra é tão difícil e quais desafios de engenharia e viabilidade comercial permanecem.",
+      "curiosity": "Em 5 de dezembro de 2022, a National Ignition Facility, nos EUA, produziu 3,15 megajoules de energia de fusão a partir de 2,05 megajoules de laser entregues ao alvo, superando pela primeira vez o limiar de ignição. Experimentos posteriores repetiram o feito com rendimentos maiores.",
+      "source": {
+        "label": "Lawrence Livermore National Laboratory — Achieving Fusion Ignition",
+        "url": "https://lasers.llnl.gov/science/achieving-fusion-ignition"
+      },
       "categoryId": "tecnologia",
       "subcategoryId": "engenharia",
       "difficulty": "medium"
@@ -190,6 +505,11 @@
       "id": "ENG-004",
       "title": "Engenharia dos semicondutores",
       "guidance": "Investigue como materiais semicondutores permitem controlar a corrente elétrica e como transistores formam a base dos processadores modernos.",
+      "curiosity": "John Bardeen está na lista do NobelPrize.org de pessoas premiadas mais de uma vez. Recebeu o Nobel de Física de 1956 por pesquisas sobre semicondutores e a descoberta do efeito transistor, e o de 1972 pela teoria da supercondutividade desenvolvida em conjunto, conhecida como teoria BCS.",
+      "source": {
+        "label": "NobelPrize.org — Nobel Prize facts (Multiple Nobel Prize laureates)",
+        "url": "https://www.nobelprize.org/prizes/facts/nobel-prize-facts/"
+      },
       "categoryId": "tecnologia",
       "subcategoryId": "engenharia",
       "difficulty": "medium"
@@ -198,6 +518,76 @@
       "id": "ENG-005",
       "title": "Limite físico da computação",
       "guidance": "Investigue como energia, calor e miniaturização impõem limites físicos à computação e quais alternativas tecnológicas podem ampliar esses limites.",
+      "curiosity": "Rolf Landauer argumentou em 1961 que apagar um bit de informação produz necessariamente um mínimo de calor. A previsão só foi confirmada em laboratório em 2012, em Lyon, com uma única partícula coloidal presa em um poço de potencial duplo, funcionando como uma memória de um bit.",
+      "source": {
+        "label": "Bérut et al., Nature (2012) — PubMed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22398556/"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ENG-006",
+      "title": "Como um avião se sustenta no ar?",
+      "guidance": "Investigue as forças que atuam em um avião em voo, como as asas geram sustentação e quais explicações populares sobre isso são incompletas.",
+      "curiosity": "Segundo a NASA, uma das explicações mais difundidas para a sustentação, a do \"tempo de trânsito igual\", está errada. O ar de cima não precisa encontrar o de baixo na borda da asa: chega antes. Além disso, aviões de papel têm asas planas e voam, e aviões de verdade voam de cabeça para baixo.",
+      "source": {
+        "label": "NASA Glenn Research Center — Incorrect Lift Theory",
+        "url": "https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/wrong1.html"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ENG-007",
+      "title": "Eclusas do Canal do Panamá",
+      "guidance": "Investigue como as eclusas permitem que navios atravessem um terreno mais alto que o nível do mar e por que o canal foi importante para o comércio mundial.",
+      "curiosity": "A menor tarifa já paga para atravessar o Canal do Panamá foi de 36 centavos de dólar, o equivalente a cerca de 6,75 dólares em 2025. Ela foi cobrada em 1928 do americano Richard Halliburton, que fez a travessia a nado.",
+      "source": {
+        "label": "Panama Canal — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Panama_Canal"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ENG-008",
+      "title": "Concreto romano",
+      "guidance": "Investigue como era feito o concreto usado pelos romanos, por que muitas de suas estruturas duraram tanto e o que pesquisadores atuais tentam aprender com ele.",
+      "curiosity": "Em portos e quebra-mares romanos, a água do mar reagiu com a cinza vulcânica do concreto e formou cristais de um mineral raro, a tobermorita, que pode resistir a fraturas e ajuda a explicar a durabilidade desse concreto.",
+      "source": {
+        "label": "Roman concrete — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Roman_concrete"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ENG-009",
+      "title": "Baterias de íon-lítio",
+      "guidance": "Investigue como uma bateria de íon-lítio armazena e libera energia, por que ela se tornou dominante em celulares e carros elétricos e quais são seus limites e riscos.",
+      "curiosity": "John B. Goodenough, um dos criadores da bateria de íon-lítio, recebeu o Nobel de Química de 2019, dividido com Stanley Whittingham e Akira Yoshino. Premiado aos 97 anos \"pelo desenvolvimento das baterias de íon-lítio\", é a pessoa mais velha a ganhar um Nobel em qualquer categoria.",
+      "source": {
+        "label": "NobelPrize.org — Nobel Prize facts",
+        "url": "https://www.nobelprize.org/prizes/facts/nobel-prize-facts/"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ENG-010",
+      "title": "Elevador espacial",
+      "guidance": "Investigue a ideia de um cabo ligando a superfície da Terra a uma órbita, os princípios físicos envolvidos e por que materiais e custos tornam o projeto ainda inviável.",
+      "curiosity": "O russo Konstantin Tsiolkovsky, considerado um dos pais da astronáutica, é tido como a primeira pessoa a conceber um elevador espacial. A inspiração veio em 1895, da Torre Eiffel, recém-construída em Paris.",
+      "source": {
+        "label": "Konstantin Tsiolkovsky — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Konstantin_Tsiolkovsky"
+      },
       "categoryId": "tecnologia",
       "subcategoryId": "engenharia",
       "difficulty": "hard"
@@ -206,6 +596,11 @@
       "id": "FIL-001",
       "title": "Mito da caverna de Platão",
       "guidance": "Investigue a alegoria dos prisioneiros e das sombras e como Platão utiliza essa narrativa para discutir conhecimento e realidade.",
+      "curiosity": "No Livro VII de A República, depois de ouvir a descrição dos prisioneiros que só veem sombras, Glauco comenta que aquela é uma imagem estranha, de estranhos prisioneiros. A resposta de Sócrates é curta: \"Iguais a nós\". A alegoria fala da condição humana, não de pessoas imaginárias.",
+      "source": {
+        "label": "Platão, A República, Livro VII (trad. Benjamin Jowett) — Project Gutenberg",
+        "url": "https://www.gutenberg.org/ebooks/1497"
+      },
       "categoryId": "humanidades",
       "subcategoryId": "filosofia",
       "difficulty": "easy"
@@ -214,6 +609,11 @@
       "id": "FIL-002",
       "title": "Navio de Teseu",
       "guidance": "Investigue o problema filosófico da identidade de um objeto quando suas partes são substituídas ao longo do tempo.",
+      "curiosity": "O historiador Plutarco conta que o navio, com todas as partes trocadas aos poucos, ficou exposto em Atenas enquanto filósofos discutiam se era o mesmo. Séculos depois, Thomas Hobbes imaginou alguém recolhendo as tábuas originais e remontando-as: passaríamos a ter dois navios candidatos.",
+      "source": {
+        "label": "Stanford Encyclopedia of Philosophy — Material Constitution",
+        "url": "https://plato.stanford.edu/entries/material-constitution/"
+      },
       "categoryId": "humanidades",
       "subcategoryId": "filosofia",
       "difficulty": "easy"
@@ -222,6 +622,11 @@
       "id": "FIL-003",
       "title": "Imperativo categórico de Kant",
       "guidance": "Investigue o princípio de universalização proposto por Kant e como ele pode ser aplicado à análise de dilemas éticos.",
+      "curiosity": "Em 1797, Kant respondeu por escrito a Benjamin Constant, que criticava \"um filósofo alemão\" por considerar crime mentir a um assassino que pergunta se o amigo perseguido se escondeu em nossa casa. No ensaio, Kant manteve que dizer a verdade é um dever incondicional.",
+      "source": {
+        "label": "Immanuel Kant, On a Supposed Right to Lie from Altruistic Motives (Online Library of Liberty, via UBC)",
+        "url": "https://blogs.ubc.ca/phil230/files/2014/08/Online-Library-of-Liberty-Kant%E2%80%99s-Critique-of-Practical-Reason-and-Other-Works-on-the-Theory-of-Ethics-Portable-Library-of-Liberty-Kant_0212_EBk_v6.0-OnSupposedRightToLie.pdf"
+      },
       "categoryId": "humanidades",
       "subcategoryId": "filosofia",
       "difficulty": "medium"
@@ -230,6 +635,11 @@
       "id": "FIL-004",
       "title": "Cérebro na cuba",
       "guidance": "Investigue o experimento mental de um cérebro conectado a uma simulação e suas implicações para o conhecimento do mundo externo.",
+      "curiosity": "Uma das respostas mais famosas ao cenário veio de Hilary Putnam, no livro Razão, Verdade e História, de 1981. Ele argumentou que não podemos ser cérebros em uma cuba, porque, se fôssemos, nossas palavras não se refeririam a cérebros nem a cubas reais. O argumento gerou um longo debate.",
+      "source": {
+        "label": "Internet Encyclopedia of Philosophy — Brain in a Vat Argument",
+        "url": "https://iep.utm.edu/brain-in-a-vat-argument/"
+      },
       "categoryId": "humanidades",
       "subcategoryId": "filosofia",
       "difficulty": "medium"
@@ -238,6 +648,76 @@
       "id": "FIL-005",
       "title": "Problema do livre-arbítrio",
       "guidance": "Investigue o conflito entre determinismo, liberdade e responsabilidade moral, considerando também o que as ciências do cérebro podem contribuir para a discussão.",
+      "curiosity": "No estudo de Benjamin Libet e colegas, publicado em 1983, a atividade cerebral que antecede um movimento voluntário começou, em média, cerca de 350 milissegundos antes do momento em que os voluntários relataram ter sentido vontade de agir. O experimento envolveu apenas cinco participantes.",
+      "source": {
+        "label": "Libet et al., Brain (1983) — PubMed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/6640273/"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "filosofia",
+      "difficulty": "hard"
+    },
+    {
+      "id": "FIL-006",
+      "title": "Navalha de Ockham",
+      "guidance": "Investigue o princípio que recomenda preferir explicações mais simples, como ele é usado na ciência e no cotidiano e quais são seus limites.",
+      "curiosity": "O princípio leva o nome de Guilherme de Ockham, frade e filósofo do século XIV. Mas, segundo a Stanford Encyclopedia of Philosophy, a frase famosa, \"não se devem multiplicar entidades além do necessário\", não aparece em nenhum de seus textos, embora a ideia de economia seja dele.",
+      "source": {
+        "label": "Stanford Encyclopedia of Philosophy — William of Ockham",
+        "url": "https://plato.stanford.edu/entries/ockham/"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "filosofia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "FIL-007",
+      "title": "Paradoxos de Zenão",
+      "guidance": "Investigue os argumentos de Zenão de Eleia contra o movimento, como o de Aquiles e a tartaruga, e como diferentes épocas tentaram respondê-los.",
+      "curiosity": "O livro em que Zenão de Eleia reuniu seus paradoxos não sobreviveu. O que sabemos vem de segunda mão, principalmente de Aristóteles e de seus comentadores, como Simplício, que escreveu mil anos depois de Zenão mas parece ter tido acesso a parte do livro. Havia, ao que tudo indica, 40 paradoxos sobre pluralidade.",
+      "source": {
+        "label": "Stanford Encyclopedia of Philosophy — Zeno’s Paradoxes",
+        "url": "https://plato.stanford.edu/entries/paradox-zeno/"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "filosofia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "FIL-008",
+      "title": "Dilema do bonde",
+      "guidance": "Investigue o dilema de desviar um bonde para salvar mais pessoas, suas variações e o que ele revela sobre diferentes teorias éticas.",
+      "curiosity": "O dilema ganhou uma versão para carros autônomos no experimento Moral Machine, do MIT. A plataforma on-line reuniu 40 milhões de decisões, em dez idiomas, de milhões de pessoas em 233 países e territórios. Os resultados, publicados na Nature em 2018, revelaram variações culturais nas preferências morais.",
+      "source": {
+        "label": "Awad et al., Nature (2018), The Moral Machine experiment — PubMed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30356211/"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "filosofia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "FIL-009",
+      "title": "Problema de Gettier",
+      "guidance": "Investigue a definição de conhecimento como crença verdadeira e justificada e os casos propostos por Edmund Gettier para mostrar que ela pode ser insuficiente.",
+      "curiosity": "Uma ironia: o artigo de 1963 que tornou explícita a definição de conhecimento como \"crença verdadeira justificada\" foi justamente o de Edmund Gettier, que a atacava. Segundo a Stanford Encyclopedia of Philosophy, ele chegou a listar três versões ligeiramente diferentes da definição antes de contestá-las.",
+      "source": {
+        "label": "Stanford Encyclopedia of Philosophy — The Analysis of Knowledge",
+        "url": "https://plato.stanford.edu/entries/knowledge-analysis/"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "filosofia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "FIL-010",
+      "title": "Problema difícil da consciência",
+      "guidance": "Investigue por que explicar a experiência subjetiva parece diferente de explicar funções do cérebro, quais posições filosóficas existem sobre o tema e o que as ciências cognitivas podem contribuir.",
+      "curiosity": "O filósofo David Chalmers deu nome ao \"problema difícil\" em textos de 1995 e 1996. Segundo a Internet Encyclopedia of Philosophy, porém, o problema não é totalmente novo: ele é um elemento central do antigo problema mente-corpo, que ocupa filósofos há séculos.",
+      "source": {
+        "label": "Internet Encyclopedia of Philosophy — The Hard Problem of Consciousness",
+        "url": "https://iep.utm.edu/hard-problem-of-conciousness/"
+      },
       "categoryId": "humanidades",
       "subcategoryId": "filosofia",
       "difficulty": "hard"
@@ -246,6 +726,11 @@
       "id": "HIS-001",
       "title": "Biblioteca de Alexandria",
       "guidance": "Investigue a origem da Biblioteca de Alexandria, seu papel como centro de conhecimento e o que se sabe sobre seu desaparecimento. Evite tratar sua destruição como um único evento comprovado.",
+      "curiosity": "Segundo o médico Galeno, Ptolomeu III mandou que todo livro encontrado em navios que chegavam a Alexandria fosse levado e copiado: a biblioteca ficava com o original, e os donos recebiam a cópia. Pesquisadores tratam esse tipo de relato com cautela, pois pode exagerar o que de fato acontecia.",
+      "source": {
+        "label": "Francesca Schironi (University of Michigan) — The Ideal Ruler as Enlightened King",
+        "url": "https://ancphil.lsa.umich.edu/-/downloads/faculty/schironi/enlightened-king.pdf"
+      },
       "categoryId": "humanidades",
       "subcategoryId": "historia",
       "difficulty": "easy"
@@ -254,6 +739,11 @@
       "id": "HIS-002",
       "title": "Origem da Rota da Seda",
       "guidance": "Investigue a formação das rotas comerciais entre Ásia e Europa e como elas promoveram intercâmbios de mercadorias, culturas e tecnologias.",
+      "curiosity": "O nome \"Rota da Seda\" costuma ser atribuído ao geógrafo alemão Ferdinand von Richthofen, que o popularizou. Mas o historiador Matthias Mertens mostrou que o geógrafo Carl Ritter já usava a palavra Seidenstraße em 1838, na obra Die Erdkunde. Nas épocas em que as rotas funcionavam, ninguém as chamava assim.",
+      "source": {
+        "label": "Matthias Mertens, The Silk Road (journal) — Did Richthofen Really Coin \"the Silk Road\"?",
+        "url": "https://edspace.american.edu/silkroadjournal/wp-content/uploads/sites/984/2020/02/2-Mertens-Did-Richthofen-Really-Coin-the-Silk-Road.pdf"
+      },
       "categoryId": "humanidades",
       "subcategoryId": "historia",
       "difficulty": "easy"
@@ -262,6 +752,11 @@
       "id": "HIS-003",
       "title": "Queda de Constantinopla",
       "guidance": "Investigue a conquista otomana de Constantinopla em 1453, os fatores envolvidos e suas consequências para o equilíbrio geopolítico da época.",
+      "curiosity": "Para contornar a corrente que bloqueava a entrada do Chifre de Ouro, o sultão Mehmed II mandou construir uma estrada de toras untadas atravessando Gálata. Em 22 de abril de 1453, navios foram arrastados por terra até o interior do porto.",
+      "source": {
+        "label": "Fall of Constantinople — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
+      },
       "categoryId": "humanidades",
       "subcategoryId": "historia",
       "difficulty": "medium"
@@ -270,6 +765,11 @@
       "id": "HIS-004",
       "title": "Revolução Haitiana",
       "guidance": "Investigue a revolta de pessoas escravizadas, o processo de independência do Haiti e o impacto do acontecimento na história da escravidão e do colonialismo.",
+      "curiosity": "Em 17 de abril de 1825, cercado por navios de guerra franceses, o Haiti aceitou pagar à França 150 milhões de francos-ouro em troca do reconhecimento de sua independência. Em abril de 2025, no bicentenário, a França anunciou uma comissão conjunta de historiadores haitianos e franceses para examinar o impacto dessa indenização.",
+      "source": {
+        "label": "UN News (2025) — Haiti indemnity and the joint commission of historians",
+        "url": "https://news.un.org/en/story/2025/04/1162406"
+      },
       "categoryId": "humanidades",
       "subcategoryId": "historia",
       "difficulty": "medium"
@@ -278,6 +778,76 @@
       "id": "HIS-005",
       "title": "Colapso da civilização maia clássica",
       "guidance": "Investigue o declínio de importantes cidades maias durante o período clássico e as hipóteses ambientais, políticas, econômicas e sociais. Não confunda o declínio urbano com o desaparecimento dos povos maias.",
+      "curiosity": "Em 1995, um estudo de sedimentos do lago Chichancanab, no México, encontrou sinais de uma seca intensa no século IX, justamente o período do declínio de várias cidades maias. A seca é uma das hipóteses discutidas, ao lado de fatores políticos e sociais.",
+      "source": {
+        "label": "Classic Maya collapse — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Classic_Maya_collapse"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "historia",
+      "difficulty": "hard"
+    },
+    {
+      "id": "HIS-006",
+      "title": "Pedra de Roseta",
+      "guidance": "Investigue a descoberta da Pedra de Roseta, os textos gravados nela e como ela ajudou a decifrar os hieróglifos egípcios.",
+      "curiosity": "Encontrada em 1799, durante a campanha de Napoleão no Egito, a pedra foi levada a Londres e está exposta no Museu Britânico quase continuamente desde 1802. É o objeto mais visitado do museu.",
+      "source": {
+        "label": "Rosetta Stone — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Rosetta_Stone"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "historia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "HIS-007",
+      "title": "Prensa de Gutenberg",
+      "guidance": "Investigue como a prensa de tipos móveis de Gutenberg funcionava e como ela transformou a circulação de livros e ideias na Europa.",
+      "curiosity": "Em Mainz, em meados da década de 1450, Johann Gutenberg e seu sócio Johann Fust publicaram mais de 150 exemplares da Bíblia em latim. O exemplar do Harry Ransom Center, na Universidade do Texas, é um dos apenas 20 completos que sobreviveram intactos e fica sempre em exposição.",
+      "source": {
+        "label": "Harry Ransom Center (University of Texas at Austin) — The Gutenberg Bible",
+        "url": "https://www.hrc.utexas.edu/gutenberg-bible/"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "historia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "HIS-008",
+      "title": "Peste Negra",
+      "guidance": "Investigue como a peste se espalhou pela Europa e outras regiões no século XIV, como as sociedades da época reagiram e quais foram suas consequências demográficas e sociais.",
+      "curiosity": "Em 1377, a cidade de Ragusa, atual Dubrovnik, impôs um isolamento de 30 dias, o trentino, a quem chegasse de áreas atingidas pela peste. A palavra \"quarentena\" vem do italiano quaranta giorni, os quarenta dias de isolamento adotados depois.",
+      "source": {
+        "label": "Quarantine — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Quarantine"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "historia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "HIS-009",
+      "title": "Mansa Musa e o Império Mali",
+      "guidance": "Investigue a riqueza e a organização do Império Mali, a peregrinação de Mansa Musa a Meca e como ela repercutiu no mundo mediterrâneo.",
+      "curiosity": "Na peregrinação a Meca, em 1324, Mansa Musa gastou e distribuiu tanto ouro no Cairo que o valor do metal na região foi afetado. Mapas europeus, como o Atlas Catalão de 1375, passaram a retratar um rico monarca da África Ocidental.",
+      "source": {
+        "label": "Mansa Musa — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Mansa_Musa"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "historia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "HIS-010",
+      "title": "Colapso da Idade do Bronze",
+      "guidance": "Investigue o colapso de várias sociedades do Mediterrâneo oriental por volta de 1200 a.C. e as hipóteses discutidas, como secas, terremotos, crises comerciais e invasões. Evite atribuir o colapso a uma causa única.",
+      "curiosity": "Relevos do faraó Ramsés III em Medinet Habu, no Egito, mostram batalhas contra invasores. A expressão \"Povos do Mar\", usada para eles, não é egípcia: o conceito moderno vem de egiptólogos do século XIX, como Emmanuel de Rougé e Gaston Maspero.",
+      "source": {
+        "label": "Sea Peoples — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Sea_Peoples"
+      },
       "categoryId": "humanidades",
       "subcategoryId": "historia",
       "difficulty": "hard"
@@ -286,6 +856,11 @@
       "id": "CIN-001",
       "title": "Como nasceu o cinema?",
       "guidance": "Investigue os antecedentes do cinema, as experiências com imagens em movimento e o papel do cinematógrafo dos irmãos Lumière.",
+      "curiosity": "A história de que o público fugiu apavorado do trem dos Lumière é repetida há mais de um século. O historiador Martin Loiperdinger procurou provas e não encontrou nada: nem registros da polícia de Paris, nem notícias da imprensa da época, nem menções nas cartas publicadas dos irmãos Lumière.",
+      "source": {
+        "label": "Martin Loiperdinger, The Moving Image (2004) — Lumière’s Arrival of the Train: Cinema’s Founding Myth",
+        "url": "https://komparativna.ffzg.unizg.hr/wp-content/uploads/2011/10/doc-205-4.1loiperdinger.pdf"
+      },
       "categoryId": "artes-e-cultura",
       "subcategoryId": "cinema",
       "difficulty": "easy"
@@ -294,6 +869,11 @@
       "id": "CIN-002",
       "title": "Origem dos efeitos especiais",
       "guidance": "Investigue como Georges Méliès e outros pioneiros utilizaram truques de câmera, cenários e efeitos práticos para criar ilusões no cinema.",
+      "curiosity": "Segundo o próprio Méliès, sua câmera emperrou e voltou a rodar enquanto ele filmava a Place de l’Opéra, em Paris. Ao ver o filme, contou: \"de repente vi um ônibus Madeleine-Bastille se transformar em um carro funerário e homens em mulheres\". Ele percebeu que podia parar a câmera para criar ilusões.",
+      "source": {
+        "label": "San Francisco Silent Film Festival — Cinema’s First Virtuoso: Georges Méliès",
+        "url": "https://silentfilm.org/cinemas-first-virtuoso-georges-melies/"
+      },
       "categoryId": "artes-e-cultura",
       "subcategoryId": "cinema",
       "difficulty": "easy"
@@ -302,6 +882,11 @@
       "id": "CIN-003",
       "title": "Nouvelle Vague",
       "guidance": "Investigue o movimento cinematográfico francês, suas rupturas estéticas e narrativas e sua influência sobre o cinema posterior.",
+      "curiosity": "Vários diretores da Nouvelle Vague começaram como críticos da revista Cahiers du cinéma. Os famosos cortes abruptos de Acossado, de Godard, surgiram em parte da necessidade de encurtar o filme, por sugestão do diretor Jean-Pierre Melville.",
+      "source": {
+        "label": "French New Wave — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/French_New_Wave"
+      },
       "categoryId": "artes-e-cultura",
       "subcategoryId": "cinema",
       "difficulty": "medium"
@@ -310,6 +895,11 @@
       "id": "CIN-004",
       "title": "Como cinema constrói suspense?",
       "guidance": "Investigue como montagem, enquadramento, som, iluminação e controle de informação são utilizados para construir suspense.",
+      "curiosity": "Em entrevista a François Truffaut, em 1966, Alfred Hitchcock explicou o \"MacGuffin\", o objeto que move a trama sem importar em si, com uma piada: um homem diz que o pacote serve para capturar leões nas Terras Altas da Escócia; o outro responde que lá não há leões. \"Então isso não é um MacGuffin.\"",
+      "source": {
+        "label": "MacGuffin — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/MacGuffin"
+      },
       "categoryId": "artes-e-cultura",
       "subcategoryId": "cinema",
       "difficulty": "medium"
@@ -318,6 +908,76 @@
       "id": "CIN-005",
       "title": "Cinema de autor e teoria dos autores",
       "guidance": "Investigue a origem da teoria dos autores, a ideia do diretor como força criativa e os limites dessa interpretação em uma produção coletiva.",
+      "curiosity": "A ideia do diretor como autor ganhou força com um ensaio de François Truffaut publicado em 1954. Em 1962, o crítico americano Andrew Sarris a chamou de \"auteur theory\" (teoria dos autores), nome que se espalhou pela crítica em língua inglesa.",
+      "source": {
+        "label": "Auteur — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Auteur"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "cinema",
+      "difficulty": "hard"
+    },
+    {
+      "id": "CIN-006",
+      "title": "Do cinema mudo ao falado",
+      "guidance": "Investigue como o som sincronizado chegou ao cinema, que mudanças técnicas e artísticas isso trouxe e como afetou atores e produções da época.",
+      "curiosity": "O Cantor de Jazz, de 1927, é lembrado como o primeiro longa-metragem com diálogos sincronizados, embora a fala sincronizada apareça só em algumas sequências. As primeiras palavras de Al Jolson são: \"Esperem um minuto, vocês ainda não ouviram nada!\".",
+      "source": {
+        "label": "The Jazz Singer — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/The_Jazz_Singer"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "cinema",
+      "difficulty": "easy"
+    },
+    {
+      "id": "CIN-007",
+      "title": "Origem da animação",
+      "guidance": "Investigue os primeiros experimentos de animação, as técnicas usadas para criar a ilusão de movimento a partir de desenhos e como elas evoluíram.",
+      "curiosity": "Fantasmagorie, lançado em 17 de agosto de 1908 pelo francês Émile Cohl, é considerado um dos primeiros desenhos animados. Tem quase dois minutos e foi feito com 700 desenhos, cada um fotografado duas vezes.",
+      "source": {
+        "label": "Fantasmagorie (1908 film) — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Fantasmagorie_(1908_film)"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "cinema",
+      "difficulty": "easy"
+    },
+    {
+      "id": "CIN-008",
+      "title": "Efeito Kuleshov",
+      "guidance": "Investigue o experimento de montagem atribuído a Lev Kuleshov e como a ordem das imagens pode mudar a interpretação do público sobre uma cena.",
+      "curiosity": "Antes dos anos 1960, o fenômeno também era conhecido como \"efeito Pudovkin\" ou \"experimento Mozzhukhin\". Não se sabe com precisão quando, onde e como Kuleshov fez o experimento: ele e seu colaborador Vsevolod Pudovkin contaram versões diferentes.",
+      "source": {
+        "label": "Kuleshov effect — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Kuleshov_effect"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "cinema",
+      "difficulty": "medium"
+    },
+    {
+      "id": "CIN-009",
+      "title": "Neorrealismo italiano",
+      "guidance": "Investigue o movimento cinematográfico italiano do pós-guerra, suas escolhas de filmagem e de elenco e os temas sociais que ele levou às telas.",
+      "curiosity": "Em Ladrões de Bicicleta, de 1948, Vittorio De Sica filmou nas ruas de Roma com atores não profissionais. O protagonista, Lamberto Maggiorani, era operário de fábrica. O filme recebeu um Oscar honorário em 1950.",
+      "source": {
+        "label": "Bicycle Thieves — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Bicycle_Thieves"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "cinema",
+      "difficulty": "medium"
+    },
+    {
+      "id": "CIN-010",
+      "title": "Código Hays",
+      "guidance": "Investigue as regras de autocensura adotadas por Hollywood, como elas moldaram o conteúdo dos filmes e por que acabaram abandonadas. Analise o tema considerando o contexto histórico e diferentes pontos de vista.",
+      "curiosity": "O código de produção de Hollywood foi aplicado à maioria dos filmes dos grandes estúdios de 1934 a 1968 e ficou conhecido pelo nome de Will Hays, que presidiu a associação de produtores de 1922 a 1945. Em 1968, foi substituído por um sistema de classificação indicativa.",
+      "source": {
+        "label": "Motion Picture Production Code — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Motion_Picture_Production_Code"
+      },
       "categoryId": "artes-e-cultura",
       "subcategoryId": "cinema",
       "difficulty": "hard"
@@ -326,6 +986,11 @@
       "id": "ARQ-001",
       "title": "Por que construções góticas são tão altas?",
       "guidance": "Investigue como arcos ogivais, abóbadas e arcobotantes permitiram construir catedrais com grandes alturas e espaços internos.",
+      "curiosity": "Com sua torre central e a agulha que a coroava, a Catedral de Lincoln, na Inglaterra, teria chegado a cerca de 160 metros, sendo considerada a estrutura mais alta do mundo até a agulha cair em 1548. Alguns historiadores, porém, duvidam dessa altura.",
+      "source": {
+        "label": "Lincoln Cathedral — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Lincoln_Cathedral"
+      },
       "categoryId": "artes-e-cultura",
       "subcategoryId": "arquitetura",
       "difficulty": "easy"
@@ -334,6 +999,11 @@
       "id": "ARQ-002",
       "title": "Origem dos arranha-céus",
       "guidance": "Investigue como o aço, os elevadores e novas técnicas construtivas permitiram o surgimento dos arranha-céus nas cidades modernas.",
+      "curiosity": "O Home Insurance Building, de William LeBaron Jenney, concluído em 1885 em Chicago, tinha só dez andares. Sua inovação estava dentro: um \"esqueleto\" de ferro fundido sustentava o peso do prédio, em vez das paredes. O edifício, apontado como precursor dos arranha-céus, já foi demolido.",
+      "source": {
+        "label": "Chicago Architecture Center — Home Insurance Building",
+        "url": "https://www.architecture.org/online-resources/buildings-of-chicago/home-insurance-building"
+      },
       "categoryId": "artes-e-cultura",
       "subcategoryId": "arquitetura",
       "difficulty": "easy"
@@ -342,6 +1012,11 @@
       "id": "ARQ-003",
       "title": "Movimento Bauhaus",
       "guidance": "Investigue a proposta da Bauhaus e como sua integração entre arte, arquitetura e indústria influenciou o design contemporâneo.",
+      "curiosity": "A chamada Cidade Branca de Tel Aviv reúne mais de 4 mil edifícios construídos nos anos 1930 no Estilo Internacional, conhecido como Bauhaus, por arquitetos judeus alemães que fugiram da Europa. Em 2003, o conjunto foi declarado Patrimônio Mundial pela UNESCO.",
+      "source": {
+        "label": "White City (Tel Aviv) — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/White_City_(Tel_Aviv)"
+      },
       "categoryId": "artes-e-cultura",
       "subcategoryId": "arquitetura",
       "difficulty": "medium"
@@ -350,6 +1025,11 @@
       "id": "ARQ-004",
       "title": "Brutalismo brasileiro",
       "guidance": "Investigue o desenvolvimento do brutalismo no Brasil, suas características arquitetônicas e suas diferenças em relação às manifestações europeias.",
+      "curiosity": "O prédio do MASP, projetado por Lina Bo Bardi e construído entre 1956 e 1968, apoia seu corpo principal em quatro pilares laterais, deixando um vão livre de 74 metros por baixo, usado como espaço público na Avenida Paulista.",
+      "source": {
+        "label": "São Paulo Museum of Art — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo_Museum_of_Art"
+      },
       "categoryId": "artes-e-cultura",
       "subcategoryId": "arquitetura",
       "difficulty": "medium"
@@ -358,6 +1038,76 @@
       "id": "ARQ-005",
       "title": "Arquitetura de Antoni Gaudí",
       "guidance": "Investigue como geometria, formas da natureza e experimentação estrutural aparecem nas obras de Antoni Gaudí e sua relação com a arquitetura moderna.",
+      "curiosity": "Gaudí usava o arco catenário, a forma de uma corrente pendurada pelas pontas, porque ele trabalha quase só por compressão. Para a igreja da Colônia Güell, construiu um modelo em escala 1:10, com 4 metros de altura, feito de cordas com saquinhos de chumbo pendurados.",
+      "source": {
+        "label": "Antoni Gaudí — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Antoni_Gaud%C3%AD"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "arquitetura",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ARQ-006",
+      "title": "Pirâmides de Gizé",
+      "guidance": "Investigue como e por que as pirâmides de Gizé foram construídas, quem trabalhou nelas e quais hipóteses sobre técnicas de construção são debatidas.",
+      "curiosity": "Os papiros mais antigos com escrita já encontrados incluem o diário de Merer, um funcionário que registrou o transporte de blocos de calcário de Tura para Gizé, provavelmente para a Grande Pirâmide. Eles foram descobertos em Wadi al-Jarf, no Egito.",
+      "source": {
+        "label": "Diary of Merer — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Diary_of_Merer"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "arquitetura",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ARQ-007",
+      "title": "Cúpula do Panteão de Roma",
+      "guidance": "Investigue como os romanos projetaram a cúpula do Panteão — sua forma, o óculo e as estratégias para reduzir o peso — e por que ela continua de pé há quase dois mil anos.",
+      "curiosity": "Quase dois mil anos depois de construída, a cúpula do Panteão ainda é a maior cúpula de concreto não armado do mundo. A altura até o óculo, a abertura no topo, é igual ao diâmetro interno: 43 metros.",
+      "source": {
+        "label": "Pantheon, Rome — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Pantheon%2C_Rome"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "arquitetura",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ARQ-008",
+      "title": "Brasília de Lúcio Costa",
+      "guidance": "Investigue o plano urbanístico de Lúcio Costa para Brasília, os princípios modernistas que o orientaram e os debates sobre como a cidade funciona na prática.",
+      "curiosity": "O plano piloto de Brasília tem a forma de um avião. A \"fuselagem\" é o Eixo Monumental, e na \"cabine\" fica a Praça dos Três Poderes, cercada pelas sedes do Executivo, do Legislativo e do Judiciário.",
+      "source": {
+        "label": "Brasília — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Bras%C3%ADlia"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "arquitetura",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ARQ-009",
+      "title": "Torres de vento",
+      "guidance": "Investigue como as torres de vento da arquitetura tradicional persa e árabe usam o vento e as diferenças de temperatura para ventilar e resfriar construções sem energia elétrica.",
+      "curiosity": "As torres de vento costumam ter uma, quatro ou oito aberturas, e seu efeito de resfriamento é mais forte em climas muito secos, como o do planalto iraniano. Na cidade de Yazd, no Irã, todas têm quatro ou oito lados.",
+      "source": {
+        "label": "Windcatcher — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Windcatcher"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "arquitetura",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ARQ-010",
+      "title": "Conjunto Pruitt-Igoe",
+      "guidance": "Investigue a construção e a demolição do conjunto habitacional Pruitt-Igoe, em St. Louis, e o debate sobre o peso do projeto arquitetônico, das políticas públicas e das condições sociais em seu fracasso.",
+      "curiosity": "O crítico Charles Jencks chamou a demolição do Pruitt-Igoe, iniciada em 1972, de \"o dia em que a arquitetura moderna morreu\". O arquiteto do conjunto, Minoru Yamasaki, também projetou as torres originais do World Trade Center, em Nova York.",
+      "source": {
+        "label": "Pruitt–Igoe — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Pruitt%E2%80%93Igoe"
+      },
       "categoryId": "artes-e-cultura",
       "subcategoryId": "arquitetura",
       "difficulty": "hard"
@@ -366,6 +1116,11 @@
       "id": "ECO-001",
       "title": "Por que existe inflação?",
       "guidance": "Investigue o que é inflação, como ela é medida, quais fatores podem causá-la e como seus efeitos sobre o poder de compra variam entre grupos sociais.",
+      "curiosity": "O recorde mundial de hiperinflação é da Hungria. Em julho de 1946, a inflação mensal chegou a cerca de 4,19 × 10¹⁶ %, o equivalente a aproximadamente 207% ao dia: os preços dobravam a cada 15 horas, segundo o levantamento de Steve Hanke e Nicholas Krus.",
+      "source": {
+        "label": "Hanke e Krus, World Hyperinflations (Cato Institute, Working Paper 8)",
+        "url": "https://www.cato.org/sites/cato.org/files/pubs/pdf/workingpaper-8_1.pdf"
+      },
       "categoryId": "sociedade",
       "subcategoryId": "economia",
       "difficulty": "easy"
@@ -374,6 +1129,11 @@
       "id": "ECO-002",
       "title": "Paradoxo dos diamantes e da água",
       "guidance": "Investigue por que um bem essencial como a água pode ter preço inferior ao de um diamante e como utilidade marginal e escassez ajudam a explicar esse fenômeno.",
+      "curiosity": "Em A Riqueza das Nações, de 1776, Adam Smith resumiu o paradoxo assim: \"Nada é mais útil que a água; mas com ela quase nada se compra\". Já um diamante \"quase não tem valor de uso\", mas pode ser trocado por grande quantidade de outros bens. Smith distinguiu \"valor de uso\" de \"valor de troca\".",
+      "source": {
+        "label": "Adam Smith, A Riqueza das Nações, Livro I, cap. IV — Project Gutenberg",
+        "url": "https://www.gutenberg.org/ebooks/3300"
+      },
       "categoryId": "sociedade",
       "subcategoryId": "economia",
       "difficulty": "easy"
@@ -382,6 +1142,11 @@
       "id": "ECO-003",
       "title": "Tragédia dos comuns",
       "guidance": "Investigue por que recursos compartilhados podem ser sobre-explorados e como instituições, incentivos e formas de cooperação podem enfrentar esse problema.",
+      "curiosity": "Elinor Ostrom recebeu o prêmio de Economia em memória de Alfred Nobel em 2009, \"por sua análise da governança econômica, especialmente dos bens comuns\". Foi a primeira mulher premiada nessa categoria. Até hoje, das 101 pessoas que receberam o prêmio, apenas três são mulheres.",
+      "source": {
+        "label": "NobelPrize.org — Facts on the Prize in Economic Sciences",
+        "url": "https://www.nobelprize.org/prizes/facts/facts-on-the-prize-in-economic-sciences/"
+      },
       "categoryId": "sociedade",
       "subcategoryId": "economia",
       "difficulty": "medium"
@@ -390,6 +1155,11 @@
       "id": "ECO-004",
       "title": "Como funcionam taxas de juros?",
       "guidance": "Investigue como taxas de juros influenciam crédito, consumo, investimento e inflação, considerando também o papel dos bancos centrais e a transmissão da política monetária.",
+      "curiosity": "Juros também podem ser negativos. Em junho de 2014, com a inflação da zona do euro prevista muito abaixo da meta, o Banco Central Europeu reduziu suas três taxas, levando a taxa de depósito abaixo de zero. Alguns bancos repassaram juros negativos a clientes com grandes depósitos.",
+      "source": {
+        "label": "European Central Bank — The ECB’s negative interest rate",
+        "url": "https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/why-negative-interest-rate.en.html"
+      },
       "categoryId": "sociedade",
       "subcategoryId": "economia",
       "difficulty": "medium"
@@ -398,6 +1168,76 @@
       "id": "ECO-005",
       "title": "Hipótese da renda permanente",
       "guidance": "Investigue a hipótese de Milton Friedman sobre consumo e expectativas de renda futura e suas implicações para decisões individuais e políticas econômicas.",
+      "curiosity": "Quando Milton Friedman recebeu sozinho o prêmio de Economia em memória de Alfred Nobel, em 1976, a \"análise do consumo\", campo da hipótese da renda permanente, foi a primeira realização citada, antes da história e da teoria monetárias e da complexidade da política de estabilização.",
+      "source": {
+        "label": "NobelPrize.org — The Prize in Economic Sciences 1976",
+        "url": "https://www.nobelprize.org/prizes/economic-sciences/1976/summary/"
+      },
+      "categoryId": "sociedade",
+      "subcategoryId": "economia",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ECO-006",
+      "title": "Origem do dinheiro",
+      "guidance": "Investigue como as trocas funcionavam antes da moeda, que objetos já serviram como dinheiro e quais funções fazem algo ser aceito como dinheiro.",
+      "curiosity": "Na ilha de Yap, na Micronésia, grandes discos de pedra serviam como dinheiro. Segundo a tradição oral da ilha, uma dessas pedras afundou no mar durante uma tempestade, no transporte de volta. Todos concordaram que ela continuava valendo, e ela seguiu tendo dono, mesmo sem ninguém nunca mais vê-la.",
+      "source": {
+        "label": "NPR Planet Money — The Island Of Stone Money",
+        "url": "https://www.npr.org/sections/money/2011/02/15/131934618/the-island-of-stone-money"
+      },
+      "categoryId": "sociedade",
+      "subcategoryId": "economia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ECO-007",
+      "title": "Custo de oportunidade",
+      "guidance": "Investigue a ideia de que toda escolha implica abrir mão de alternativas e como esse conceito ajuda a avaliar decisões pessoais e políticas públicas.",
+      "curiosity": "Em 1850, o economista francês Frédéric Bastiat contou a parábola da janela quebrada: o vidraceiro ganha com o conserto, mas o dono perde o que teria feito com aquele dinheiro. Para Bastiat, o erro é olhar só para o que se vê e ignorar o que não se vê.",
+      "source": {
+        "label": "Parable of the broken window — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Parable_of_the_broken_window"
+      },
+      "categoryId": "sociedade",
+      "subcategoryId": "economia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ECO-008",
+      "title": "Mania das tulipas",
+      "guidance": "Investigue a alta dos preços das tulipas na Holanda do século XVII, como ela costuma ser usada como exemplo de bolha especulativa e o que historiadores questionam nessa narrativa.",
+      "curiosity": "A tulipa mais cara da época era a Semper Augustus. A historiadora Anne Goldgar, em estudo de 2007, argumentou porém que o fenômeno se limitou a um grupo bem pequeno e que muitos relatos se baseiam em uma ou duas peças de propaganda da época.",
+      "source": {
+        "label": "Tulip mania — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Tulip_mania"
+      },
+      "categoryId": "sociedade",
+      "subcategoryId": "economia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ECO-009",
+      "title": "Vantagem comparativa",
+      "guidance": "Investigue a teoria da vantagem comparativa de David Ricardo, por que ela mostra ganhos de comércio até entre países desiguais e quais limitações e críticas ela recebe.",
+      "curiosity": "O matemático Stanislaw Ulam desafiou o economista Paul Samuelson a citar uma ideia das ciências sociais que fosse verdadeira e não trivial. Samuelson escolheu a vantagem comparativa de Ricardo: sua verdade lógica dispensa argumentos diante de um matemático, e ela não é trivial, como mostram milhares de pessoas inteligentes que nunca conseguiram entendê-la ou aceitá-la.",
+      "source": {
+        "label": "Paul Samuelson — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Paul_Samuelson"
+      },
+      "categoryId": "sociedade",
+      "subcategoryId": "economia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ECO-010",
+      "title": "Paradoxo da poupança",
+      "guidance": "Investigue como o aumento da poupança de todos ao mesmo tempo pode reduzir a demanda e a renda agregada, em que condições o argumento keynesiano se aplica e quais críticas ele recebe.",
+      "curiosity": "Na Teoria Geral, Keynes lembra A Fábula das Abelhas, de Bernard Mandeville, condenada como \"nociva\" por um grande júri de Middlesex em 1723. O poema descreve uma comunidade próspera que decai quando todos decidem abandonar o luxo, uma versão antiga da ideia de que poupar demais pode prejudicar a economia.",
+      "source": {
+        "label": "John Maynard Keynes, The General Theory, cap. 23 (Marxists Internet Archive)",
+        "url": "https://www.marxists.org/reference/subject/economics/keynes/general-theory/ch23.htm"
+      },
       "categoryId": "sociedade",
       "subcategoryId": "economia",
       "difficulty": "hard"
@@ -406,6 +1246,11 @@
       "id": "POL-001",
       "title": "O que é democracia?",
       "guidance": "Investigue as origens da democracia, suas características fundamentais e as diferenças entre formas diretas e representativas de participação política.",
+      "curiosity": "Na Atenas antiga, os cidadãos podiam votar pelo exílio de alguém considerado uma ameaça à democracia. O nome desse procedimento, ostracismo, vem dos ostraka, cacos de cerâmica onde se escrevia o nome do escolhido, que era afastado por dez anos.",
+      "source": {
+        "label": "Ostracism — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Ostracism"
+      },
       "categoryId": "sociedade",
       "subcategoryId": "politica",
       "difficulty": "easy"
@@ -414,6 +1259,11 @@
       "id": "POL-002",
       "title": "Por que existem três poderes?",
       "guidance": "Investigue a separação dos poderes, a contribuição de Montesquieu e os mecanismos de controle entre Executivo, Legislativo e Judiciário.",
+      "curiosity": "O Espírito das Leis, de Montesquieu, que defende a separação dos poderes, foi publicado anonimamente em 1748. Em 1751, a Igreja Católica incluiu a obra em seu Índice de Livros Proibidos.",
+      "source": {
+        "label": "The Spirit of Law — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/The_Spirit_of_Law"
+      },
       "categoryId": "sociedade",
       "subcategoryId": "politica",
       "difficulty": "easy"
@@ -422,6 +1272,11 @@
       "id": "POL-003",
       "title": "Dilema da ação coletiva",
       "guidance": "Investigue por que indivíduos podem deixar de cooperar mesmo quando possuem interesses comuns e como organizações e incentivos podem alterar esse comportamento.",
+      "curiosity": "Mancur Olson observou que os benefícios obtidos por um sindicato ou grupo de pressão chegam a todos do grupo, tenham ou não ajudado a pagar os custos. Por isso, assim como governos cobram impostos obrigatórios, grandes organizações costumam precisar de mecanismos especiais para obter recursos, algo menos necessário em grupos pequenos.",
+      "source": {
+        "label": "Harvard University Press — Mancur Olson, The Logic of Collective Action",
+        "url": "https://www.hup.harvard.edu/books/9780674537514"
+      },
       "categoryId": "sociedade",
       "subcategoryId": "politica",
       "difficulty": "medium"
@@ -430,6 +1285,11 @@
       "id": "POL-004",
       "title": "Como funcionam sistemas eleitorais?",
       "guidance": "Investigue as diferenças entre sistemas majoritários e proporcionais, como votos são convertidos em representação e quais consequências cada modelo pode produzir.",
+      "curiosity": "A chamada lei de Duverger, formulada pelo cientista político francês Maurice Duverger, observa que eleições por maioria simples em distritos de um único representante tendem a favorecer sistemas com dois grandes partidos. Ele atribuía isso, em parte, a um efeito mecânico: partidos menores têm dificuldade de conquistar cadeiras.",
+      "source": {
+        "label": "Duverger's law — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Duverger's_law"
+      },
       "categoryId": "sociedade",
       "subcategoryId": "politica",
       "difficulty": "medium"
@@ -438,6 +1298,76 @@
       "id": "POL-005",
       "title": "Paradoxo da tolerância de Karl Popper",
       "guidance": "Investigue a discussão de Karl Popper sobre tolerância e ameaças de movimentos intolerantes, considerando os limites filosóficos e políticos do argumento de forma analítica e equilibrada.",
+      "curiosity": "Em 1937, Karl Popper foi lecionar filosofia na Universidade de Canterbury, na Nova Zelândia, onde passou a Segunda Guerra Mundial. A anexação da Áustria, em 1938, levou-o a se dedicar à filosofia social e política. O resultado foi A Sociedade Aberta e Seus Inimigos, publicado em 1945.",
+      "source": {
+        "label": "Stanford Encyclopedia of Philosophy — Karl Popper",
+        "url": "https://plato.stanford.edu/entries/popper/"
+      },
+      "categoryId": "sociedade",
+      "subcategoryId": "politica",
+      "difficulty": "hard"
+    },
+    {
+      "id": "POL-006",
+      "title": "Voto secreto",
+      "guidance": "Investigue por que o voto secreto foi adotado, que problemas ele pretendia evitar e como ele se relaciona com a liberdade do eleitor.",
+      "curiosity": "O voto secreto moderno, com cédulas oficiais impressas pelo governo, foi implantado pela primeira vez na Tasmânia, na Austrália, em 7 de fevereiro de 1856. Por isso, ele já foi chamado de \"voto australiano\".",
+      "source": {
+        "label": "Secret ballot — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Secret_ballot"
+      },
+      "categoryId": "sociedade",
+      "subcategoryId": "politica",
+      "difficulty": "easy"
+    },
+    {
+      "id": "POL-007",
+      "title": "Magna Carta",
+      "guidance": "Investigue o contexto em que a Magna Carta foi assinada em 1215, o que ela estabelecia e por que se tornou um símbolo de limitação do poder.",
+      "curiosity": "A Magna Carta original de 1215 durou pouco: foi anulada pelo papa Inocêncio III, o que levou à Primeira Guerra dos Barões. Ainda assim, três de suas cláusulas, preservadas na versão de 1297, continuam em vigor na Inglaterra e no País de Gales.",
+      "source": {
+        "label": "Magna Carta — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Magna_Carta"
+      },
+      "categoryId": "sociedade",
+      "subcategoryId": "politica",
+      "difficulty": "easy"
+    },
+    {
+      "id": "POL-008",
+      "title": "Gerrymandering",
+      "guidance": "Investigue como o desenho de distritos eleitorais pode favorecer partidos ou grupos, quais técnicas são usadas e que mecanismos existem para limitar essa prática.",
+      "curiosity": "O termo surgiu em 1812, em Massachusetts, quando um distrito criado por uma lei assinada pelo governador Elbridge Gerry ganhou um formato comparado ao de uma salamandra. A junção de \"Gerry\" com \"salamander\" deu origem a \"gerrymander\".",
+      "source": {
+        "label": "Gerrymandering — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Gerrymandering"
+      },
+      "categoryId": "sociedade",
+      "subcategoryId": "politica",
+      "difficulty": "medium"
+    },
+    {
+      "id": "POL-009",
+      "title": "Contrato social",
+      "guidance": "Investigue a ideia de que a autoridade política nasce de um acordo entre indivíduos e compare as visões de Hobbes, Locke e Rousseau sobre esse pacto.",
+      "curiosity": "A capa de Leviatã, de Thomas Hobbes, publicado em 1651, mostra um soberano gigante cujo tronco e braços são formados por mais de trezentas pessoas. A gravura, feita por Abraham Bosse, é uma das imagens mais conhecidas da filosofia política.",
+      "source": {
+        "label": "Leviathan (Hobbes book) — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Leviathan_(Hobbes_book)"
+      },
+      "categoryId": "sociedade",
+      "subcategoryId": "politica",
+      "difficulty": "medium"
+    },
+    {
+      "id": "POL-010",
+      "title": "Teorema da impossibilidade de Arrow",
+      "guidance": "Investigue o que o teorema afirma sobre a agregação de preferências individuais em uma escolha coletiva, quais condições ele considera e o que isso implica para os sistemas de votação. Não é necessário reproduzir a demonstração.",
+      "curiosity": "Ao anunciar o prêmio de Economia de 1972 para John Hicks e Kenneth Arrow, a Academia Real Sueca de Ciências apontou o teorema de Arrow como talvez sua contribuição mais importante à teoria do bem-estar. Curiosamente, o comunicado o chama de \"teorema da possibilidade\", embora ele mostre ser impossível construir uma função de bem-estar social a partir das preferências individuais.",
+      "source": {
+        "label": "NobelPrize.org — Press release: The Prize in Economic Sciences 1972",
+        "url": "https://www.nobelprize.org/prizes/economic-sciences/1972/press-release/"
+      },
       "categoryId": "sociedade",
       "subcategoryId": "politica",
       "difficulty": "hard"

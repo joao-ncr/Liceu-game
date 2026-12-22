@@ -99,6 +99,13 @@ export const PT_BR = {
     conclude: 'Concluir',
   },
 
+  curiosity: {
+    title: 'Você sabia?',
+    topicLabel: 'Tema',
+    source: 'Fonte:',
+    continue: 'Continuar',
+  },
+
   final: {
     title: 'Parabéns!',
     message: 'Você concluiu sua partida no Liceu.',

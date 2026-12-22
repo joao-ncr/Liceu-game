@@ -2,9 +2,9 @@ import { z } from 'zod';
 import { DIFFICULTIES } from '../core/difficulty';
 
 /**
- * Modelo do catálogo: categoria principal → subcategoria → tema.
- * Campos adicionais (ex.: curiosidade complementar) dependem de especificação do
- * Product Owner e NÃO devem ser inventados. Objetos estritos: campo desconhecido
+ * Modelo do catálogo: categoria principal → subcategoria → tema (com curiosidade).
+ * Campos adicionais dependem de especificação do Product Owner e NÃO devem ser
+ * inventados. Objetos estritos: campo desconhecido
  * (ex.: erro de digitação) é rejeitado em vez de ignorado.
  */
 
@@ -30,6 +30,12 @@ export const categorySchema = z.strictObject({
   subcategories: z.array(subcategorySchema).min(1, 'categoria precisa de ao menos uma subcategoria'),
 });
 
+/** Referência pública da curiosidade: só HTTPS, exibida como link externo. */
+export const sourceSchema = z.strictObject({
+  label: textSchema,
+  url: z.url({ protocol: /^https$/, error: 'fonte deve ser um endereço https://' }),
+});
+
 export const topicSchema = z.strictObject({
   id: topicIdSchema,
   title: textSchema,
@@ -38,6 +44,10 @@ export const topicSchema = z.strictObject({
   categoryId: slugSchema,
   subcategoryId: slugSchema,
   difficulty: z.enum(DIFFICULTIES),
+  /** Curiosidade factual e verificável exibida ao fim da rodada ("Você sabia?"). */
+  curiosity: textSchema,
+  /** Fonte que sustenta a curiosidade; omitida quando não há referência adequada. */
+  source: sourceSchema.optional(),
 });
 
 export const contentSchema = z.strictObject({
@@ -45,6 +55,7 @@ export const contentSchema = z.strictObject({
   topics: z.array(topicSchema),
 });
 
+export type Source = z.infer<typeof sourceSchema>;
 export type Subcategory = z.infer<typeof subcategorySchema>;
 export type Category = z.infer<typeof categorySchema>;
 export type Topic = z.infer<typeof topicSchema>;
@@ -58,6 +69,7 @@ export type Content = z.infer<typeof contentSchema>;
 export const topicTranslationSchema = z.strictObject({
   title: textSchema,
   guidance: textSchema,
+  curiosity: textSchema,
 });
 
 export const translationSchema = z.strictObject({

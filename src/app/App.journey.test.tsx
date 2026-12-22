@@ -5,7 +5,7 @@ import { FIXTURE } from '../test/fixtures';
 import { App } from './App';
 
 /**
- * Jornada após a pesquisa: transição, apresentação, encerramentos e reinício.
+ * Jornada após a pesquisa: transição, apresentação, curiosidade, encerramentos e reinício.
  * Relógio falso; Fácil = 15 min de pesquisa e 5 min de apresentação.
  */
 
@@ -129,12 +129,71 @@ describe('Apresentação', () => {
   });
 });
 
+describe('Curiosidade', () => {
+  function reachCuriosity() {
+    reachPresentation();
+    click('Encerrar apresentação');
+    click('Concluir');
+  }
+
+  it('concluir a apresentação leva à curiosidade do tema da partida, sem novo sorteio', () => {
+    reachCuriosity();
+    expect(heading('Você sabia?')).toHaveFocus();
+    const main = within(screen.getByRole('main'));
+    expect(main.getByText('Tema A1')).toBeInTheDocument();
+    expect(main.getByText('Curiosidade A1.')).toBeInTheDocument();
+    expect(main.queryByText(/Curiosidade (A2|B1|B2)/)).not.toBeInTheDocument();
+  });
+
+  it('mostra a fonte como link externo seguro, que abre em nova aba', () => {
+    reachCuriosity();
+    const link = screen.getByRole('link', { name: /Fonte A1/ });
+    expect(link).toHaveAttribute('href', 'https://example.org/a1');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('sem fonte cadastrada, não mostra a linha de fonte', () => {
+    render(<App catalog={FIXTURE} random={() => 0.99} />);
+    click(/começar/i);
+    fireEvent.click(screen.getByRole('radio', { name: /fácil/i }));
+    click(/iniciar jogo/i);
+    click('Encerrar pesquisa');
+    click(/continuar/i);
+    click('Encerrar apresentação');
+    click('Concluir');
+    // random 0,99 sorteia o último elegível fácil: B1, que não tem fonte.
+    expect(screen.getByText('Curiosidade B1.')).toBeInTheDocument();
+    expect(screen.queryByText('Fonte:')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  it('não é quiz nem pontua: oferece só continuar e não tem cronômetro', () => {
+    reachCuriosity();
+    expect(within(screen.getByRole('main')).getAllByRole('button').map((button) => button.textContent)).toEqual([
+      'Continuar',
+    ]);
+    expect(screen.queryByRole('timer')).not.toBeInTheDocument();
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+    expect(screen.queryByText(/pontos|pontuação|nota/i)).not.toBeInTheDocument();
+  });
+
+  it('permanece na curiosidade com o tempo passando e continuar leva à tela final', () => {
+    reachCuriosity();
+    advance(30 * 60_000);
+    expect(heading('Você sabia?')).toBeInTheDocument();
+    click('Continuar');
+    expect(heading('Parabéns!')).toHaveFocus();
+  });
+});
+
 describe('Encerramento', () => {
   function reachFinal() {
     reachPresentation();
     click('Encerrar apresentação');
     expect(screen.getByText('Você fez uma ótima exploração do tema.')).toBeInTheDocument();
     click('Concluir');
+    click('Continuar');
   }
 
   it('a tela final parabeniza e oferece somente jogar novamente e voltar ao início', () => {
@@ -194,6 +253,16 @@ describe('Jornada completa', () => {
 
     expect(heading('Apresentação encerrada!')).toBeInTheDocument();
     click('Concluir');
+
+    // Curiosidade do mesmo tema sorteado, com sua fonte.
+    const drawn = CATALOG.topics.find((topic) => topic.title === topicTitle);
+    expect(heading('Você sabia?')).toBeInTheDocument();
+    expect(screen.getByText(drawn?.curiosity ?? '')).toBeInTheDocument();
+    const label = drawn?.source?.label ?? '';
+    const link = screen.getByRole('link', { name: (name) => name.startsWith(label) });
+    expect(label).not.toBe('');
+    expect(link).toHaveAttribute('href', drawn?.source?.url);
+    click('Continuar');
     expect(heading('Parabéns!')).toBeInTheDocument();
     click('Voltar ao início');
     expect(heading('Liceu')).toBeInTheDocument();

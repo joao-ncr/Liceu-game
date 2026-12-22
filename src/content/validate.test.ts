@@ -5,11 +5,18 @@ import realContent from './data/content.json';
 import realEnglish from './data/translations/en.json';
 import { validateContent, validateTranslation, ContentValidationError } from './validate';
 
+// Faixa editorial das curiosidades (CLAUDE.md §9 e docs/conteudo.md): verificada só no catálogo
+// real, não no schema, para não impedir rascunhos em fixtures ou contribuições em revisão.
+const CURIOSITY_MIN_WORDS = 30;
+const CURIOSITY_MAX_WORDS = 70;
+const countWords = (text: string): number => text.trim().split(/\s+/).length;
+
 // Fixtures de teste: NÃO são o catálogo real do jogo.
 const TOPIC = {
   id: 'AAA-001',
   title: 'Tema 1',
   guidance: 'Investigue o tema 1.',
+  curiosity: 'Curiosidade do tema 1.',
   categoryId: 'cat-a',
   subcategoryId: 'sub-a1',
   difficulty: 'easy',
@@ -61,6 +68,31 @@ describe('validateContent', () => {
     const issues = issuesOf(withTopic({ guidance: undefined, title: '   ' })).join();
     expect(issues).toContain('topics.0.guidance');
     expect(issues).toContain('topics.0.title');
+  });
+
+  it('rejeita tema sem curiosidade ou com curiosidade vazia', () => {
+    expect(issuesOf(withTopic({ curiosity: undefined })).join()).toContain('topics.0.curiosity');
+    expect(issuesOf(withTopic({ curiosity: '  ' })).join()).toContain('topics.0.curiosity');
+  });
+
+  it('aceita fonte opcional com rótulo e endereço https', () => {
+    const source = { label: 'Fonte', url: 'https://example.org/artigo' };
+    expect(validateContent(withTopic({ source })).topics[0]?.source).toEqual(source);
+  });
+
+  it('rejeita fonte sem https, sem rótulo ou com campo desconhecido', () => {
+    expect(issuesOf(withTopic({ source: { label: 'F', url: 'http://example.org' } })).join()).toContain(
+      'topics.0.source.url',
+    );
+    expect(issuesOf(withTopic({ source: { label: 'F', url: 'javascript:alert(1)' } })).join()).toContain(
+      'topics.0.source.url',
+    );
+    expect(issuesOf(withTopic({ source: { label: ' ', url: 'https://example.org' } })).join()).toContain(
+      'topics.0.source.label',
+    );
+    expect(issuesOf(withTopic({ source: { label: 'F', url: 'https://example.org', x: 1 } })).join()).toContain(
+      'topics.0.source',
+    );
   });
 
   it('rejeita campo desconhecido (ex.: erro de digitação)', () => {
@@ -131,19 +163,27 @@ describe('catálogo real (src/content/data/content.json)', () => {
     ]);
   });
 
-  it('segue a distribuição editorial: 50 temas, 20 fáceis, 20 médios, 10 difíceis', () => {
+  it('segue a distribuição editorial: 100 temas, 40 fáceis, 40 médios, 20 difíceis', () => {
     const count = (difficulty: string) => CATALOG.topics.filter((t) => t.difficulty === difficulty).length;
-    expect(CATALOG.topics).toHaveLength(50);
-    expect([count('easy'), count('medium'), count('hard')]).toEqual([20, 20, 10]);
+    expect(CATALOG.topics).toHaveLength(100);
+    expect([count('easy'), count('medium'), count('hard')]).toEqual([40, 40, 20]);
   });
 
-  it('cada subcategoria tem exatamente 2 fáceis, 2 médios e 1 difícil', () => {
+  it('cada categoria tem 20 temas', () => {
+    for (const category of CATALOG.categories) {
+      expect(CATALOG.topics.filter((t) => t.categoryId === category.id), category.id).toHaveLength(20);
+    }
+  });
+
+  it('cada subcategoria tem exatamente 4 fáceis, 4 médios e 2 difíceis', () => {
     for (const subcategory of CATALOG.categories.flatMap((c) => c.subcategories)) {
       const difficulties = CATALOG.topics
         .filter((t) => t.subcategoryId === subcategory.id)
         .map((t) => t.difficulty)
         .sort();
-      expect(difficulties, subcategory.id).toEqual(['easy', 'easy', 'hard', 'medium', 'medium']);
+      expect(difficulties, subcategory.id).toEqual([
+        'easy', 'easy', 'easy', 'easy', 'hard', 'hard', 'medium', 'medium', 'medium', 'medium',
+      ]);
     }
   });
 
@@ -162,15 +202,56 @@ describe('catálogo real (src/content/data/content.json)', () => {
     for (const [subcategory, prefixes] of prefixesBySubcategory) expect([...prefixes], subcategory).toHaveLength(1);
   });
 
+  it('ids seguem a numeração por prefixo, sem lacunas nem repetição (001 a 010)', () => {
+    const byPrefix = new Map<string, number[]>();
+    for (const topic of CATALOG.topics) {
+      const prefix = topic.id.slice(0, 3);
+      byPrefix.set(prefix, [...(byPrefix.get(prefix) ?? []), Number(topic.id.slice(4))]);
+    }
+    expect(byPrefix.size).toBe(10);
+    for (const [prefix, numbers] of byPrefix) {
+      expect([...numbers].sort((a, b) => a - b), prefix).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    }
+  });
+
+  it('todo tema tem curiosidade e fonte https', () => {
+    for (const topic of CATALOG.topics) {
+      expect(topic.curiosity.trim().length, topic.id).toBeGreaterThan(0);
+      expect(topic.source?.url, topic.id).toMatch(/^https:\/\//);
+    }
+  });
+
+  it('não repete títulos (evita temas duplicados)', () => {
+    const titles = CATALOG.topics.map((t) => t.title.toLocaleLowerCase('pt-BR'));
+    expect(new Set(titles).size).toBe(titles.length);
+  });
+
+  it('curiosidades seguem o tamanho editorial (30 a 70 palavras) e não se repetem', () => {
+    for (const topic of CATALOG.topics) {
+      const words = countWords(topic.curiosity);
+      expect(words, topic.id).toBeGreaterThanOrEqual(CURIOSITY_MIN_WORDS);
+      expect(words, topic.id).toBeLessThanOrEqual(CURIOSITY_MAX_WORDS);
+    }
+    const curiosities = CATALOG.topics.map((t) => t.curiosity);
+    expect(new Set(curiosities).size).toBe(curiosities.length);
+  });
+
+  it('toda fonte tem rótulo descritivo além do endereço', () => {
+    for (const topic of CATALOG.topics) {
+      expect(topic.source?.label.trim().length ?? 0, topic.id).toBeGreaterThan(3);
+      expect(topic.source?.label, topic.id).not.toBe(topic.source?.url);
+    }
+  });
+
   it('integra-se ao motor de filtragem', () => {
     const hard = filterTopics(CATALOG.topics, { difficulty: 'hard', categoryIds: [], subcategoryIds: [] });
-    expect(hard).toHaveLength(10);
+    expect(hard).toHaveLength(20);
     const physicsAndSociety = filterTopics(CATALOG.topics, {
       difficulty: 'hard',
       categoryIds: ['sociedade'],
       subcategoryIds: ['fisica'],
     });
-    expect(physicsAndSociety.map((t) => t.id)).toEqual(['FIS-005', 'ECO-005', 'POL-005']);
+    expect(physicsAndSociety.map((t) => t.id)).toEqual(['FIS-005', 'FIS-010', 'ECO-005', 'ECO-010', 'POL-005', 'POL-010']);
   });
 });
 
@@ -179,7 +260,7 @@ describe('validateTranslation', () => {
   const valid = {
     categories: { 'cat-a': 'Category A' },
     subcategories: { 'sub-b1': 'Sub B1' },
-    topics: { 'AAA-001': { title: 'Topic 1', guidance: 'Investigate topic 1.' } },
+    topics: { 'AAA-001': { title: 'Topic 1', guidance: 'Investigate topic 1.', curiosity: 'Curiosity 1.' } },
   };
 
   function translationIssues(input: unknown): readonly string[] {
@@ -201,7 +282,7 @@ describe('validateTranslation', () => {
     const issues = translationIssues({
       categories: { 'cat-x': 'X' },
       subcategories: { 'cat-a': 'Categoria no lugar de subcategoria' },
-      topics: { 'AAA-999': { title: 'T', guidance: 'G' } },
+      topics: { 'AAA-999': { title: 'T', guidance: 'G', curiosity: 'C' } },
     });
     expect(issues).toEqual([
       'categories: tradução para id inexistente "cat-x"',
@@ -215,8 +296,14 @@ describe('validateTranslation', () => {
     expect(translationIssues({ ...valid, topics: { 'AAA-001': { title: 'T' } } })[0]).toMatch(
       /^topics\.AAA-001\.guidance:/,
     );
+    expect(translationIssues({ ...valid, topics: { 'AAA-001': { title: 'T', guidance: 'G' } } })[0]).toMatch(
+      /^topics\.AAA-001\.curiosity:/,
+    );
     expect(
-      translationIssues({ ...valid, topics: { 'AAA-001': { title: 'T', guidance: 'G', difficulty: 'easy' } } }),
+      translationIssues({
+        ...valid,
+        topics: { 'AAA-001': { title: 'T', guidance: 'G', curiosity: 'C', difficulty: 'easy' } },
+      }),
     ).toHaveLength(1);
     expect(translationIssues({ categories: {}, subcategories: {} })[0]).toMatch(/^topics:/);
   });
@@ -237,15 +324,29 @@ describe('tradução real para o inglês (src/content/data/translations/en.json)
     );
   });
 
-  it('a amostra de temas cobre todas as subcategorias e todas as dificuldades', () => {
-    const translated = CATALOG.topics.filter((t) => t.id in english.topics);
-    const subcategories = new Set(translated.map((t) => t.subcategoryId));
-    const difficulties = new Set(translated.map((t) => t.difficulty));
-    expect(subcategories.size).toBe(10);
-    expect([...difficulties].sort()).toEqual(['easy', 'hard', 'medium']);
+  it('traduz todos os temas, com título, direcionamento e curiosidade (o mesmo id nos dois idiomas)', () => {
+    expect(Object.keys(english.topics).sort()).toEqual(CATALOG.topics.map((t) => t.id).sort());
+    for (const [id, topic] of Object.entries(english.topics)) {
+      expect(topic.curiosity.trim().length, id).toBeGreaterThan(0);
+    }
   });
 
   it('segue a convenção editorial: direcionamento começa com "Investigate"', () => {
     for (const [id, topic] of Object.entries(english.topics)) expect(topic.guidance, id).toMatch(/^Investigate /);
+  });
+
+  it('curiosidades em inglês seguem o mesmo tamanho editorial (30 a 70 palavras) e não se repetem', () => {
+    for (const [id, topic] of Object.entries(english.topics)) {
+      const words = countWords(topic.curiosity);
+      expect(words, id).toBeGreaterThanOrEqual(CURIOSITY_MIN_WORDS);
+      expect(words, id).toBeLessThanOrEqual(CURIOSITY_MAX_WORDS);
+    }
+    const curiosities = Object.values(english.topics).map((t) => t.curiosity);
+    expect(new Set(curiosities).size).toBe(curiosities.length);
+  });
+
+  it('não repete títulos em inglês', () => {
+    const titles = Object.values(english.topics).map((t) => t.title.toLowerCase());
+    expect(new Set(titles).size).toBe(titles.length);
   });
 });

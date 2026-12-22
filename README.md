@@ -29,10 +29,10 @@ Não há pontuação, ranking nem avaliação da apresentação. Cada partida é
 - Seleção de dificuldade e, opcionalmente, de categorias/subcategorias; sorteio de tema com direcionamento investigativo.
 - Aviso do navegador ao tentar fechar ou recarregar a página durante a pesquisa ou a apresentação.
 - Cronômetros de pesquisa e apresentação sem pausa, com encerramento antecipado, transição automática ao fim do tempo, alerta visual no último minuto e contagem imune a atrasos da interface e à troca de abas.
-- Encerramento com "Jogar novamente" e "Voltar ao início". *Previstas para depois do MVP, a especificar pelo PO:* curiosidade complementar e compartilhamento de resumo.
+- Tela "Você sabia?" após a apresentação, com uma curiosidade verificável sobre o tema da partida e sua fonte; depois, encerramento com "Jogar novamente" e "Voltar ao início". *A especificar pelo PO:* compartilhamento de resumo.
 - Categorias e assuntos extensíveis por dados, sem alterar a lógica do jogo.
 - Interface com identidade própria e responsiva (desktop e mobile).
-- Interface e catálogo em português e inglês, com seletor de idioma em todas as telas e preferência lembrada no navegador (temas ainda não traduzidos aparecem em português, sinalizados).
+- Interface e catálogo em português e inglês, com seletor de idioma em todas as telas e preferência lembrada no navegador. Os 100 temas estão traduzidos; em inglês, tema sem tradução nunca é sorteado.
 
 ## Stack tecnológica
 
@@ -61,7 +61,7 @@ Aplicação estática (sem backend). Três camadas com dependência em um só se
    ├─ main.tsx
    ├─ app/              interface React: telas, componentes, estilos e textos por idioma (i18n/)
    ├─ core/             dificuldades, filtragem e sorteio, preparação da partida, cronômetro e fases + testes
-   ├─ content/          schema, validação, catálogo validado, data/content.json (50 temas) e data/translations/
+   ├─ content/          schema, validação, catálogo validado, data/content.json (100 temas) e data/translations/
    └─ test/setup.ts
 ```
 
@@ -106,16 +106,18 @@ Os temas ficam em [src/content/data/content.json](src/content/data/content.json)
 
 ```json
 {
-  "id": "MAT-006",
+  "id": "MAT-011",
   "title": "Título do tema",
   "guidance": "Investigue ... (orientação de pesquisa, sem entregar a resposta)",
+  "curiosity": "Fato curto e verificável sobre o tema.",
+  "source": { "label": "Nome da fonte", "url": "https://..." },
   "categoryId": "ciencias",
   "subcategoryId": "matematica",
   "difficulty": "easy"
 }
 ```
 
-`difficulty` aceita `easy`, `medium` ou `hard`. Nova categoria ou subcategoria: acrescente em `categories` com `id` em kebab-case. Rode `npm test`: a validação acusa ids repetidos ou fora do padrão, campos ausentes ou desconhecidos e referências inválidas. O teste de distribuição editorial (50 temas, 2 fáceis/2 médios/1 difícil por subcategoria) precisa ser atualizado junto quando o PO aprovar uma ampliação.
+`difficulty` aceita `easy`, `medium` ou `hard`. Nova categoria ou subcategoria: acrescente em `categories` com `id` em kebab-case. Rode `npm test`: a validação acusa ids repetidos ou fora do padrão, campos ausentes ou desconhecidos e referências inválidas. Todo tema precisa da tradução completa (título, direcionamento e curiosidade) em `translations/en.json`. O teste de distribuição editorial (100 temas, 4 fáceis/4 médios/2 difíceis por subcategoria) precisa ser atualizado junto quando o PO aprovar uma ampliação.
 
 ## Publicação (GitHub Pages)
 
@@ -144,22 +146,22 @@ Para publicar a partir de outra branch sem passar por `main`, é preciso liberá
 Existe:
 - Estrutura do projeto, tooling (build, typecheck, lint, testes) e documentação.
 - Configuração aprovada das durações por dificuldade (`src/core/difficulty.ts`).
-- Catálogo editorial aprovado (5 categorias, 10 subcategorias, 50 temas) com schema e validação de integridade (`src/content`).
+- Catálogo editorial (5 categorias, 10 subcategorias, 100 temas: 10 por subcategoria, 4 fáceis/4 médios/2 difíceis), cada tema com curiosidade e fonte, com schema e validação de integridade (`src/content`).
 - Motor de filtragem e sorteio (`src/core/topic-draw.ts`): dificuldade obrigatória, categorias/subcategorias por união (nenhuma marcada = todas), sem repetição na sessão até esgotar os elegíveis, tratamento explícito de ausência de temas.
 - Identidade visual "Biblioteca Clássica Contemporânea": tokens, fontes auto-hospedadas e componentes base.
 - Home (ilustração editorial em SVG, regras em painel interno, links para GitHub e LinkedIn) e preparação da partida (cartões de dificuldade, filtros de categoria/subcategoria recolhidos, sorteio via `prepareMatch`, aviso de ausência de temas).
 - Tela de pesquisa: tema em destaque, cronômetro regressivo por prazo final (sem deriva, correto ao alternar abas), barra de progresso, alerta visual e anúncio único no último minuto, tempo restante no título da aba, encerramento antecipado e automático (exatamente uma vez).
 - Transição "Pesquisa concluída!" sem consumir tempo: o cronômetro da apresentação só começa em "Continuar".
 - Apresentação cronometrada (mesmo cronômetro, alerta e tratamento de abas), com encerramento antecipado ou automático.
-- "Apresentação encerrada!" com "Concluir" e tela final com ilustração e somente "Jogar novamente" (volta à preparação com as escolhas mantidas, sem repetir tema na sessão) e "Voltar ao início".
+- "Apresentação encerrada!" com "Concluir", tela "Você sabia?" (tema da partida, curiosidade, fonte como link externo e "Continuar"; sem cronômetro nem pontuação) e tela final com ilustração e somente "Jogar novamente" (volta à preparação com as escolhas mantidas, sem repetir tema na sessão) e "Voltar ao início".
 - Responsividade (desktop-first, tablet e mobile, cabeçalho fixo com o cronômetro), `prefers-reduced-motion`, foco gerenciado entre telas e testes da jornada completa.
 - Decisão de arquitetura do cronômetro e das fases registrada em [docs/adr/0001](docs/adr/0001-cronometro-por-prazo-e-maquina-de-fases.md).
 - Governança para contribuições (CONTRIBUTING, Código de Conduta, modelos de issue/PR, guia de conteúdo) e CI no GitHub Actions.
 - Workflow de deploy no GitHub Pages (build verificado + publicação de `dist/`), validado localmente servindo o build em `/Liceu-game/`.
 - Interface em português e inglês ([ADR 0002](docs/adr/0002-internacionalizacao.md)): textos por idioma em `src/app/i18n/`, seletor acessível no cabeçalho, atributo `lang` do documento atualizado, preferência salva (`localStorage`, só o idioma) e fallback para português. Trocar o idioma durante a partida não afeta tema nem cronômetro.
 - Aviso de saída: durante pesquisa e apresentação, o navegador pede confirmação antes de fechar ou recarregar (`beforeunload`; mensagem padrão do navegador, pouco confiável em iOS/Safari móvel). Inativo nas demais telas.
-- Catálogo bilíngue: traduções por id em `src/content/data/translations/en.json`, validadas contra o catálogo, sem duplicar ids. Inglês cobre todas as categorias/subcategorias e uma amostra de 10 temas (um por subcategoria, nas três dificuldades); os outros 40 temas aparecem em português com aviso, aguardando tradução revisada.
+- Catálogo bilíngue: traduções por id em `src/content/data/translations/en.json`, validadas contra o catálogo, sem duplicar ids. Inglês cobre todas as categorias/subcategorias e os 100 temas (título, direcionamento e curiosidade). Em inglês, só temas traduzidos são elegíveis ao sorteio; isso corrigiu partidas que às vezes apareciam em português (tema sorteado sem tradução), com teste de regressão sobre o catálogo real.
 
-Não existe ainda: site publicado (o workflow de deploy está pronto; falta a ativação manual do GitHub Pages e o código chegar a `main`). Fora do MVP por decisão do PO: curiosidade complementar e compartilhamento de resumo.
+Não existe ainda: site publicado (o workflow de deploy está pronto; falta a ativação manual do GitHub Pages e o código chegar a `main`). Fora do escopo por decisão do PO: compartilhamento de resumo.
 
-Pendências dependentes do Product Owner: ativação do GitHub Pages e merge de `feat/mvp-jogavel` em `main` (veja Publicação); revisão da tradução para o inglês (interface e amostra de temas) e tradução dos 40 temas restantes; licença do projeto (sem ela, contribuições externas não são incorporadas); canal de contato para o Código de Conduta (provisoriamente o LinkedIn do mantenedor); formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`).
+Pendências dependentes do Product Owner: ativação do GitHub Pages e merge de `feat/mvp-jogavel` em `main` (veja Publicação); revisão humana final dos 50 temas novos, das 100 curiosidades e das traduções para o inglês (na revisão editorial, 55 curiosidades passaram a citar fontes primárias ou institucionais conferidas, como artigos revisados por pares via PubMed, universidades, NobelPrize.org, NASA, LLNL, BCE e Stanford Encyclopedia of Philosophy; 45 ainda citam a Wikipédia em inglês por falta de fonte melhor acessível para conferência); redação da curiosidade da hipótese de Riemann, mantida neutra (status do Clay Institute) até haver consenso da comunidade sobre a prova formal anunciada em novembro de 2026; licença do projeto (sem ela, contribuições externas não são incorporadas); canal de contato para o Código de Conduta (provisoriamente o LinkedIn do mantenedor); formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`).

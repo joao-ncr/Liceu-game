@@ -2,14 +2,28 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CATALOG, TRANSLATIONS } from '../content/catalog';
 import type { Locale } from '../content/locale';
+import type { Translation } from '../content/schema';
 import { FIXTURE, FIXTURE_EN } from '../test/fixtures';
 import { App } from './App';
 import { LOCALE_STORAGE_KEY } from './i18n/preference';
 
 /**
- * Catálogo nos dois idiomas: sorteio e filtros iguais (dependem só de ids),
- * textos traduzidos quando existem e fallback explícito para o português.
+ * Catálogo nos dois idiomas: sorteio e filtros iguais (dependem só de ids) quando
+ * a tradução está completa; em inglês, tema sem tradução não é sorteado; o
+ * fallback explícito para o português só aparece ao trocar de idioma no meio da
+ * partida.
  */
+
+// Tradução de teste completa (só para este arquivo): todos os temas da FIXTURE.
+const FIXTURE_EN_FULL: Translation = {
+  ...FIXTURE_EN,
+  topics: {
+    ...FIXTURE_EN.topics,
+    'AAA-002': { title: 'Topic A2', guidance: 'Investigate A2.', curiosity: 'Curiosity A2.' },
+    'BBB-001': { title: 'Topic B1', guidance: 'Investigate B1.', curiosity: 'Curiosity B1.' },
+    'BBB-002': { title: 'Topic B2', guidance: 'Investigate B2.', curiosity: 'Curiosity B2.' },
+  },
+};
 
 const T0 = Date.UTC(2026, 0, 1, 12, 0, 0);
 const START = { 'pt-BR': 'Começar', en: 'Start' } as const;
@@ -41,6 +55,7 @@ function finishMatch(locale: Locale) {
   click(CONTINUE[locale]);
   click(END_PRESENTATION[locale]);
   click(CONCLUDE[locale]);
+  click(CONTINUE[locale]);
   click(PLAY_AGAIN[locale]);
 }
 
@@ -66,9 +81,30 @@ describe('Catálogo em inglês', () => {
     expect(screen.queryByText(/not been translated/)).not.toBeInTheDocument();
   });
 
-  it('filtra pelos nomes traduzidos e mostra em português, marcado, o tema sem tradução', () => {
+  it('não sorteia tema sem tradução: só os traduzidos são elegíveis em inglês', () => {
     renderIn('en');
     startEasy('en', 'Categoria B');
+    expect(screen.getByRole('heading', { level: 1, name: 'Choose the difficulty' })).toBeInTheDocument();
+    expect(screen.getByText(/No topic is available for this difficulty/)).toBeInTheDocument();
+    expect(screen.queryByText('Tema B1')).not.toBeInTheDocument();
+  });
+
+  it('com a tradução sem um tema, partidas seguidas em inglês nunca mostram português', () => {
+    renderIn('en');
+    startEasy('en');
+    expect(topicHeading()).toHaveTextContent('Topic A1');
+    finishMatch('en');
+    click('Start game');
+    // Único elegível em inglês: novo ciclo, de novo o tema traduzido.
+    expect(topicHeading()).toHaveTextContent('Topic A1');
+    expect(screen.queryByText(/not been translated/)).not.toBeInTheDocument();
+  });
+
+  it('ao trocar para inglês no meio da partida, tema sem tradução segue em português, marcado', () => {
+    renderIn('pt-BR');
+    startEasy('pt-BR', 'Categoria B');
+    expect(topicHeading()).toHaveTextContent('Tema B1');
+    fireEvent.click(screen.getByRole('button', { name: 'English' }));
     expect(topicHeading()).toHaveTextContent('Tema B1');
     expect(topicHeading()).toHaveAttribute('lang', 'pt-BR');
     expect(screen.getByText('Investigue B1.')).toHaveAttribute('lang', 'pt-BR');
@@ -93,13 +129,33 @@ describe('Catálogo em inglês', () => {
     click('Continue');
     expect(screen.getByText('Topic A1')).toBeInTheDocument();
   });
+
+  it('mostra a curiosidade traduzida do tema sorteado e mantém o tema ao trocar de idioma', () => {
+    renderIn('en');
+    startEasy('en');
+    click('End research');
+    click('Continue');
+    click('End presentation');
+    click('Finish');
+    expect(screen.getByRole('heading', { level: 1, name: 'Did you know?' })).toHaveFocus();
+    expect(screen.getByText('Topic A1')).toBeInTheDocument();
+    expect(screen.getByText('Curiosity A1.')).toBeInTheDocument();
+    expect(screen.getByText('Source:')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Português (Brasil)' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Você sabia?' })).toBeInTheDocument();
+    expect(screen.getByText('Tema A1')).toBeInTheDocument();
+    expect(screen.getByText('Curiosidade A1.')).toBeInTheDocument();
+    click('Continuar');
+    expect(screen.getByRole('heading', { level: 1, name: 'Parabéns!' })).toBeInTheDocument();
+  });
 });
 
 describe('Sorteio e filtros independentes do idioma', () => {
   /** Ids sorteados em sequência: o título exibido é mapeado de volta ao id do catálogo. */
   function drawSequence(locale: Locale, filter?: { 'pt-BR': string; en: string }) {
     const random = vi.fn().mockReturnValueOnce(0.9).mockReturnValueOnce(0).mockReturnValue(0.5);
-    renderIn(locale, { random });
+    renderIn(locale, { random, translations: { en: FIXTURE_EN_FULL } });
     const titles: string[] = [];
     startEasy(locale, filter?.[locale]);
     for (let round = 0; round < 3; round += 1) {
@@ -108,7 +164,7 @@ describe('Sorteio e filtros independentes do idioma', () => {
       click(START_GAME[locale]);
     }
     const idOf = (title: string) =>
-      FIXTURE.topics.find((t) => t.title === title || FIXTURE_EN.topics[t.id]?.title === title)?.id;
+      FIXTURE.topics.find((t) => t.title === title || FIXTURE_EN_FULL.topics[t.id]?.title === title)?.id;
     return titles.map(idOf);
   }
 

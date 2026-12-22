@@ -30,7 +30,7 @@ Os textos da interface estavam centralizados em um único módulo (`src/app/copy
 - **Arquivo de tradução por idioma, sobreposto por id** (`src/content/data/translations/en.json`): `categories`, `subcategories` e `topics` mapeiam id → texto. O `content.json` continua em português, intacto, como fonte da estrutura (ids, classificação, dificuldade).
 - **Leitura localizada** (`createCatalogView`, em `src/content/localize.ts`): devolve cada texto junto do idioma em que ele realmente está. A UI usa esse idioma para o atributo `lang` e para o aviso de tema não traduzido.
 - **Sorteio e filtros intocados:** operam sobre o catálogo em português, por id. O tema sorteado é guardado na partida como objeto do catálogo; o texto exibido é resolvido a cada renderização, então trocar o idioma durante a partida traduz o tema na hora, sem mudar qual tema foi sorteado.
-- **Cobertura parcial permitida:** `validateTranslation` exige ids existentes e textos não vazios, mas não exige todos os temas. Nesta entrega: todas as categorias/subcategorias e uma amostra de 10 temas (um por subcategoria, nas três dificuldades); os demais aparecem em português, sinalizados.
+- **Cobertura parcial permitida:** `validateTranslation` exige ids existentes e textos não vazios, mas não exige todos os temas. Nesta entrega: todas as categorias/subcategorias e uma amostra de 10 temas (um por subcategoria, nas três dificuldades); os demais aparecem em português, sinalizados. *(Revisto no adendo abaixo.)*
 
 ## Alternativas consideradas
 
@@ -46,3 +46,11 @@ Os textos da interface estavam centralizados em um único módulo (`src/app/copy
 - Todo texto novo de interface precisa entrar em todos os idiomas (garantido por tipo e por `messages.test.ts`).
 - O jogo passa a gravar um dado no navegador (preferência de idioma). Não é dado pessoal nem de partida; está registrado no CLAUDE.md (regras 9, 11 e seção de segurança).
 - Componentes deixam de importar constantes de texto e passam a usar `useI18n()`; componentes renderizados isoladamente (testes) usam o português por padrão.
+
+## Adendo (evolução do catálogo): elegibilidade por idioma
+
+- **Problema observado:** "às vezes, ao iniciar uma partida, o inglês não funciona". Causa: com só 10 de 50 temas traduzidos, o sorteio em inglês caía em tema sem tradução em cerca de 80% das partidas, e ele era exibido em português com um aviso discreto. Inicialização, preferência salva e atributo `lang` estavam corretos.
+- **Decisão:** em cada idioma, só temas traduzidos são elegíveis ao sorteio (`CatalogView.isAvailable`, aplicado em `App` antes de `prepareMatch`; o motor de sorteio continua sem saber de idiomas). Sem elegíveis, vale o resultado explícito `no-eligible-topics`, como em qualquer filtro. O fallback marcado para o português permanece apenas para a troca de idioma no meio de uma partida, que nunca troca o tema sorteado.
+- **Cobertura:** o inglês passou a cobrir 100% dos temas, incluindo a curiosidade (`topics{id: {title, guidance, curiosity}}`), e um teste exige essa cobertura; com ela, o sorteio é idêntico nos dois idiomas.
+- **Alternativa descartada:** manter o fallback no sorteio e só ampliar a tradução. Resolveria o caso atual, mas qualquer tema novo sem tradução reintroduziria o defeito em silêncio.
+- **Regressão:** `App.i18n-regression.test.tsx` percorre em inglês todos os temas reais de cada dificuldade, partida após partida, conferindo que nenhuma tela mostra português e que a curiosidade exibida é a do tema sorteado.

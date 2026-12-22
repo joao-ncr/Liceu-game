@@ -57,14 +57,19 @@ body:
     id: fontes
     attributes:
       label: Fontes confiáveis para verificar o tema
-      description: Uma ou mais referências (livros, artigos, enciclopédias) que confirmem que o tema é real e pesquisável.
+      description: Uma ou mais referências que confirmem que o tema é real e pesquisável. Prefira publicações científicas, universidades, instituições, museus e obras de referência; a Wikipédia serve como ponto de partida, não como fonte principal.
     validations:
       required: true
+  - type: textarea
+    id: curiosidade
+    attributes:
+      label: Curiosidade (opcional)
+      description: Um fato curto e verificável sobre o tema (30 a 70 palavras), com o link da fonte que confirma cada detalhe do texto. Aparece na tela "Você sabia?" depois da apresentação.
   - type: textarea
     id: traducao
     attributes:
       label: Tradução para o inglês (opcional)
-      description: Título e direcionamento em inglês, se você souber.
+      description: Título, direcionamento e curiosidade em inglês, se você souber.
   - type: checkboxes
     id: confirmacoes
     attributes:

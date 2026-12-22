@@ -30,6 +30,8 @@ Arquivo: [`src/content/data/content.json`](../src/content/data/content.json). El
       "id": "MAT-001",
       "title": "Problema de Monty Hall",
       "guidance": "Investigue o cenário das três portas, a decisão de trocar ou não de porta e como a probabilidade muda após a revelação de uma porta vazia.",
+      "curiosity": "Em 1990, Marilyn vos Savant respondeu ao problema em sua coluna ...",
+      "source": { "label": "Nome da instituição ou publicação — título da página", "url": "https://..." },
       "categoryId": "ciencias",
       "subcategoryId": "matematica",
       "difficulty": "easy"
@@ -45,6 +47,8 @@ Arquivo: [`src/content/data/content.json`](../src/content/data/content.json). El
 | `topics[].id` | sim | padrão `AAA-000` (veja abaixo); único e **permanente** |
 | `topics[].title` | sim | título curto do tema |
 | `topics[].guidance` | sim | direcionamento da pesquisa (veja as regras de texto) |
+| `topics[].curiosity` | sim | fato curto sobre o tema, exibido na tela "Você sabia?" (veja as regras de texto) |
+| `topics[].source` | não | `{ "label": "...", "url": "https://..." }`: referência que sustenta a curiosidade; só `https://` |
 | `topics[].categoryId` | sim | id de uma categoria existente |
 | `topics[].subcategoryId` | sim | id de uma subcategoria **dessa** categoria |
 | `topics[].difficulty` | sim | `easy`, `medium` ou `hard` |
@@ -64,7 +68,7 @@ Campos desconhecidos são rejeitados (protege contra erros de digitação). Novo
   | `ENG` | Engenharia | `ECO` | Economia |
   | `FIL` | Filosofia | `POL` | Política |
 
-- **Novo tema:** use o prefixo da subcategoria e o próximo número livre (o maior número existente daquele prefixo + 1). Ex.: se o último for `MAT-005`, use `MAT-006`.
+- **Novo tema:** use o prefixo da subcategoria e o próximo número livre (o maior número existente daquele prefixo + 1). Ex.: se o último for `MAT-010`, use `MAT-011`.
 - **Nova subcategoria:** escolha um prefixo de três letras ainda não usado e comece em `001`.
 - **Nunca** altere, renumere ou reaproveite IDs existentes, nem o de um tema removido: eles garantem que o sorteio, as traduções e o histórico de revisões continuem consistentes.
 - Se dois Pull Requests escolherem o mesmo número, o validador acusa `id duplicado` em quem integrar por último; basta trocar para o próximo número livre.
@@ -89,6 +93,29 @@ Campos desconhecidos são rejeitados (protege contra erros de digitação). Novo
 - Uma ou duas frases, terminando com ponto final.
 - Neutro e factual; em temas controversos, apresente as perspectivas sem tomar partido.
 
+**Curiosidade (`curiosity`)**
+- Um fato curto, de **30 a 70 palavras** (o teste do catálogo real confere a faixa nos dois idiomas), **verificável** e diretamente ligado ao tema; não é pergunta nem quiz.
+- Acrescenta algo que o direcionamento não diz e não entrega a "resposta" da pesquisa: é um complemento para depois da apresentação.
+- Sem datas relativas ("recentemente", "hoje em dia") que envelheçam; prefira fatos estáveis.
+- Cada afirmação (nomes, datas, números, citações) precisa estar **na fonte citada**. Detalhe que a fonte não traz sai do texto, mesmo que pareça conhecido.
+- Anedotas famosas, mas sem comprovação, só entram apresentadas como relato ("segundo fulano…") ou, melhor, como o próprio mito desmentido pela fonte.
+- Em questões em aberto ou disputadas, mantenha neutralidade: não apresente como fato estabelecido um anúncio que ainda não foi revisado e aceito pela comunidade especializada.
+- Curiosidades não se repetem entre temas (teste).
+
+**Fonte (`source`)**
+- Escolha a fonte mais confiável disponível, nesta ordem de preferência:
+  1. publicação revisada por pares (artigo original; o resumo no PubMed serve quando o texto integral é pago);
+  2. universidades e centros de pesquisa;
+  3. instituições científicas ou governamentais (NASA, CERN, bancos centrais, laboratórios nacionais);
+  4. museus, bibliotecas e arquivos;
+  5. organizações internacionais (ONU, UNESCO);
+  6. obras de referência reconhecidas (Stanford Encyclopedia of Philosophy, MacTutor, Britannica, NobelPrize.org);
+  7. a obra original em domínio público, quando a curiosidade cita o próprio texto (Project Gutenberg).
+- A **Wikipédia é ponto de partida**, não fonte final preferida: use as referências dela para chegar à fonte primária ou institucional. Ela só permanece quando não houver fonte melhor acessível que sustente o fato.
+- **Abra a página e confira** que ela existe, que o endereço funciona e que o texto confirma cada afirmação. Nunca atribua a uma instituição algo que você não leu nela, nem cite uma fonte que não conseguiu acessar.
+- Endereço sempre `https://` (o schema recusa outros protocolos); prefira endereços estáveis (página do artigo, não resultado de busca).
+- O rótulo identifica quem publica e o quê, por exemplo `Stanford Encyclopedia of Philosophy — Zeno’s Paradoxes` ou `Hafele e Keating, Science (1972) — PubMed`. A mesma fonte é exibida em todos os idiomas.
+
 **Dificuldade (`difficulty`)**: é atributo editorial fixo do tema.
 - `easy`: conceito acessível, explicável com exemplos.
 - `medium`: conectar conceitos, explicar um mecanismo ou comparar perspectivas.
@@ -107,23 +134,35 @@ O português é o idioma de origem. Cada outro idioma tem um arquivo em `src/con
   "topics": {
     "MAT-001": {
       "title": "Monty Hall problem",
-      "guidance": "Investigate the three-door scenario, ..."
+      "guidance": "Investigate the three-door scenario, ...",
+      "curiosity": "In 1990, Marilyn vos Savant answered the puzzle ..."
     }
   }
 }
 ```
 
-- Só se traduzem textos (`name`, `title`, `guidance`). IDs, categoria, subcategoria e dificuldade vêm sempre do `content.json`, então filtros e sorteio são idênticos em todos os idiomas.
-- Tema sem tradução aparece em português, marcado com `lang="pt-BR"` e um aviso discreto ao jogador. Por isso a tradução pode ser parcial e crescer aos poucos.
+- Só se traduzem textos (`name`, `title`, `guidance`, `curiosity`); a fonte é a mesma em todos os idiomas. IDs, categoria, subcategoria e dificuldade vêm sempre do `content.json`, então filtros e sorteio são idênticos em todos os idiomas.
+- **Todo tema novo precisa entrar já traduzido** (título, direcionamento e curiosidade): o teste exige que o inglês cubra 100% dos temas. Em um idioma, tema sem tradução não é sorteado; só aparece em português, marcado com `lang="pt-BR"` e um aviso, se o jogador trocar de idioma no meio da partida.
 - Categorias e subcategorias precisam estar todas traduzidas (aparecem nos filtros).
 - O validador acusa ID inexistente (geralmente erro de digitação), texto vazio e campo desconhecido.
 - Mantenha as mesmas regras de qualidade do português; em inglês, o direcionamento começa com “Investigate…”.
+- Traduza o sentido, não palavra por palavra: o texto deve soar natural para quem lê inglês, sem acrescentar nem retirar fatos em relação ao português (os dois precisam ser sustentados pela mesma fonte).
+- Use o nome consagrado em inglês de obras, conceitos e lugares (ex.: *The Spirit of the Laws*, *Bicycle Thieves*), não uma tradução literal.
+- Ortografia britânica com sufixo `-ize` (padrão Oxford: *behaviour*, *centre*, *organize*), como no restante do arquivo; mantenha a terminologia já usada em outros temas.
 - **Tradução precisa ser revisada por quem domina os dois idiomas.** Não envie traduções automáticas sem revisão.
-- No momento, o inglês cobre todas as categorias e subcategorias e uma amostra de 10 temas (um por subcategoria, nas três dificuldades). Os demais 40 temas estão abertos para contribuição.
+- No momento, o inglês cobre todas as categorias, subcategorias e os 100 temas. Revisões das traduções são bem-vindas.
+
+## Estado da revisão editorial
+
+Pendências abertas (contribuições bem-vindas):
+
+- **Revisão humana** das 100 curiosidades e dos textos em inglês: foram preparados com apoio de IA e conferidos contra as fontes, mas ainda não passaram por revisão humana.
+- **45 temas ainda citam a Wikipédia** (as demais fontes são primárias ou institucionais). Para vários deles, a fonte institucional existe, mas não pôde ser lida durante a revisão. Para trocar, leia a nova fonte e confirme que ela sustenta cada detalhe do texto.
+- **Hipótese de Riemann (MAT-005):** a curiosidade é neutra e segue o status do Clay Mathematics Institute. Só mude a redação quando a situação mudar ali ou houver aceitação ampla da comunidade especializada. Verificar zeros por computador não equivale a uma demonstração.
 
 ## Distribuição editorial
 
-O catálogo aprovado tem 5 categorias × 2 subcategorias e 50 temas (cada subcategoria com 2 fáceis, 2 médios e 1 difícil). Essa distribuição é verificada em [`src/content/validate.test.ts`](../src/content/validate.test.ts). Ao propor uma ampliação, atualize os números esperados nesse teste **no mesmo Pull Request**; a nova distribuição só entra com aprovação do mantenedor.
+O catálogo aprovado tem 5 categorias × 2 subcategorias e 100 temas (20 por categoria; cada subcategoria com 4 fáceis, 4 médios e 2 difíceis, numerados de 001 a 010). Essa distribuição é verificada em [`src/content/validate.test.ts`](../src/content/validate.test.ts). Ao propor uma ampliação, atualize os números esperados nesse teste **no mesmo Pull Request**; a nova distribuição só entra com aprovação do mantenedor.
 
 ## Rodar os validadores
 
@@ -141,6 +180,15 @@ Conteúdo inválido:
 - topics: id duplicado "MAT-006"
 - topics: "MAT-006" referencia subcategoria inexistente "matematicas"
 ```
+
+## Passo a passo para um tema novo
+
+1. Confira se o assunto já não existe (título e conteúdo) e se a dificuldade combina com as regras acima.
+2. Reserve o próximo ID livre do prefixo da subcategoria; nunca reaproveite IDs.
+3. Escreva título e direcionamento em português.
+4. Escolha a curiosidade a partir de uma fonte da lista de preferência, lida por você, e escreva o texto só com o que ela sustenta.
+5. Traduza título, direcionamento e curiosidade para `en.json`, com o mesmo ID.
+6. Rode `npm run validate:content` e `npm run check`.
 
 ## Abrir o Pull Request
 

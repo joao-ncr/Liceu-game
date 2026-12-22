@@ -53,6 +53,9 @@ describe('Aviso ao sair ou recarregar durante a partida', () => {
     expect(asksToConfirmLeave()).toBe(false); // apresentação encerrada
 
     click('Concluir');
+    expect(asksToConfirmLeave()).toBe(false); // curiosidade
+
+    click('Continuar');
     expect(asksToConfirmLeave()).toBe(false); // tela final
 
     click('Jogar novamente');

@@ -95,6 +95,13 @@ export const EN: Messages = {
     conclude: 'Finish',
   },
 
+  curiosity: {
+    title: 'Did you know?',
+    topicLabel: 'Topic',
+    source: 'Source:',
+    continue: 'Continue',
+  },
+
   final: {
     title: 'Congratulations!',
     message: 'You have completed your Liceu game.',

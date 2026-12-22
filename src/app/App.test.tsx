@@ -139,6 +139,7 @@ describe('Integração com o motor de temas', () => {
     click('button', /continuar/i);
     click('button', /encerrar apresentação/i);
     click('button', /concluir/i);
+    click('button', /continuar/i);
     click('button', /jogar novamente/i);
     fireEvent.click(startButton());
     expect(screen.getByRole('heading', { level: 1, name: 'Tema A2' })).toBeInTheDocument();
