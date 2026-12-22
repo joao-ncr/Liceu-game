@@ -154,11 +154,10 @@ O português é o idioma de origem. Cada outro idioma tem um arquivo em `src/con
 
 ## Estado da revisão editorial
 
-Pendências abertas (contribuições bem-vindas):
+O catálogo atual (100 temas, curiosidades, fontes e traduções para o inglês) foi revisado e aprovado pelo mantenedor em dezembro de 2026.
 
-- **Revisão humana** das 100 curiosidades e dos textos em inglês: foram preparados com apoio de IA e conferidos contra as fontes, mas ainda não passaram por revisão humana.
-- **45 temas ainda citam a Wikipédia** (as demais fontes são primárias ou institucionais). Para vários deles, a fonte institucional existe, mas não pôde ser lida durante a revisão. Para trocar, leia a nova fonte e confirme que ela sustenta cada detalhe do texto.
-- **Hipótese de Riemann (MAT-005):** a curiosidade é neutra e segue o status do Clay Mathematics Institute. Só mude a redação quando a situação mudar ali ou houver aceitação ampla da comunidade especializada. Verificar zeros por computador não equivale a uma demonstração.
+- 55 temas citam fontes primárias ou institucionais e 45 citam a Wikipédia, todas aprovadas. Trocar uma fonte por outra mais especializada é uma melhoria bem-vinda: leia a nova fonte e confirme que ela sustenta cada detalhe do texto.
+- **Hipótese de Riemann (MAT-005):** a curiosidade segue o status do Clay Mathematics Institute. Só mude a redação quando esse status mudar ou houver aceitação ampla da comunidade especializada. Verificar zeros por computador não equivale a uma demonstração.
 
 ## Distribuição editorial
 
