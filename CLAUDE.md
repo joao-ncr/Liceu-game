@@ -55,9 +55,9 @@ UI (React, src/app)  ──usa──▶  Núcleo do jogo (TS puro, src/core)
         └──────usa──▶  Conteúdo (src/content: schema + validação + dados JSON)
 ```
 
-- **`src/core`**: regras do jogo em TypeScript puro, **sem importar React/DOM**. Relógio, aleatoriedade e armazenamento entram por parâmetro (injeção) para tornar testes determinísticos. Atualmente: configuração de dificuldades (`difficulty.ts`) e filtragem/sorteio de temas (`topic-draw.ts`, com `random` injetável).
+- **`src/core`**: regras do jogo em TypeScript puro, **sem importar React/DOM**. Relógio, aleatoriedade e armazenamento entram por parâmetro (injeção) para tornar testes determinísticos. Atualmente: configuração de dificuldades (`difficulty.ts`), filtragem/sorteio de temas (`topic-draw.ts`, com `random` injetável) e preparação da partida (`match.ts`: `prepareMatch` compõe o sorteio com as durações aprovadas).
 - **`src/content`**: catálogo. `schema.ts` (Zod), `validate.ts` (schema + integridade referencial), `catalog.ts` (`CATALOG`: catálogo validado na carga), `data/content.json` (dados editoriais).
-- **`src/app`**: componentes React e estilos. Sem regra de negócio; apenas apresenta estado e dispara ações do núcleo.
+- **`src/app`**: componentes React e estilos. Sem regra de negócio; apenas apresenta estado e dispara ações do núcleo. `App.tsx` orquestra telas e estado da sessão em memória; `screens/` (uma tela por etapa), `components/` (peças reutilizáveis e `illustrations/`), `hooks/`, `styles/` (fontes → tokens → base → componentes → telas), `copy.ts` (textos de UI), `links.ts` (links externos) e `selection.ts` (seleção da preparação → `TopicFilter`, sem reinterpretar regras).
 - Dependência permitida: `app → core`, `app → content`, `content → core` (apenas tipos/constantes). **Proibido** `core → app`.
 
 Diretrizes para as próximas peças (ainda NÃO implementadas): máquina de fases como função pura/reducer em `core`; cronômetro baseado em **timestamp-alvo** (deadline via relógio injetável), nunca em contagem de ticks, e a UI apenas consulta o tempo restante periodicamente.
@@ -70,7 +70,7 @@ Diretrizes para as próximas peças (ainda NÃO implementadas): máquina de fase
 ├─ eslint.config.js  .editorconfig  .gitignore  index.html
 └─ src/
    ├─ main.tsx            entrada React
-   ├─ app/                UI (App.tsx, styles.css, componentes futuros)
+   ├─ app/                UI: App.tsx, screens/, components/, hooks/, styles/, copy.ts, links.ts, selection.ts
    ├─ core/               regras puras do jogo (+ *.test.ts ao lado)
    ├─ content/            schema, validação e data/content.json
    └─ test/setup.ts       configuração global dos testes

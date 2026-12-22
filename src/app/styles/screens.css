@@ -1,0 +1,199 @@
+/* ---------- Estrutura comum ---------- */
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+.screen > main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-7) clamp(var(--space-4), 4vw, var(--space-7));
+}
+
+/* Círculo sálvia discreto, como os planos de cor da referência. Puramente decorativo. */
+.screen--setup::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 6rem;
+  right: -9rem;
+  width: 22rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-sage);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.ochre-rule {
+  display: block;
+  width: 3.5rem;
+  height: 2px;
+  background: var(--color-ochre);
+  border-radius: 2px;
+}
+
+/* ---------- Home ---------- */
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.home__title {
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.home__title:focus {
+  outline: none;
+}
+
+.home__tagline {
+  margin-top: var(--space-3);
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.home .ochre-rule {
+  margin: var(--space-5) 0;
+}
+
+.home__description {
+  max-width: 25rem;
+  font-size: var(--text-md);
+  color: var(--color-ink-muted);
+}
+
+.home__start {
+  margin-top: var(--space-6);
+}
+
+.home__art {
+  display: flex;
+  justify-content: center;
+}
+
+.home__art .illustration {
+  width: 100%;
+  max-width: 36rem;
+  height: auto;
+}
+
+/* ---------- Preparação ---------- */
+.setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: var(--space-7);
+}
+
+.setup__back {
+  margin-left: calc(-1 * var(--space-3));
+}
+
+.setup__header {
+  margin-top: var(--space-4);
+}
+
+.setup__header h1 {
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+}
+
+.setup__header h1:focus {
+  outline: none;
+}
+
+.setup__subtitle {
+  margin-top: var(--space-2);
+  color: var(--color-ink-muted);
+}
+
+.setup__aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  padding-left: var(--space-6);
+  border-left: 1px solid var(--color-line);
+}
+
+.setup__status {
+  min-height: 3em;
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.setup__status--alert {
+  font-weight: 500;
+  color: var(--color-ochre-deep);
+}
+
+/* ---------- Partida (provisória até a Etapa 3) ---------- */
+.match {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-6);
+  max-width: 56rem;
+}
+
+/* ---------- Responsividade (desktop-first) ---------- */
+@media (max-width: 56rem) {
+  .home {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .home__art {
+    order: -1;
+  }
+
+  .home__art .illustration {
+    max-width: 26rem;
+  }
+
+  .setup {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .setup__aside {
+    padding: var(--space-5) 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .setup__aside .button {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 36rem) {
+  .screen > main {
+    padding-top: var(--space-5);
+  }
+
+  .site-links,
+  .site-links__text {
+    gap: var(--space-3);
+  }
+
+  .site-links__text li + li {
+    padding-left: var(--space-3);
+  }
+
+  .screen--setup::after {
+    display: none;
+  }
+}

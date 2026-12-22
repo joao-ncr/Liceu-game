@@ -1,0 +1,100 @@
+import type { Category } from '../../content/schema';
+import { BrandHeader } from '../components/BrandHeader';
+import { Button } from '../components/Button';
+import { DifficultyPicker } from '../components/DifficultyPicker';
+import { SiteLinks } from '../components/SiteLinks';
+import { TopicFilters } from '../components/TopicFilters';
+import { SETUP_COPY } from '../copy';
+import { useHeadingFocus } from '../hooks/use-heading-focus';
+import { toggleId, type MatchSelection } from '../selection';
+
+interface SetupScreenProps {
+  readonly categories: readonly Category[];
+  readonly selection: MatchSelection;
+  readonly onSelectionChange: (selection: MatchSelection) => void;
+  /** Último sorteio não encontrou temas elegíveis para a seleção atual. */
+  readonly noEligibleTopics: boolean;
+  readonly onStart: () => void;
+  readonly onBack: () => void;
+  readonly onOpenRules: () => void;
+  readonly focusHeading: boolean;
+}
+
+export function SetupScreen({
+  categories,
+  selection,
+  onSelectionChange,
+  noEligibleTopics,
+  onStart,
+  onBack,
+  onOpenRules,
+  focusHeading,
+}: SetupScreenProps) {
+  const headingRef = useHeadingFocus<HTMLHeadingElement>(focusHeading);
+  const canStart = selection.difficulty !== null;
+
+  let status: { text: string; alert: boolean } | null = null;
+  if (!canStart) status = { text: SETUP_COPY.needsDifficulty, alert: false };
+  else if (noEligibleTopics) status = { text: SETUP_COPY.noEligibleTopics, alert: true };
+
+  return (
+    <div className="screen screen--setup">
+      <BrandHeader>
+        <SiteLinks onOpenRules={onOpenRules} />
+      </BrandHeader>
+
+      <main className="setup">
+        <div className="setup__main">
+          <Button variant="quiet" leadingIcon="arrow-left" onClick={onBack} className="setup__back">
+            {SETUP_COPY.back}
+          </Button>
+
+          <header className="setup__header">
+            <h1 id="setup-title" ref={headingRef} tabIndex={-1}>
+              {SETUP_COPY.title}
+            </h1>
+            <p className="setup__subtitle">{SETUP_COPY.subtitle}</p>
+          </header>
+
+          <DifficultyPicker
+            value={selection.difficulty}
+            onChange={(difficulty) => onSelectionChange({ ...selection, difficulty })}
+          />
+
+          <TopicFilters
+            categories={categories}
+            categoryIds={selection.categoryIds}
+            subcategoryIds={selection.subcategoryIds}
+            onToggleCategory={(id) =>
+              onSelectionChange({ ...selection, categoryIds: toggleId(selection.categoryIds, id) })
+            }
+            onToggleSubcategory={(id) =>
+              onSelectionChange({ ...selection, subcategoryIds: toggleId(selection.subcategoryIds, id) })
+            }
+            onClear={() => onSelectionChange({ ...selection, categoryIds: [], subcategoryIds: [] })}
+          />
+        </div>
+
+        <aside className="setup__aside">
+          <Button
+            trailingIcon="arrow-right"
+            onClick={onStart}
+            disabled={!canStart}
+            aria-describedby={status ? 'setup-status' : undefined}
+          >
+            {SETUP_COPY.start}
+          </Button>
+          {/* Região viva sempre montada: leitores de tela só anunciam mudanças de conteúdo. */}
+          <p
+            id="setup-status"
+            className={['setup__status', status?.alert && 'setup__status--alert'].filter(Boolean).join(' ')}
+            role={status?.alert ? 'alert' : undefined}
+            aria-live="polite"
+          >
+            {status?.text}
+          </p>
+        </aside>
+      </main>
+    </div>
+  );
+}

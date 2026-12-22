@@ -53,8 +53,8 @@ Aplicação estática (sem backend). Três camadas com dependência em um só se
 ├─ index.html
 └─ src/
    ├─ main.tsx
-   ├─ app/              UI mínima de validação do motor de temas
-   ├─ core/             dificuldades (durações aprovadas), filtragem e sorteio de temas + testes
+   ├─ app/              interface React: telas, componentes, estilos e textos
+   ├─ core/             dificuldades (durações aprovadas), filtragem e sorteio, preparação da partida + testes
    ├─ content/          schema, validação, catálogo validado e data/content.json (50 temas)
    └─ test/setup.ts
 ```
@@ -110,15 +110,17 @@ O build (`dist/`) é totalmente estático e usa caminhos relativos, podendo ser 
 
 ## Estado atual do desenvolvimento
 
-**Fase: motor de temas concluído, aguardando validação do PO.**
+**Fase: MVP jogável em construção — Etapa 2 (home e preparação da partida) concluída.**
 
 Existe:
 - Estrutura do projeto, tooling (build, typecheck, lint, testes) e documentação.
 - Configuração aprovada das durações por dificuldade (`src/core/difficulty.ts`).
 - Catálogo editorial aprovado (5 categorias, 10 subcategorias, 50 temas) com schema e validação de integridade (`src/content`).
 - Motor de filtragem e sorteio (`src/core/topic-draw.ts`): dificuldade obrigatória, categorias/subcategorias por união (nenhuma marcada = todas), sem repetição na sessão até esgotar os elegíveis, tratamento explícito de ausência de temas.
-- UI mínima para validar o motor (não é a interface do jogo).
+- Identidade visual "Biblioteca Clássica Contemporânea": tokens, fontes auto-hospedadas e componentes base.
+- Home (ilustração editorial em SVG, regras em painel interno, links para GitHub e LinkedIn) e preparação da partida (cartões de dificuldade, filtros de categoria/subcategoria recolhidos, sorteio via `prepareMatch`, aviso de ausência de temas).
+- Tela provisória com o tema sorteado (substituída na Etapa 3).
 
-Não existe ainda: fluxo de partida, cronômetros, tela de encerramento, identidade visual, deploy.
+Não existe ainda: cronômetros e máquina de fases (Etapa 3), transição e apresentação (Etapa 4), encerramento e tela final, deploy.
 
-Pendências dependentes do Product Owner: formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; identidade visual (e confirmação de "Liceu" como nome definitivo); provedor de hospedagem; idioma(s) do jogo.
+Pendências dependentes do Product Owner: formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`); provedor de hospedagem; idioma(s) do jogo.

@@ -1,21 +1,6 @@
-/* Ponto de entrada dos estilos. Ordem: fontes → tokens → base → componentes. */
+/* Ponto de entrada dos estilos. Ordem: fontes → tokens → base → componentes → telas. */
 @import './fonts.css';
 @import './tokens.css';
 @import './base.css';
 @import './components.css';
-
-/* TEMPORÁRIO (etapa 1): classes da UI mínima do motor; removidas na etapa 2. */
-.shell {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-}
-
-.option {
-  display: block;
-  padding: 0.125rem 0;
-}
-
-.nested {
-  padding-left: 1.5rem;
-}
+@import './screens.css';

@@ -1,115 +1,89 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { CATALOG } from '../content/catalog';
+import { buildNameIndex } from '../content/names';
 import type { Content, Topic } from '../content/schema';
-import { DIFFICULTIES, type Difficulty } from '../core/difficulty';
-import { drawTopic } from '../core/topic-draw';
+import { prepareMatch, type PreparedMatch } from '../core/match';
+import { RulesDialog } from './components/RulesDialog';
+import { HomeScreen } from './screens/HomeScreen';
+import { MatchReadyScreen } from './screens/MatchReadyScreen';
+import { SetupScreen } from './screens/SetupScreen';
+import { EMPTY_SELECTION, toTopicFilter, type MatchSelection } from './selection';
 
-/**
- * Interface MÍNIMA para validar o motor de temas. NÃO é a interface definitiva
- * do jogo (sem fluxo de partida, cronômetros ou identidade visual).
- */
+type Screen =
+  | { readonly name: 'home' }
+  | { readonly name: 'setup' }
+  | { readonly name: 'match'; readonly match: PreparedMatch<Topic> };
 
-const DIFFICULTY_LABELS: Record<Difficulty, string> = {
-  easy: 'Fácil',
-  medium: 'Médio',
-  hard: 'Difícil',
-};
-
-type DrawOutcome = { status: 'drawn'; topic: Topic } | { status: 'no-eligible-topics' };
-
-function toggle(list: readonly string[], id: string): string[] {
-  return list.includes(id) ? list.filter((item) => item !== id) : [...list, id];
+interface AppProps {
+  readonly catalog?: Content;
+  /** Fonte de aleatoriedade do sorteio; injetável para testes determinísticos. */
+  readonly random?: () => number;
 }
 
-export function App({ catalog = CATALOG }: { catalog?: Content }) {
-  const [difficulty, setDifficulty] = useState<Difficulty | null>(null);
-  const [categoryIds, setCategoryIds] = useState<string[]>([]);
-  const [subcategoryIds, setSubcategoryIds] = useState<string[]>([]);
-  const [drawnIds, setDrawnIds] = useState<ReadonlySet<string>>(new Set());
-  const [outcome, setOutcome] = useState<DrawOutcome | null>(null);
+/**
+ * Orquestra telas e estado da sessão (em memória, sem persistência). Regras de
+ * filtragem, sorteio e durações ficam no núcleo (`prepareMatch`).
+ */
+export function App({ catalog = CATALOG, random }: AppProps) {
+  const [screen, setScreen] = useState<Screen>({ name: 'home' });
+  const [selection, setSelection] = useState<MatchSelection>(EMPTY_SELECTION);
+  const [drawnIds, setDrawnIds] = useState<ReadonlySet<string>>(() => new Set());
+  const [noEligibleTopics, setNoEligibleTopics] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
+  // Na primeira tela o foco fica onde o navegador colocou; nas seguintes vai ao título.
+  const [hasNavigated, setHasNavigated] = useState(false);
 
-  const names = new Map(
-    catalog.categories.flatMap((c) => [[c.id, c.name] as const, ...c.subcategories.map((s) => [s.id, s.name] as const)]),
-  );
+  const names = useMemo(() => buildNameIndex(catalog), [catalog]);
 
-  function handleDraw() {
-    if (!difficulty) return;
-    const result = drawTopic(catalog.topics, { difficulty, categoryIds, subcategoryIds }, drawnIds);
-    if (result.status === 'drawn') {
-      setDrawnIds(result.drawnIds);
-      setOutcome({ status: 'drawn', topic: result.topic });
-    } else {
-      setOutcome(result);
-    }
+  function goTo(next: Screen) {
+    setHasNavigated(true);
+    setScreen(next);
   }
 
+  function changeSelection(next: MatchSelection) {
+    setSelection(next);
+    setNoEligibleTopics(false);
+  }
+
+  function startMatch() {
+    const filter = toTopicFilter(selection);
+    if (!filter) return;
+    const result = prepareMatch(catalog.topics, filter, drawnIds, random);
+    if (result.status === 'no-eligible-topics') {
+      setNoEligibleTopics(true);
+      return;
+    }
+    setDrawnIds(result.drawnIds);
+    goTo({ name: 'match', match: result.match });
+  }
+
+  const openRules = () => setRulesOpen(true);
+
   return (
-    <main className="shell">
-      <h1>Liceu</h1>
-
-      <fieldset>
-        <legend>Dificuldade</legend>
-        {DIFFICULTIES.map((value) => (
-          <label key={value} className="option">
-            <input
-              type="radio"
-              name="difficulty"
-              checked={difficulty === value}
-              onChange={() => setDifficulty(value)}
-            />
-            {DIFFICULTY_LABELS[value]}
-          </label>
-        ))}
-      </fieldset>
-
-      <fieldset>
-        <legend>Categorias (nenhuma marcada = todas)</legend>
-        {catalog.categories.map((category) => (
-          <div key={category.id}>
-            <label className="option">
-              <input
-                type="checkbox"
-                checked={categoryIds.includes(category.id)}
-                onChange={() => setCategoryIds((ids) => toggle(ids, category.id))}
-              />
-              {category.name}
-            </label>
-            <div className="nested">
-              {category.subcategories.map((subcategory) => (
-                <label key={subcategory.id} className="option">
-                  <input
-                    type="checkbox"
-                    checked={subcategoryIds.includes(subcategory.id)}
-                    onChange={() => setSubcategoryIds((ids) => toggle(ids, subcategory.id))}
-                  />
-                  {subcategory.name}
-                </label>
-              ))}
-            </div>
-          </div>
-        ))}
-      </fieldset>
-
-      <button type="button" onClick={handleDraw} disabled={!difficulty}>
-        Sortear tema
-      </button>
-      {!difficulty && <p>Escolha uma dificuldade para sortear.</p>}
-
-      <section aria-live="polite">
-        {outcome?.status === 'drawn' && (
-          <article>
-            <h2>{outcome.topic.title}</h2>
-            <p>
-              {names.get(outcome.topic.categoryId)} › {names.get(outcome.topic.subcategoryId)} ·{' '}
-              {DIFFICULTY_LABELS[outcome.topic.difficulty]}
-            </p>
-            <p>{outcome.topic.guidance}</p>
-          </article>
-        )}
-        {outcome?.status === 'no-eligible-topics' && (
-          <p role="alert">Nenhum tema disponível para esses filtros. Altere a dificuldade ou as categorias.</p>
-        )}
-      </section>
-    </main>
+    <>
+      {screen.name === 'home' && (
+        <HomeScreen
+          onStart={() => goTo({ name: 'setup' })}
+          onOpenRules={openRules}
+          focusHeading={hasNavigated}
+        />
+      )}
+      {screen.name === 'setup' && (
+        <SetupScreen
+          categories={catalog.categories}
+          selection={selection}
+          onSelectionChange={changeSelection}
+          noEligibleTopics={noEligibleTopics}
+          onStart={startMatch}
+          onBack={() => goTo({ name: 'home' })}
+          onOpenRules={openRules}
+          focusHeading={hasNavigated}
+        />
+      )}
+      {screen.name === 'match' && (
+        <MatchReadyScreen match={screen.match} names={names} onExit={() => goTo({ name: 'home' })} />
+      )}
+      {rulesOpen && <RulesDialog onClose={() => setRulesOpen(false)} />}
+    </>
   );
 }

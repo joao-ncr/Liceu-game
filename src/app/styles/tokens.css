@@ -24,6 +24,8 @@
   --color-ochre: #c2913f;
   --color-ochre-deep: #8a5418;
   --color-sage: #9ba58c;
+  /* Areia escura só para lombadas da ilustração (contraste com o fundo da estante). */
+  --color-illus-sand: #d3bf98;
 
   --color-line: rgb(36 41 42 / 0.12);
   --color-line-strong: #767a69;
