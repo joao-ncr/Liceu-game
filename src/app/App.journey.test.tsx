@@ -1,0 +1,167 @@
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { FIXTURE } from '../test/fixtures';
+import { App } from './App';
+
+/**
+ * Jornada após a pesquisa: transição, apresentação, encerramentos e reinício.
+ * Relógio falso; Fácil = 15 min de pesquisa e 5 min de apresentação.
+ */
+
+const T0 = Date.UTC(2026, 0, 1, 12, 0, 0);
+const PRESENTATION_MS = 5 * 60_000;
+
+const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const heading = (name: string) => screen.queryByRole('heading', { level: 1, name });
+const timer = () => screen.getByRole('timer');
+
+function setTabVisible(visible: boolean) {
+  Object.defineProperty(document, 'visibilityState', {
+    configurable: true,
+    get: () => (visible ? 'visible' : 'hidden'),
+  });
+  act(() => {
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+}
+
+function reachResearchDone() {
+  render(<App catalog={FIXTURE} random={() => 0} />);
+  click(/começar/i);
+  fireEvent.click(screen.getByRole('radio', { name: /fácil/i }));
+  click(/iniciar jogo/i);
+  click('Encerrar pesquisa');
+}
+
+function reachPresentation() {
+  reachResearchDone();
+  click(/continuar/i);
+}
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.setSystemTime(T0);
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  Reflect.deleteProperty(document, 'visibilityState');
+});
+
+describe('Transição (pesquisa concluída)', () => {
+  it('mostra a mensagem, a duração da apresentação e a ação de continuar', () => {
+    reachResearchDone();
+    expect(heading('Pesquisa concluída!')).toHaveFocus();
+    expect(screen.getByText(/organizar suas ideias/i)).toBeInTheDocument();
+    expect(screen.getByText(/duração da apresentação/i).parentElement).toHaveTextContent('5:00');
+    expect(screen.queryByRole('timer')).not.toBeInTheDocument();
+  });
+
+  it('não consome tempo da apresentação enquanto o jogador não continua (D2)', () => {
+    reachResearchDone();
+    advance(3 * 60_000);
+    click(/continuar/i);
+    expect(heading('Apresente o que descobriu!')).toHaveFocus();
+    expect(timer()).toHaveTextContent(/5:00$/);
+  });
+
+  it('duplo clique em continuar não reinicia nem duplica a apresentação', () => {
+    reachResearchDone();
+    const button = screen.getByRole('button', { name: /continuar/i });
+    fireEvent.click(button);
+    advance(10_000);
+    fireEvent.click(button); // botão já desmontado: clique tardio sem efeito
+    expect(timer()).toHaveTextContent(/4:50$/);
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  });
+});
+
+describe('Apresentação', () => {
+  it('indica a etapa, lembra o tema e conta regressivamente a partir da duração', () => {
+    reachPresentation();
+    expect(heading('Apresente o que descobriu!')).toBeInTheDocument();
+    expect(screen.getByText('Tema A1')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /pausar|pausa/i })).not.toBeInTheDocument();
+    advance(61_000);
+    expect(timer()).toHaveTextContent(/3:59$/);
+    expect(document.title).toBe('3:59 · Apresentação · Liceu');
+  });
+
+  it('alerta o último minuto da apresentação', () => {
+    reachPresentation();
+    advance(PRESENTATION_MS - 60_000);
+    expect(timer().closest('.stage-timer')).toHaveClass('stage-timer--final');
+  });
+
+  it('encerra automaticamente ao zerar e para de consultar o relógio', () => {
+    reachPresentation();
+    advance(PRESENTATION_MS - 250);
+    expect(heading('Apresentação encerrada!')).not.toBeInTheDocument();
+    advance(250);
+    expect(heading('Apresentação encerrada!')).toHaveFocus();
+    advance(1_000);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('continua contando com a aba oculta e encerra ao voltar se o prazo passou', () => {
+    reachPresentation();
+    setTabVisible(false);
+    vi.setSystemTime(T0 + 2 * 60_000);
+    setTabVisible(true);
+    expect(timer()).toHaveTextContent(/3:00$/);
+
+    setTabVisible(false);
+    vi.setSystemTime(T0 + 30 * 60_000);
+    setTabVisible(true);
+    const done = heading('Apresentação encerrada!');
+    expect(done).toBeInTheDocument();
+    setTabVisible(false);
+    setTabVisible(true);
+    expect(heading('Apresentação encerrada!')).toBe(done);
+  });
+
+  it('permite encerrar antes do fim', () => {
+    reachPresentation();
+    click('Encerrar apresentação');
+    expect(heading('Apresentação encerrada!')).toHaveFocus();
+  });
+});
+
+describe('Encerramento', () => {
+  function reachFinal() {
+    reachPresentation();
+    click('Encerrar apresentação');
+    expect(screen.getByText('Você fez uma ótima exploração do tema.')).toBeInTheDocument();
+    click('Concluir');
+  }
+
+  it('a tela final parabeniza e oferece somente jogar novamente e voltar ao início', () => {
+    reachFinal();
+    expect(heading('Parabéns!')).toHaveFocus();
+    expect(screen.getByText('Você concluiu sua partida no Liceu.')).toBeInTheDocument();
+    expect(screen.getByText('Continuar aprendendo é sempre uma boa ideia.')).toBeInTheDocument();
+    expect(screen.getAllByRole('button').map((button) => button.textContent)).toEqual([
+      'Jogar novamente',
+      'Voltar ao início',
+    ]);
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    expect(screen.queryByText(/pontos|pontuação|nota/i)).not.toBeInTheDocument();
+  });
+
+  it('jogar novamente volta à preparação com as escolhas mantidas e sorteia outro tema', () => {
+    reachFinal();
+    click('Jogar novamente');
+    expect(heading('Escolha a dificuldade')).toHaveFocus();
+    expect(screen.getByRole('radio', { name: /fácil/i })).toBeChecked();
+    click(/iniciar jogo/i);
+    expect(heading('Tema A2')).toBeInTheDocument();
+    expect(timer()).toHaveTextContent(/15:00$/);
+  });
+
+  it('voltar ao início leva à home', () => {
+    reachFinal();
+    click('Voltar ao início');
+    expect(heading('Liceu')).toHaveFocus();
+  });
+});

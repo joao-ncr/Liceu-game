@@ -3,10 +3,13 @@ import { CATALOG } from '../content/catalog';
 import { buildNameIndex } from '../content/names';
 import type { Content, Topic } from '../content/schema';
 import { prepareMatch } from '../core/match';
-import { matchReducer, startResearch, type MatchAction, type MatchState } from '../core/match-phase';
+import { isTimed, matchReducer, startResearch, type MatchAction, type MatchState } from '../core/match-phase';
 import { RulesDialog } from './components/RulesDialog';
 import { useTicker } from './hooks/use-ticker';
+import { FinalScreen } from './screens/FinalScreen';
 import { HomeScreen } from './screens/HomeScreen';
+import { PresentationDoneScreen } from './screens/PresentationDoneScreen';
+import { PresentationScreen } from './screens/PresentationScreen';
 import { ResearchDoneScreen } from './screens/ResearchDoneScreen';
 import { ResearchScreen } from './screens/ResearchScreen';
 import { SetupScreen } from './screens/SetupScreen';
@@ -62,9 +65,10 @@ export function App({ catalog = CATALOG, random, clock = systemClock }: AppProps
     });
   }
 
-  const researching = screen.name === 'match' && screen.state.phase === 'research';
+  // Só há relógio a consultar com cronômetro em andamento (pesquisa ou apresentação).
+  const timing = screen.name === 'match' && isTimed(screen.state);
   useTicker(
-    researching,
+    timing,
     (instant) => {
       setNow(instant);
       dispatchMatch({ type: 'tick', now: instant });
@@ -91,7 +95,21 @@ export function App({ catalog = CATALOG, random, clock = systemClock }: AppProps
     goTo({ name: 'match', state: startResearch(result.match, startedAt) });
   }
 
+  /** Inicia a apresentação; o cronômetro parte do instante do clique (D2). */
+  function continueToPresentation() {
+    const instant = clock();
+    setNow(instant);
+    dispatchMatch({ type: 'continue', now: instant });
+  }
+
+  /** Nova partida: volta à preparação com as escolhas anteriores; o histórico evita repetir temas. */
+  function playAgain() {
+    setNoEligibleTopics(false);
+    goTo({ name: 'setup' });
+  }
+
   const openRules = () => setRulesOpen(true);
+  const goHome = () => goTo({ name: 'home' });
 
   return (
     <>
@@ -109,7 +127,7 @@ export function App({ catalog = CATALOG, random, clock = systemClock }: AppProps
           onSelectionChange={changeSelection}
           noEligibleTopics={noEligibleTopics}
           onStart={startMatch}
-          onBack={() => goTo({ name: 'home' })}
+          onBack={goHome}
           onOpenRules={openRules}
           focusHeading={hasNavigated}
         />
@@ -124,7 +142,24 @@ export function App({ catalog = CATALOG, random, clock = systemClock }: AppProps
         />
       )}
       {screen.name === 'match' && screen.state.phase === 'research-done' && (
-        <ResearchDoneScreen onExit={() => goTo({ name: 'home' })} />
+        <ResearchDoneScreen
+          presentationSeconds={screen.state.match.presentationSeconds}
+          onContinue={continueToPresentation}
+        />
+      )}
+      {screen.name === 'match' && screen.state.phase === 'presentation' && (
+        <PresentationScreen
+          topic={screen.state.match.topic}
+          countdown={screen.state.countdown}
+          now={now}
+          onEnd={() => dispatchMatch({ type: 'end-presentation' })}
+        />
+      )}
+      {screen.name === 'match' && screen.state.phase === 'presentation-done' && (
+        <PresentationDoneScreen onConclude={() => dispatchMatch({ type: 'conclude' })} />
+      )}
+      {screen.name === 'match' && screen.state.phase === 'finished' && (
+        <FinalScreen onPlayAgain={playAgain} onHome={goHome} />
       )}
       {rulesOpen && <RulesDialog onClose={() => setRulesOpen(false)} />}
     </>

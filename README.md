@@ -110,7 +110,7 @@ O build (`dist/`) é totalmente estático e usa caminhos relativos, podendo ser 
 
 ## Estado atual do desenvolvimento
 
-**Fase: MVP jogável em construção — Etapa 3 (pesquisa e cronômetro) concluída.**
+**Fase: MVP jogável — jornada completa implementada (Etapa 4); refinamentos e validação final em andamento.**
 
 Existe:
 - Estrutura do projeto, tooling (build, typecheck, lint, testes) e documentação.
@@ -120,8 +120,10 @@ Existe:
 - Identidade visual "Biblioteca Clássica Contemporânea": tokens, fontes auto-hospedadas e componentes base.
 - Home (ilustração editorial em SVG, regras em painel interno, links para GitHub e LinkedIn) e preparação da partida (cartões de dificuldade, filtros de categoria/subcategoria recolhidos, sorteio via `prepareMatch`, aviso de ausência de temas).
 - Tela de pesquisa: tema em destaque, cronômetro regressivo por prazo final (sem deriva, correto ao alternar abas), barra de progresso, alerta visual e anúncio único no último minuto, tempo restante no título da aba, encerramento antecipado e automático (exatamente uma vez).
-- Tela de pesquisa concluída provisória (só "Voltar ao início"; "Continuar" e apresentação na Etapa 4).
+- Transição "Pesquisa concluída!" sem consumir tempo: o cronômetro da apresentação só começa em "Continuar".
+- Apresentação cronometrada (mesmo cronômetro, alerta e tratamento de abas), com encerramento antecipado ou automático.
+- "Apresentação encerrada!" com "Concluir" e tela final com ilustração e somente "Jogar novamente" (volta à preparação com as escolhas mantidas, sem repetir tema na sessão) e "Voltar ao início".
 
-Não existe ainda: "Continuar" e apresentação cronometrada (Etapa 4), encerramento e tela final (Etapa 5), deploy.
+Não existe ainda: deploy. Fora do MVP por decisão do PO: curiosidade complementar e compartilhamento de resumo.
 
 Pendências dependentes do Product Owner: formato da curiosidade complementar; formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`); provedor de hospedagem; idioma(s) do jogo.

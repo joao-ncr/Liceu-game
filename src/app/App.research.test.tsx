@@ -160,13 +160,6 @@ describe('Encerramento da pesquisa', () => {
     expect(doneHeading()).toBe(heading);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   });
-
-  it('volta ao início a partir da tela de pesquisa concluída', () => {
-    startResearch();
-    fireEvent.click(screen.getByRole('button', { name: 'Encerrar pesquisa' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Voltar ao início' }));
-    expect(screen.getByRole('heading', { level: 1, name: 'Liceu' })).toHaveFocus();
-  });
 });
 
 describe('Alternância de abas', () => {

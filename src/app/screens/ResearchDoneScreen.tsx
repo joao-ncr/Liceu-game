@@ -1,34 +1,38 @@
+import { formatClock } from '../../core/countdown';
 import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/Button';
+import { Emblem } from '../components/Emblem';
 import { Icon } from '../components/Icon';
 import { RESEARCH_DONE_COPY } from '../copy';
 import { useHeadingFocus } from '../hooks/use-heading-focus';
 
 interface ResearchDoneScreenProps {
-  readonly onExit: () => void;
+  readonly presentationSeconds: number;
+  /** Inicia a apresentação: só aqui o cronômetro dela começa (D2). */
+  readonly onContinue: () => void;
 }
 
-/**
- * Tela 4 (transição). PROVISÓRIA na Etapa 3: só confirma o fim da pesquisa e
- * permite voltar ao início. A Etapa 4 acrescenta "Continuar", que inicia o
- * cronômetro da apresentação (D2).
- */
-export function ResearchDoneScreen({ onExit }: ResearchDoneScreenProps) {
+/** Tela 4: transição sem cronômetro em andamento; mostra a duração que virá. */
+export function ResearchDoneScreen({ presentationSeconds, onContinue }: ResearchDoneScreenProps) {
   const headingRef = useHeadingFocus<HTMLHeadingElement>(true);
 
   return (
     <div className="screen screen--transition">
-      <BrandHeader />
+      <BrandHeader>
+        <p className="stage-duration">
+          <Icon name="clock" size={20} />
+          <span className="visually-hidden">{RESEARCH_DONE_COPY.presentationLength} </span>
+          {formatClock(presentationSeconds * 1000)}
+        </p>
+      </BrandHeader>
       <main className="transition">
-        <span className="transition__seal" aria-hidden="true">
-          <Icon name="check" size={30} />
-        </span>
+        <Emblem icon="check" />
         <h1 ref={headingRef} tabIndex={-1}>
           {RESEARCH_DONE_COPY.title}
         </h1>
         <p className="transition__message">{RESEARCH_DONE_COPY.message}</p>
-        <Button variant="secondary" onClick={onExit}>
-          {RESEARCH_DONE_COPY.home}
+        <Button trailingIcon="arrow-right" onClick={onContinue}>
+          {RESEARCH_DONE_COPY.continue}
         </Button>
       </main>
     </div>

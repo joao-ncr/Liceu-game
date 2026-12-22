@@ -62,7 +62,7 @@ UI (React, src/app)  ──usa──▶  Núcleo do jogo (TS puro, src/core)
 
 Cronômetro e fases (implementados; manter estas garantias ao estender):
 - `countdown.ts`: cronômetro baseado em **timestamp-alvo** (`deadline`); tempo restante sempre recalculado de `now`, nunca por contagem de ticks.
-- `match-phase.ts`: máquina de fases como reducer puro; o tempo entra pelas ações. Toda transição parte só da fase de origem, então ações repetidas/atrasadas devolvem o **mesmo** estado (transição exatamente uma vez).
+- `match-phase.ts`: máquina de fases como reducer puro (pesquisa → pesquisa concluída → apresentação → apresentação concluída → finalizada); o tempo entra pelas ações. Toda transição parte só da fase de origem, então ações repetidas/atrasadas devolvem o **mesmo** estado (transição exatamente uma vez).
 - `app/hooks/use-ticker.ts`: a UI só consulta o relógio (a cada 250 ms e imediatamente em `visibilitychange`/`pageshow`, pois abas ocultas estrangulam `setInterval`); o relógio é injetável (`App` prop `clock`).
 
 ## 6. Estrutura de diretórios

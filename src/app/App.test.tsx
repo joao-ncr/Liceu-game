@@ -134,9 +134,12 @@ describe('Integração com o motor de temas', () => {
     fireEvent.click(startButton());
     expect(screen.getByRole('heading', { level: 1, name: 'Tema A1' })).toBeInTheDocument();
 
+    // Percorre a partida até o fim e joga de novo: a preparação mantém "Fácil".
     click('button', /encerrar pesquisa/i);
-    click('button', /voltar ao início/i);
-    click('button', /começar/i);
+    click('button', /continuar/i);
+    click('button', /encerrar apresentação/i);
+    click('button', /concluir/i);
+    click('button', /jogar novamente/i);
     fireEvent.click(startButton());
     expect(screen.getByRole('heading', { level: 1, name: 'Tema A2' })).toBeInTheDocument();
   });

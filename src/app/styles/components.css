@@ -627,3 +627,59 @@
     transform 250ms linear,
     background-color var(--duration-base) var(--ease-out);
 }
+
+.illus-celebrate {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* ---------- Emblema das telas de transição ---------- */
+.emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 9rem;
+  height: 4.5rem;
+  margin-bottom: var(--space-2);
+  color: var(--color-moss);
+}
+
+.emblem__rays {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.emblem__core {
+  display: grid;
+  place-items: center;
+}
+
+.emblem--filled .emblem__core {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--color-moss);
+  color: var(--color-paper);
+}
+
+.emblem--plain .emblem__core {
+  color: var(--color-moss);
+}
+
+/* Duração estática exibida antes do cronômetro começar (tela de transição). */
+.stage-duration {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

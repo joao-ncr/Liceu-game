@@ -73,5 +73,29 @@ export const RESEARCH_COPY = {
 export const RESEARCH_DONE_COPY = {
   title: 'Pesquisa concluída!',
   message: 'Agora é hora de organizar suas ideias e preparar sua apresentação.',
+  presentationLength: 'Duração da apresentação:',
+  continue: 'Continuar',
+} as const;
+
+export const PRESENTATION_COPY = {
+  stage: 'apresentação',
+  title: 'Apresente o que descobriu!',
+  message: 'Compartilhe em voz alta suas ideias sobre o tema.',
+  topicLabel: 'Tema',
+  end: 'Encerrar apresentação',
+  documentTitle: (clock: string) => `${clock} · Apresentação · Liceu`,
+} as const;
+
+export const PRESENTATION_DONE_COPY = {
+  title: 'Apresentação encerrada!',
+  message: 'Você fez uma ótima exploração do tema.',
+  conclude: 'Concluir',
+} as const;
+
+export const FINAL_COPY = {
+  title: 'Parabéns!',
+  message: 'Você concluiu sua partida no Liceu.',
+  closing: 'Continuar aprendendo é sempre uma boa ideia.',
+  playAgain: 'Jogar novamente',
   home: 'Voltar ao início',
 } as const;

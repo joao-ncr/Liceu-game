@@ -210,3 +210,20 @@ export function LibraryIllustration({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/** Ilustração da tela final: a pilha de livros da home, em destaque, com traços de celebração. */
+export function FinalIllustration({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 300 240"
+      className={['illustration', className].filter(Boolean).join(' ')}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="176" cy="150" r="88" className="illus-fill-backdrop" />
+      <path d="M86 112l-14-12M122 98l-4-20M158 98l6-20M194 112l14-12" className="illus-celebrate" />
+      <path d="M20 224h260" className="illus-floor" />
+      <BookStack x={34} y={224} />
+    </svg>
+  );
+}
