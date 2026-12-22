@@ -25,7 +25,7 @@ describe('Home', () => {
     expect(screen.getByRole('button', { name: /começar/i })).toBeInTheDocument();
   });
 
-  it('oferece regras, GitHub e LinkedIn; documentação fica oculta até ter URL', () => {
+  it('oferece regras, GitHub, LinkedIn e documentação do projeto', () => {
     render(<App catalog={FIXTURE} />);
     expect(screen.getByRole('button', { name: 'Regras' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute('href', 'https://github.com/joao-ncr');
@@ -33,7 +33,10 @@ describe('Home', () => {
       'href',
       'https://www.linkedin.com/in/joao-ncr/',
     );
-    expect(screen.queryByRole('link', { name: /documentação/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /documentação/i })).toHaveAttribute(
+      'href',
+      'https://github.com/joao-ncr/Liceu-game#readme',
+    );
   });
 
   it('abre as regras em painel interno com as durações aprovadas e devolve o foco ao fechar', () => {

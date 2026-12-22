@@ -149,7 +149,7 @@ Existe:
 - Catálogo editorial (5 categorias, 10 subcategorias, 100 temas: 10 por subcategoria, 4 fáceis/4 médios/2 difíceis), cada tema com curiosidade e fonte, com schema e validação de integridade (`src/content`).
 - Motor de filtragem e sorteio (`src/core/topic-draw.ts`): dificuldade obrigatória, categorias/subcategorias por união (nenhuma marcada = todas), sem repetição na sessão até esgotar os elegíveis, tratamento explícito de ausência de temas.
 - Identidade visual "Biblioteca Clássica Contemporânea": tokens, fontes auto-hospedadas e componentes base.
-- Home (ilustração editorial em SVG, regras em painel interno, links para GitHub e LinkedIn) e preparação da partida (cartões de dificuldade, filtros de categoria/subcategoria recolhidos, sorteio via `prepareMatch`, aviso de ausência de temas).
+- Home (ilustração editorial em SVG, regras em painel interno, links para GitHub, LinkedIn e documentação) e preparação da partida (cartões de dificuldade, filtros de categoria/subcategoria recolhidos, sorteio via `prepareMatch`, aviso de ausência de temas).
 - Tela de pesquisa: tema em destaque, cronômetro regressivo por prazo final (sem deriva, correto ao alternar abas), barra de progresso, alerta visual e anúncio único no último minuto, tempo restante no título da aba, encerramento antecipado e automático (exatamente uma vez).
 - Transição "Pesquisa concluída!" sem consumir tempo: o cronômetro da apresentação só começa em "Continuar".
 - Apresentação cronometrada (mesmo cronômetro, alerta e tratamento de abas), com encerramento antecipado ou automático.
@@ -162,8 +162,8 @@ Existe:
 - Aviso de saída: durante pesquisa e apresentação, o navegador pede confirmação antes de fechar ou recarregar (`beforeunload`; mensagem padrão do navegador, pouco confiável em iOS/Safari móvel). Inativo nas demais telas.
 - Catálogo bilíngue: traduções por id em `src/content/data/translations/en.json`, validadas contra o catálogo, sem duplicar ids. Inglês cobre todas as categorias/subcategorias e os 100 temas (título, direcionamento e curiosidade). Em inglês, só temas traduzidos são elegíveis ao sorteio; isso corrigiu partidas que às vezes apareciam em português (tema sorteado sem tradução), com teste de regressão sobre o catálogo real.
 
-Não existe ainda: site publicado (o workflow de deploy está pronto e o código já está em `main`; falta confirmar a ativação manual do GitHub Pages). Fora do escopo por decisão do PO: compartilhamento de resumo.
+Site publicado no GitHub Pages a partir de `main`. Fora do escopo por decisão do PO: compartilhamento de resumo.
 
 Catálogo editorial (100 temas, curiosidades, fontes e traduções para o inglês) revisado e aprovado pelo Product Owner em dezembro de 2026.
 
-Pendências dependentes do Product Owner: ativação do GitHub Pages (veja Publicação); licença do projeto (sem ela, contribuições externas não são incorporadas); canal de contato para o Código de Conduta (provisoriamente o LinkedIn do mantenedor); formato do resumo compartilhável e canal de compartilhamento; confirmação de "Liceu" como nome definitivo; URL do repositório para o link de documentação (`src/app/links.ts`).
+Sem pendências abertas com o Product Owner.

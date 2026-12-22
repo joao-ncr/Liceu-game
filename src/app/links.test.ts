@@ -9,7 +9,8 @@ describe('EXTERNAL_LINKS (decisão D7)', () => {
     }
   });
 
-  it('mantém a documentação oculta até haver URL do repositório', () => {
-    expect(EXTERNAL_LINKS.documentation).toBeNull();
+  it('aponta a documentação para o README do repositório do projeto, não para o perfil', () => {
+    expect(EXTERNAL_LINKS.documentation).toBe('https://github.com/joao-ncr/Liceu-game#readme');
+    expect(EXTERNAL_LINKS.documentation).not.toBe(EXTERNAL_LINKS.github);
   });
 });

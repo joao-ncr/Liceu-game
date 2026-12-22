@@ -1,7 +1,7 @@
 /**
  * Fonte única dos links externos exibidos no jogo (decisão D7 do PO).
- * `null` oculta o link na interface: a documentação só será exibida quando a URL
- * do repositório do projeto for definida (não apontar para o perfil pessoal).
+ * `null` oculta o link na interface. A documentação aponta para o README do repositório
+ * do projeto (não para o perfil pessoal).
  */
 export interface ExternalLinks {
   readonly github: string | null;
@@ -12,5 +12,5 @@ export interface ExternalLinks {
 export const EXTERNAL_LINKS: ExternalLinks = {
   github: 'https://github.com/joao-ncr',
   linkedin: 'https://www.linkedin.com/in/joao-ncr/',
-  documentation: null,
+  documentation: 'https://github.com/joao-ncr/Liceu-game#readme',
 };
