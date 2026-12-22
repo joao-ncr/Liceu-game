@@ -101,6 +101,7 @@ Testes ficam ao lado do código (`x.ts` ↔ `x.test.ts`). Criar subpastas apenas
 ## 8. Testes e qualidade
 
 - Comando único de verificação: `npm run check` (typecheck + lint + testes). Deve passar antes de concluir qualquer tarefa; `npm run build` também quando tocar build/config.
+- CI (`.github/workflows/ci.yml`): `npm ci` → typecheck → lint → `validate:content` → testes → build, em PRs e pushes para `main`/`feat/**`. Versão do Node em `.nvmrc`. Manter o workflow usando apenas os scripts do `package.json`.
 - Pirâmide: maioria unitário em `core`/`content`; testes de componente (Testing Library) para fluxos de UI; sem E2E até haver fluxo completo.
 - Tempo: usar `vi.useFakeTimers()` e relógio injetável. **Proibido** `sleep`/timeouts reais em testes.
 - Aleatoriedade: injetar `random`; nunca depender de sorteio real em asserts.

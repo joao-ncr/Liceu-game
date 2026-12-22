@@ -92,6 +92,8 @@ npm run lint      # ESLint
 npm run check     # typecheck + lint + testes
 ```
 
+Integração contínua: o workflow [CI](.github/workflows/ci.yml) roda em todo Pull Request e em pushes para `main` e `feat/**`, com instalação reproduzível (`npm ci`, Node da versão em `.nvmrc`), TypeScript, lint, validação do catálogo, testes e build de produção.
+
 ## Como contribuir
 
 Contribuições de conteúdo (novos temas, revisões e traduções) são a prioridade do projeto e não exigem experiência com programação. Leia o [guia de contribuição](CONTRIBUTING.md), o [guia de conteúdo](docs/conteudo.md) e o [Código de Conduta](CODE_OF_CONDUCT.md). Ideias de tema podem ser enviadas pelo formulário **Sugestão de tema** em Issues.
