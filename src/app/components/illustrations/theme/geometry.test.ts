@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { hemicycleSeats, largestRemainder, marketEquilibrium, shadowX, trussMembers, type TrussLayout } from './geometry';
+import {
+  hemicycleSeats,
+  indicatorState,
+  largestRemainder,
+  marketEquilibrium,
+  phAt,
+  shadowX,
+  trussMembers,
+  type TrussLayout,
+} from './geometry';
 
 const LAYOUT: TrussLayout = { left: 0, right: 600, bottom: 100, top: 0, panels: 6 };
 const force = (loadX: number, id: string) => trussMembers(LAYOUT, loadX).find((m) => m.id === id)?.force;
@@ -87,5 +96,23 @@ describe('shadowX', () => {
     expect(shadowX(150, 200, 2)).toBe(100);
     expect(shadowX(250, 200, 2)).toBe(300);
     expect(shadowX(200, 200, 2)).toBe(200);
+  });
+});
+
+describe('indicador ácido-base (Química)', () => {
+  it('mapeia a largura da ilustração para pH 0 a 14, sem sair da escala', () => {
+    expect(phAt(0)).toBe(0);
+    expect(phAt(160)).toBe(7);
+    expect(phAt(320)).toBe(14);
+    expect(phAt(-40)).toBe(0);
+    expect(phAt(400)).toBe(14);
+  });
+
+  it('classifica ácido, neutro e básico', () => {
+    expect(indicatorState(2)).toBe('acid');
+    expect(indicatorState(7)).toBe('neutral');
+    expect(indicatorState(6)).toBe('neutral');
+    expect(indicatorState(8)).toBe('neutral');
+    expect(indicatorState(12)).toBe('base');
   });
 });

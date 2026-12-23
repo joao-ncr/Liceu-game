@@ -11,6 +11,18 @@ const CURIOSITY_MIN_WORDS = 30;
 const CURIOSITY_MAX_WORDS = 70;
 const countWords = (text: string): number => text.trim().split(/\s+/).length;
 
+// Taxonomia aprovada pelo PO (CLAUDE.md, regra 5). Ampliar o catálogo exige mudar esta lista com a
+// aprovação do PO; os totais esperados derivam dela (10 temas por subcategoria: 4 fáceis, 4 médios, 2 difíceis).
+const APPROVED_TAXONOMY = [
+  ['Ciências', ['Matemática', 'Física', 'Química']],
+  ['Tecnologia', ['Computação', 'Engenharia']],
+  ['Humanidades', ['Filosofia', 'História']],
+  ['Artes e Cultura', ['Cinema', 'Arquitetura']],
+  ['Sociedade', ['Economia', 'Política']],
+] as const;
+const TOPICS_PER_SUBCATEGORY = 10;
+const SUBCATEGORY_COUNT = APPROVED_TAXONOMY.reduce((total, [, subcategories]) => total + subcategories.length, 0);
+
 // Fixtures de teste: NÃO são o catálogo real do jogo.
 const TOPIC = {
   id: 'AAA-001',
@@ -153,25 +165,25 @@ describe('catálogo real (src/content/data/content.json)', () => {
     expect(() => validateContent(realContent)).not.toThrow();
   });
 
-  it('segue a taxonomia aprovada: 5 categorias com 2 subcategorias cada', () => {
-    expect(CATALOG.categories.map((c) => [c.name, c.subcategories.map((s) => s.name)])).toEqual([
-      ['Ciências', ['Matemática', 'Física']],
-      ['Tecnologia', ['Computação', 'Engenharia']],
-      ['Humanidades', ['Filosofia', 'História']],
-      ['Artes e Cultura', ['Cinema', 'Arquitetura']],
-      ['Sociedade', ['Economia', 'Política']],
+  it('segue a taxonomia aprovada pelo PO', () => {
+    expect(CATALOG.categories.map((c) => [c.name, c.subcategories.map((s) => s.name)])).toEqual(APPROVED_TAXONOMY);
+  });
+
+  it(`segue a distribuição editorial: ${TOPICS_PER_SUBCATEGORY} temas por subcategoria (4 fáceis, 4 médios, 2 difíceis)`, () => {
+    const count = (difficulty: string) => CATALOG.topics.filter((t) => t.difficulty === difficulty).length;
+    expect(CATALOG.topics).toHaveLength(SUBCATEGORY_COUNT * TOPICS_PER_SUBCATEGORY);
+    expect([count('easy'), count('medium'), count('hard')]).toEqual([
+      SUBCATEGORY_COUNT * 4,
+      SUBCATEGORY_COUNT * 4,
+      SUBCATEGORY_COUNT * 2,
     ]);
   });
 
-  it('segue a distribuição editorial: 100 temas, 40 fáceis, 40 médios, 20 difíceis', () => {
-    const count = (difficulty: string) => CATALOG.topics.filter((t) => t.difficulty === difficulty).length;
-    expect(CATALOG.topics).toHaveLength(100);
-    expect([count('easy'), count('medium'), count('hard')]).toEqual([40, 40, 20]);
-  });
-
-  it('cada categoria tem 20 temas', () => {
+  it('cada categoria tem 10 temas por subcategoria', () => {
     for (const category of CATALOG.categories) {
-      expect(CATALOG.topics.filter((t) => t.categoryId === category.id), category.id).toHaveLength(20);
+      expect(CATALOG.topics.filter((t) => t.categoryId === category.id), category.id).toHaveLength(
+        category.subcategories.length * TOPICS_PER_SUBCATEGORY,
+      );
     }
   });
 
@@ -208,7 +220,7 @@ describe('catálogo real (src/content/data/content.json)', () => {
       const prefix = topic.id.slice(0, 3);
       byPrefix.set(prefix, [...(byPrefix.get(prefix) ?? []), Number(topic.id.slice(4))]);
     }
-    expect(byPrefix.size).toBe(10);
+    expect(byPrefix.size).toBe(SUBCATEGORY_COUNT);
     for (const [prefix, numbers] of byPrefix) {
       expect([...numbers].sort((a, b) => a - b), prefix).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     }
@@ -245,7 +257,7 @@ describe('catálogo real (src/content/data/content.json)', () => {
 
   it('integra-se ao motor de filtragem', () => {
     const hard = filterTopics(CATALOG.topics, { difficulty: 'hard', categoryIds: [], subcategoryIds: [] });
-    expect(hard).toHaveLength(20);
+    expect(hard).toHaveLength(SUBCATEGORY_COUNT * 2);
     const physicsAndSociety = filterTopics(CATALOG.topics, {
       difficulty: 'hard',
       categoryIds: ['sociedade'],

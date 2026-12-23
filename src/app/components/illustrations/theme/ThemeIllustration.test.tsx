@@ -102,6 +102,18 @@ describe('ThemeIllustration', () => {
     expect(container.querySelectorAll('.ta-frame-mark')).toHaveLength(1);
   });
 
+  it('Química: o ponteiro muda o pH e a cor do indicador', () => {
+    const { container, svg } = renderArt('quimica', 'live');
+    const indicator = () => container.querySelector('[data-indicator]')?.getAttribute('data-indicator');
+    expect(indicator()).toBe('neutral');
+    fireEvent.pointerMove(svg, { clientX: 20, clientY: 120 });
+    expect(indicator()).toBe('acid');
+    fireEvent.pointerMove(svg, { clientX: 300, clientY: 120 });
+    expect(indicator()).toBe('base');
+    fireEvent.pointerLeave(svg);
+    expect(indicator()).toBe('neutral');
+  });
+
   it('todas renderizam nos três modos sem erro', () => {
     for (const id of subcategories) {
       for (const mode of ['intro', 'still', 'live'] as const) {

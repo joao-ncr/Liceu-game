@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import { ArchitectureArt } from './ArchitectureArt';
 import type { ArtProps } from './ArtFrame';
+import { ChemistryArt } from './ChemistryArt';
 import { CinemaArt } from './CinemaArt';
 import { ComputingArt } from './ComputingArt';
 import { EconomicsArt } from './EconomicsArt';
@@ -18,6 +19,7 @@ import { PoliticsArt } from './PoliticsArt';
 const ART_BY_SUBCATEGORY: Readonly<Record<string, ComponentType<ArtProps>>> = {
   matematica: MathArt,
   fisica: PhysicsArt,
+  quimica: ChemistryArt,
   computacao: ComputingArt,
   engenharia: EngineeringArt,
   filosofia: PhilosophyArt,

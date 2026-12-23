@@ -9,6 +9,7 @@
   "subcategories": {
     "matematica": "Mathematics",
     "fisica": "Physics",
+    "quimica": "Chemistry",
     "computacao": "Computing",
     "engenharia": "Engineering",
     "filosofia": "Philosophy",
@@ -518,6 +519,56 @@
       "title": "Arrow's impossibility theorem",
       "guidance": "Investigate what the theorem states about aggregating individual preferences into a collective choice, which conditions it considers and what this implies for voting systems. You do not need to reproduce the proof.",
       "curiosity": "Announcing the 1972 economics prize for John Hicks and Kenneth Arrow, the Royal Swedish Academy of Sciences singled out Arrow’s theorem as perhaps his most important contribution to welfare theory. Curiously, the press release calls it the \"possibility theorem\", even though it shows that it is impossible to construct a social welfare function out of individual preferences."
+    },
+    "QUI-001": {
+      "title": "The chemistry of T-shirt fibers",
+      "guidance": "Investigate the chemical difference between natural fibers such as cotton (cellulose, which attracts water) and synthetic ones such as polyester (made from petroleum, which repels water), and how this affects sweat absorption, drying, comfort and the smell of T-shirts in everyday life.",
+      "curiosity": "In 2014, Belgian researchers collected T-shirts from 26 people after an intense hour-long spinning class. The polyester shirts smelled worse than the cotton ones, and a group of bacteria, the micrococci, was able to grow better on the synthetic fabric than on the natural fibers."
+    },
+    "QUI-002": {
+      "title": "The accidental discovery of Teflon",
+      "guidance": "Investigate how Roy Plunkett discovered polytetrafluoroethylene (PTFE) by accident, why its chemical structure makes it so slippery and resistant, and where it is used beyond frying pans.",
+      "curiosity": "In 1938, at DuPont, Roy Plunkett opened the valve of a cylinder of tetrafluoroethylene gas and nothing came out, even though the cylinder still weighed the same. When they cut it open, the team found a white powder: Teflon. Its first use was in the gaseous diffusion process of the Manhattan Project."
+    },
+    "QUI-003": {
+      "title": "The Haber-Bosch process",
+      "guidance": "Investigate how synthesizing ammonia from the nitrogen in the air transformed the production of fertilizers and explosives, and why the process is seen as both one of the greatest achievements and one of the most ambiguous legacies of chemistry.",
+      "curiosity": "Fritz Haber received the 1918 Nobel Prize in Chemistry for the synthesis of ammonia, which Carl Bosch of BASF scaled up to industrial production. The same Haber supervised the first use of chlorine gas on the Western Front, at Ypres, in 1915. Weeks later, his wife, the chemist Clara Immerwahr, took her own life."
+    },
+    "QUI-004": {
+      "title": "The Maillard reaction",
+      "guidance": "Investigate the reaction between amino acids and sugars that browns and flavors bread, coffee and roast meat, why it depends on temperature, and why food cooked only in water does not turn golden.",
+      "curiosity": "The French chemist Louis-Camille Maillard described the reaction in 1912, but he was not thinking about food: he was trying to reproduce the protein synthesis of living beings. The mechanism was only worked out in 1953, by John E. Hodge of the United States Department of Agriculture. In the kitchen, the reaction speeds up at around 140 to 165 °C."
+    },
+    "QUI-005": {
+      "title": "The Miller-Urey experiment and the origin of life",
+      "guidance": "Investigate what the 1953 experiment showed about how the molecules of life can form from simple gases and electrical discharges, what criticisms are made of the simulated atmosphere, and what prebiotic chemistry still cannot explain.",
+      "curiosity": "In 1953, Stanley Miller identified five amino acids in his famous experiment. Miller died in 2007, and the following year stored vials from his tests were reanalyzed with modern techniques. Those from the published experiment contained 14 amino acids; those from an unpublished version of the apparatus contained 22."
+    },
+    "QUI-006": {
+      "title": "Mendeleev's periodic table",
+      "guidance": "Investigate how Mendeleev arranged the elements by mass and properties, why he left gaps in the table, and how his predictions were tested by the discovery of new elements.",
+      "curiosity": "Mendeleev predicted an element he called eka-aluminium. In 1875, Lecoq de Boisbaudran discovered gallium and measured a density of 4.7 g/cm³, different from the prediction. Mendeleev wrote to suggest that he measure it again, and the new result was 5.9 g/cm³, exactly the value he had predicted."
+    },
+    "QUI-007": {
+      "title": "Why does iron rust but gold doesn't?",
+      "guidance": "Investigate what oxidation is, why iron reacts with oxygen and water while gold barely reacts at all, and how metals are protected from corrosion in everyday life.",
+      "curiosity": "Gold resists almost everything, but it dissolves in aqua regia, a mixture of acids. When Germany invaded Denmark in 1940, scientists at Niels Bohr's institute dissolved the gold Nobel medals of Max von Laue and James Franck in it. After the war, the gold was recovered and the medals were recast."
+    },
+    "QUI-008": {
+      "title": "Thalidomide and chirality",
+      "guidance": "Investigate what chiral molecules are (mirror-image versions of the same molecule), why they can act differently in the body, and what the thalidomide tragedy changed in the approval of medicines.",
+      "curiosity": "Thalidomide exists in two mirror-image forms. Using only the form considered safe would not solve the problem: the body converts one form into the other, through mechanisms that are still poorly understood, and the risk of birth defects remains. More than 10,000 children are estimated to have been affected by the drug."
+    },
+    "QUI-009": {
+      "title": "Marie Curie and radioactivity",
+      "guidance": "Investigate how Marie and Pierre Curie discovered polonium and radium, what radioactivity is, and which of its dangers were unknown at the time.",
+      "curiosity": "Marie Curie's laboratory notebooks, kept at the National Library of France, still carry active radioactive particles, so they are consulted only in very specific cases. Those on display in the library's museum have no radioactivity above natural levels: ten minutes in front of the display case amount to about 2 nanosieverts."
+    },
+    "QUI-010": {
+      "title": "The hole in the ozone layer",
+      "guidance": "Investigate how CFCs destroy ozone in the stratosphere, how scientists and governments responded to the discovery of the hole over Antarctica, and why the Montreal Protocol is cited as an example of international cooperation, without forgetting its limits.",
+      "curiosity": "The Montreal Protocol, which controls the substances that deplete the ozone layer, was the first treaty in the history of the United Nations to achieve universal ratification, according to the United States environmental agency. In other words, every country in the world joined the same environmental agreement."
     }
   }
 }

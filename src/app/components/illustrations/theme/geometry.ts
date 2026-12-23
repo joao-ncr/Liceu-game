@@ -119,3 +119,19 @@ export function largestRemainder(total: number, shares: readonly number[]): numb
 export function shadowX(objectX: number, lightX: number, magnification: number): number {
   return lightX + (objectX - lightX) * magnification;
 }
+
+// ---------- Química: indicador ácido-base ----------
+
+export type IndicatorState = 'acid' | 'neutral' | 'base';
+
+/** pH de 0 a 14 ao longo da largura da ilustração (esquerda ácida, direita básica). */
+export function phAt(x: number): number {
+  return clamp((x / ART_WIDTH) * 14, 0, 14);
+}
+
+/** Faixa de cor de um indicador simplificado: ácido abaixo de 6, básico acima de 8. */
+export function indicatorState(ph: number): IndicatorState {
+  if (ph < 6) return 'acid';
+  if (ph > 8) return 'base';
+  return 'neutral';
+}

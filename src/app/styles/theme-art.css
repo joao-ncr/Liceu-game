@@ -73,6 +73,13 @@
 /* Cinema: quadro em exibição na tira. */
 .ta-frame-mark { fill: var(--color-ochre); opacity: 0.35; }
 
+/* Química: cor do indicador ácido-base na solução e na escala. */
+.ta-liquid--acid { fill: var(--color-ochre); }
+.ta-liquid--neutral { fill: var(--color-sage); }
+.ta-liquid--base { fill: var(--color-moss); }
+.ta-liquid { opacity: 0.85; }
+
+.ta-liquid,
 .ta-seat,
 .ta-member,
 .ta-load {
@@ -135,6 +142,12 @@
 
 .theme-art--live .ta-ballot {
   animation: ta-ballot 2.8s ease-in infinite;
+}
+
+.theme-art--live .ta-rise {
+  transform-box: fill-box;
+  animation: ta-rise 3s ease-in infinite;
+  animation-delay: var(--ta-delay, 0s);
 }
 
 /* Cinema: cada quadro aparece em 1/8 do ciclo, em sequência. */
@@ -201,6 +214,12 @@
   35% { opacity: 1; transform: translateY(0); }
   80% { opacity: 1; transform: translateY(14px); }
   100% { opacity: 0; transform: translateY(16px); }
+}
+
+@keyframes ta-rise {
+  0% { opacity: 0; transform: translateY(0); }
+  20% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-40px); }
 }
 
 @keyframes ta-frame {

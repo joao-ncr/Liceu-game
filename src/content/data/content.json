@@ -11,6 +11,10 @@
         {
           "id": "fisica",
           "name": "Física"
+        },
+        {
+          "id": "quimica",
+          "name": "Química"
         }
       ]
     },
@@ -1370,6 +1374,136 @@
       },
       "categoryId": "sociedade",
       "subcategoryId": "politica",
+      "difficulty": "hard"
+    },
+    {
+      "id": "QUI-001",
+      "title": "A química das fibras das camisetas",
+      "guidance": "Investigue a diferença química entre fibras naturais, como o algodão (celulose, que atrai água), e sintéticas, como o poliéster (derivado do petróleo, que repele água), e como isso afeta a absorção do suor, a secagem, o conforto e o cheiro das camisetas no dia a dia.",
+      "curiosity": "Em 2014, pesquisadores belgas recolheram camisetas de 26 pessoas depois de uma hora intensa de aula de spinning. As de poliéster cheiravam pior que as de algodão, e um grupo de bactérias, os micrococos, conseguia crescer melhor no tecido sintético do que nas fibras naturais.",
+      "source": {
+        "label": "American Society for Microbiology, via EurekAlert! — Callewaert et al. (2014), odor de camisetas de poliéster e de algodão após exercício",
+        "url": "https://www.eurekalert.org/news-releases/763552"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "quimica",
+      "difficulty": "easy"
+    },
+    {
+      "id": "QUI-002",
+      "title": "A descoberta acidental do Teflon",
+      "guidance": "Investigue como Roy Plunkett descobriu o politetrafluoretileno (PTFE) por acaso, por que sua estrutura química o torna tão escorregadio e resistente e onde ele é usado além das frigideiras.",
+      "curiosity": "Em 1938, na DuPont, Roy Plunkett abriu a válvula de um cilindro de gás tetrafluoretileno e nada saiu, embora o cilindro continuasse pesando o mesmo. Ao abri-lo, a equipe encontrou um pó branco: era o Teflon. Seu primeiro uso foi no processo de difusão gasosa do Projeto Manhattan.",
+      "source": {
+        "label": "Science History Institute — Roy J. Plunkett",
+        "url": "https://www.sciencehistory.org/education/scientific-biographies/roy-j-plunkett/"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "quimica",
+      "difficulty": "easy"
+    },
+    {
+      "id": "QUI-003",
+      "title": "Processo Haber-Bosch",
+      "guidance": "Investigue como a síntese da amônia a partir do nitrogênio do ar transformou a produção de fertilizantes e de explosivos e por que o processo é visto ao mesmo tempo como uma das maiores conquistas e um dos legados mais ambíguos da química.",
+      "curiosity": "Fritz Haber recebeu o Nobel de Química de 1918 pela síntese da amônia, que Carl Bosch, da BASF, levou à escala industrial. O mesmo Haber supervisionou o primeiro uso de gás cloro na frente ocidental, em Ypres, em 1915. Semanas depois, sua esposa, a química Clara Immerwahr, tirou a própria vida.",
+      "source": {
+        "label": "Science History Institute — Fritz Haber",
+        "url": "https://www.sciencehistory.org/education/scientific-biographies/fritz-haber/"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "quimica",
+      "difficulty": "medium"
+    },
+    {
+      "id": "QUI-004",
+      "title": "Reação de Maillard",
+      "guidance": "Investigue a reação entre aminoácidos e açúcares que escurece e dá sabor ao pão, ao café e à carne assada, por que ela depende da temperatura e por que a comida cozida só em água não fica dourada.",
+      "curiosity": "O químico francês Louis-Camille Maillard descreveu a reação em 1912, mas não estava pensando em comida: tentava reproduzir a síntese de proteínas dos seres vivos. O mecanismo só foi esclarecido em 1953, por John E. Hodge, do Departamento de Agricultura dos Estados Unidos. Na cozinha, a reação se acelera por volta de 140 a 165 °C.",
+      "source": {
+        "label": "Maillard reaction — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Maillard_reaction"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "quimica",
+      "difficulty": "medium"
+    },
+    {
+      "id": "QUI-005",
+      "title": "O experimento de Miller-Urey e a origem da vida",
+      "guidance": "Investigue o que o experimento de 1953 mostrou sobre a formação de moléculas da vida a partir de gases simples e descargas elétricas, quais críticas se fazem à atmosfera simulada e o que a química pré-biótica ainda não consegue explicar.",
+      "curiosity": "Em 1953, Stanley Miller identificou cinco aminoácidos em seu famoso experimento. Miller morreu em 2007, e no ano seguinte frascos guardados de seus testes foram reanalisados com técnicas modernas. Os do experimento publicado continham 14 aminoácidos; os de uma versão não publicada do aparelho, 22.",
+      "source": {
+        "label": "NASA Astrobiology — Miller-Urey Revisited (2008)",
+        "url": "https://astrobiology.nasa.gov/news/miller-urey-revisited/"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "quimica",
+      "difficulty": "hard"
+    },
+    {
+      "id": "QUI-006",
+      "title": "A tabela periódica de Mendeleev",
+      "guidance": "Investigue como Mendeleev organizou os elementos pela massa e pelas propriedades, por que deixou lacunas na tabela e como suas previsões foram testadas pela descoberta de novos elementos.",
+      "curiosity": "Mendeleev previu um elemento que chamou de eka-alumínio. Em 1875, Lecoq de Boisbaudran descobriu o gálio e mediu uma densidade de 4,7 g/cm³, diferente da prevista. Mendeleev escreveu sugerindo que ele medisse de novo, e o novo resultado foi 5,9 g/cm³, exatamente o valor que ele havia previsto.",
+      "source": {
+        "label": "Gallium — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Gallium"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "quimica",
+      "difficulty": "easy"
+    },
+    {
+      "id": "QUI-007",
+      "title": "Por que o ferro enferruja e o ouro não?",
+      "guidance": "Investigue o que é oxidação, por que o ferro reage com o oxigênio e a água enquanto o ouro quase não reage e como os metais são protegidos da corrosão no dia a dia.",
+      "curiosity": "O ouro resiste a quase tudo, mas se dissolve em água-régia, uma mistura de ácidos. Quando a Alemanha invadiu a Dinamarca, em 1940, cientistas do instituto de Niels Bohr dissolveram nela as medalhas de ouro do Nobel de Max von Laue e James Franck. Depois da guerra, o ouro foi recuperado e as medalhas foram refundidas.",
+      "source": {
+        "label": "American Institute of Physics — The Invisible Prize (2015)",
+        "url": "https://www.aip.org/history-programs/news/invisible-prize"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "quimica",
+      "difficulty": "easy"
+    },
+    {
+      "id": "QUI-008",
+      "title": "Talidomida e a quiralidade",
+      "guidance": "Investigue o que são moléculas quirais (versões espelhadas de uma mesma molécula), por que elas podem agir de formas diferentes no corpo e o que a tragédia da talidomida mudou na aprovação de medicamentos.",
+      "curiosity": "A talidomida existe em duas formas espelhadas. Usar só a forma considerada segura não resolveria o problema: o corpo converte uma forma na outra, por mecanismos ainda pouco compreendidos, e o risco de malformações continua. Estima-se que mais de 10 mil crianças tenham sido afetadas pelo medicamento.",
+      "source": {
+        "label": "Thalidomide — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Thalidomide"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "quimica",
+      "difficulty": "medium"
+    },
+    {
+      "id": "QUI-009",
+      "title": "Marie Curie e a radioatividade",
+      "guidance": "Investigue como Marie e Pierre Curie descobriram o polônio e o rádio, o que é a radioatividade e quais riscos dela eram desconhecidos na época.",
+      "curiosity": "Os cadernos de laboratório de Marie Curie, guardados na Biblioteca Nacional da França, ainda carregam partículas radioativas ativas, e por isso só são consultados em casos muito específicos. Já os expostos no museu da biblioteca não têm radioatividade acima da natural: dez minutos diante da vitrine equivalem a cerca de 2 nanosieverts.",
+      "source": {
+        "label": "Bibliothèque nationale de France — Les cahiers de Marie Curie conservés à la BnF sont-ils radioactifs ?",
+        "url": "https://www.bnf.fr/fr/les-cahiers-de-marie-curie-conserves-la-bnf-sont-ils-radioactifs"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "quimica",
+      "difficulty": "medium"
+    },
+    {
+      "id": "QUI-010",
+      "title": "O buraco na camada de ozônio",
+      "guidance": "Investigue como os CFCs destroem o ozônio na estratosfera, como cientistas e governos reagiram à descoberta do buraco sobre a Antártida e por que o Protocolo de Montreal é citado como exemplo de cooperação internacional, sem esquecer seus limites.",
+      "curiosity": "O Protocolo de Montreal, que controla as substâncias que destroem a camada de ozônio, foi o primeiro tratado da história das Nações Unidas a alcançar ratificação universal, segundo a agência ambiental dos Estados Unidos. Em outras palavras, todos os países do mundo aderiram ao mesmo acordo ambiental.",
+      "source": {
+        "label": "U.S. Environmental Protection Agency — International Actions: The Montreal Protocol on Substances that Deplete the Ozone Layer",
+        "url": "https://www.epa.gov/ozone-layer-protection/international-actions-montreal-protocol-substances-deplete-ozone-layer"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "quimica",
       "difficulty": "hard"
     }
   ]
