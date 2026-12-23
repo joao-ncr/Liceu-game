@@ -135,3 +135,42 @@ export function indicatorState(ph: number): IndicatorState {
   if (ph > 8) return 'base';
   return 'neutral';
 }
+
+// ---------- Biologia: dupla hélice ----------
+
+export interface HelixLayout {
+  readonly top: number;
+  readonly bottom: number;
+  readonly center: number;
+  readonly amplitude: number;
+  readonly turns: number;
+  readonly rungs: number;
+}
+
+export interface HelixRung {
+  readonly y: number;
+  readonly a: number;
+  readonly b: number;
+  /** Par de bases (0 a 3), repetido ao longo da hélice: A–T, C–G, G–C, T–A. */
+  readonly pair: number;
+}
+
+/**
+ * Projeção de uma dupla hélice vista de lado: as duas fitas são senoides opostas em torno
+ * do eixo, e girar a hélice é só avançar a fase. Meia volta (fase + π) troca as fitas de lugar.
+ */
+export function helix(layout: HelixLayout, phase: number, samples = 48) {
+  const { top, bottom, center, amplitude, turns, rungs } = layout;
+  const angleAt = (y: number) => (2 * Math.PI * turns * (y - top)) / (bottom - top) + phase;
+  const strand = (sign: 1 | -1): Point[] =>
+    Array.from({ length: samples + 1 }, (_, i) => {
+      const y = top + ((bottom - top) * i) / samples;
+      return { x: center + sign * amplitude * Math.sin(angleAt(y)), y };
+    });
+  const steps: HelixRung[] = Array.from({ length: rungs }, (_, i) => {
+    const y = top + ((bottom - top) * (i + 0.5)) / rungs;
+    const offset = amplitude * Math.sin(angleAt(y));
+    return { y, a: center + offset, b: center - offset, pair: i % 4 };
+  });
+  return { strandA: strand(1), strandB: strand(-1), rungs: steps };
+}

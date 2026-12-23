@@ -61,7 +61,7 @@ Aplicação estática (sem backend). Três camadas com dependência em um só se
    ├─ main.tsx
    ├─ app/              interface React: telas, componentes, estilos e textos por idioma (i18n/)
    ├─ core/             dificuldades, filtragem e sorteio, preparação da partida, cronômetro e fases + testes
-   ├─ content/          schema, validação, catálogo validado, data/content.json (110 temas) e data/translations/
+   ├─ content/          schema, validação, catálogo validado, data/content.json (120 temas) e data/translations/
    └─ test/setup.ts
 ```
 
@@ -146,7 +146,7 @@ Para publicar a partir de outra branch sem passar por `main`, é preciso liberá
 Existe:
 - Estrutura do projeto, tooling (build, typecheck, lint, testes) e documentação.
 - Configuração aprovada das durações por dificuldade (`src/core/difficulty.ts`).
-- Catálogo editorial (5 categorias, 11 subcategorias, 110 temas: 10 por subcategoria, 4 fáceis/4 médios/2 difíceis), cada tema com curiosidade e fonte, com schema e validação de integridade (`src/content`).
+- Catálogo editorial (5 categorias, 12 subcategorias, 120 temas: 10 por subcategoria, 4 fáceis/4 médios/2 difíceis), cada tema com curiosidade e fonte, com schema e validação de integridade (`src/content`).
 - Motor de filtragem e sorteio (`src/core/topic-draw.ts`): dificuldade obrigatória, categorias/subcategorias por união (nenhuma marcada = todas), sem repetição na sessão até esgotar os elegíveis, tratamento explícito de ausência de temas.
 - Identidade visual "Biblioteca Clássica Contemporânea": tokens, fontes auto-hospedadas e componentes base.
 - Home (ilustração editorial em SVG, regras em painel interno, links para GitHub, LinkedIn e documentação) e preparação da partida (cartões de dificuldade, filtros de categoria/subcategoria recolhidos, sorteio via `prepareMatch`, aviso de ausência de temas).
@@ -163,13 +163,13 @@ Existe:
 - Bloco de notas efêmero: aberto na pesquisa e recolhido na apresentação, só em memória da partida (apagado ao iniciar outra partida ou sair dela), com limite de 2.000 caracteres e opção "Copiar notas".
 - Modo plateia opcional na pesquisa e na apresentação: tema em destaque e cronômetro discreto, tela cheia e tela acesa quando o navegador permite; sai com botão ou Esc, sem afetar o cronômetro.
 - Desafio por link: "Desafiar alguém" na tela final envia só o id do tema (`?desafio=MAT-003`), pelo menu nativo no celular ou copiando no computador; quem abre vê o convite e pode aceitar (sem sorteio) ou sortear outro tema. Parâmetro validado contra o catálogo ([ADR 0003](docs/adr/0003-desafio-por-link.md)).
-- Ilustrações temáticas interativas, uma por subcategoria (sequência de Fibonacci, interferência de ondas, rotas de rede, treliça com carga móvel, caverna de Platão, astrolábio, película de cinema, arco de aduelas, oferta e demanda, hemiciclo parlamentar, indicador de pH num erlenmeyer): na pesquisa, apresentação, modo plateia, curiosidade e convite de desafio; reagem ao ponteiro/toque só na curiosidade e no convite (paradas durante a partida) e param com `prefers-reduced-motion`.
+- Ilustrações temáticas interativas, uma por subcategoria (sequência de Fibonacci, interferência de ondas, rotas de rede, treliça com carga móvel, caverna de Platão, astrolábio, película de cinema, arco de aduelas, oferta e demanda, hemiciclo parlamentar, indicador de pH num erlenmeyer, dupla hélice de DNA): na pesquisa, apresentação, modo plateia, curiosidade e convite de desafio; reagem ao ponteiro/toque só na curiosidade e no convite (paradas durante a partida) e param com `prefers-reduced-motion`.
 - Catálogo bilíngue: traduções por id em `src/content/data/translations/en.json`, validadas contra o catálogo, sem duplicar ids. Inglês cobre todas as categorias/subcategorias e todos os temas (título, direcionamento e curiosidade). Em inglês, só temas traduzidos são elegíveis ao sorteio; isso corrigiu partidas que às vezes apareciam em português (tema sorteado sem tradução), com teste de regressão sobre o catálogo real.
 
 Site publicado no GitHub Pages a partir de `main`. Fora do escopo por decisão do PO: compartilhamento de resumo ou resultado (só o desafio por link é compartilhável).
 
 Os 100 temas originais (curiosidades, fontes e traduções para o inglês) foram revisados e aprovados pelo Product Owner em dezembro de 2026.
 
-Ampliação aprovada pelo Product Owner em dezembro de 2026: Química (10 temas novos, com fontes lidas e conferidas; 3 citam a Wikipédia, quando a fonte institucional não pôde ser lida).
+Ampliação aprovada pelo Product Owner em dezembro de 2026: Química e Biologia (20 temas novos, com fontes lidas e conferidas; 8 citam a Wikipédia, quando a fonte institucional não pôde ser lida).
 
 Pendência com o Product Owner: revisão humana das traduções para o inglês dos temas da ampliação (CLAUDE.md §9).

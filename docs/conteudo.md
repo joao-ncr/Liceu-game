@@ -156,14 +156,14 @@ O português é o idioma de origem. Cada outro idioma tem um arquivo em `src/con
 
 Os 100 temas originais (curiosidades, fontes e traduções para o inglês) foram revisados e aprovados pelo mantenedor em dezembro de 2026.
 
-A ampliação de dezembro de 2026 (Química; 10 temas) foi aprovada pelo mantenedor; 3 desses temas citam a Wikipédia. As traduções para o inglês da ampliação ainda aguardam revisão humana.
+A ampliação de dezembro de 2026 (Química e Biologia; 20 temas) foi aprovada pelo mantenedor; 8 desses temas citam a Wikipédia. As traduções para o inglês da ampliação ainda aguardam revisão humana.
 
 - Entre os 100 temas originais, 55 citam fontes primárias ou institucionais e 45 citam a Wikipédia, todas aprovadas. Trocar uma fonte por outra mais especializada é uma melhoria bem-vinda: leia a nova fonte e confirme que ela sustenta cada detalhe do texto.
 - **Hipótese de Riemann (MAT-005):** a curiosidade segue o status do Clay Mathematics Institute. Só mude a redação quando esse status mudar ou houver aceitação ampla da comunidade especializada. Verificar zeros por computador não equivale a uma demonstração.
 
 ## Distribuição editorial
 
-O catálogo aprovado tem 5 categorias, 11 subcategorias e 110 temas (10 por subcategoria; cada subcategoria com 4 fáceis, 4 médios e 2 difíceis, numerados de 001 a 010). Essa distribuição é verificada em [`src/content/validate.test.ts`](../src/content/validate.test.ts). Ao propor uma ampliação, atualize a taxonomia esperada nesse teste (os totais derivam dela) **no mesmo Pull Request**; a nova distribuição só entra com aprovação do mantenedor.
+O catálogo aprovado tem 5 categorias, 12 subcategorias e 120 temas (10 por subcategoria; cada subcategoria com 4 fáceis, 4 médios e 2 difíceis, numerados de 001 a 010). Essa distribuição é verificada em [`src/content/validate.test.ts`](../src/content/validate.test.ts). Ao propor uma ampliação, atualize a taxonomia esperada nesse teste (os totais derivam dela) **no mesmo Pull Request**; a nova distribuição só entra com aprovação do mantenedor.
 
 ## Rodar os validadores
 

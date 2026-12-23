@@ -15,6 +15,10 @@
         {
           "id": "quimica",
           "name": "Química"
+        },
+        {
+          "id": "biologia",
+          "name": "Biologia"
         }
       ]
     },
@@ -1504,6 +1508,136 @@
       },
       "categoryId": "ciencias",
       "subcategoryId": "quimica",
+      "difficulty": "hard"
+    },
+    {
+      "id": "BIO-001",
+      "title": "Polvos: três corações e sangue azul",
+      "guidance": "Investigue por que o polvo tem três corações, como a hemocianina transporta oxigênio no lugar da hemoglobina e o que isso revela sobre a adaptação à vida no mar.",
+      "curiosity": "O polvo tem um coração principal e dois que bombeiam o sangue pelas brânquias. Seu sangue usa a hemocianina, uma proteína rica em cobre, para levar oxigênio. Curiosamente, o coração principal fica inativo enquanto o animal nada; como perde energia depressa nadando, o polvo passa a maior parte do tempo rastejando.",
+      "source": {
+        "label": "Octopus — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Octopus"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "biologia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "BIO-002",
+      "title": "Tardígrados, os quase indestrutíveis",
+      "guidance": "Investigue como os tardígrados sobrevivem à desidratação extrema, ao frio e à radiação entrando num estado de vida suspensa e por que isso interessa à biologia e à exploração espacial.",
+      "curiosity": "Durante 12 dias de setembro de 2007, cerca de 3 mil tardígrados viajaram na missão orbital Foton-M3, da Agência Espacial Europeia. Expostos ao vácuo do espaço, que provoca desidratação extrema, e à radiação cósmica, eles sobreviveram, mostrando como esses animais minúsculos são resistentes.",
+      "source": {
+        "label": "European Space Agency — Tiny animals survive exposure to space (2008)",
+        "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "biologia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "BIO-003",
+      "title": "CRISPR, a tesoura genética",
+      "guidance": "Investigue como um mecanismo de defesa de bactérias e arqueias contra vírus virou uma ferramenta para editar genes, quais aplicações já existem e que debates éticos ela provoca.",
+      "curiosity": "O CRISPR é parte da defesa de micróbios contra vírus. O microbiologista espanhol Francisco Mojica estudou essas sequências repetidas em arqueias e ajudou a propor o nome CRISPR. Em 2012, Jennifer Doudna e Emmanuelle Charpentier mostraram que a proteína Cas9 podia ser guiada para cortar trechos específicos de DNA.",
+      "source": {
+        "label": "CRISPR — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/CRISPR"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "biologia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "BIO-004",
+      "title": "Teoria endossimbiótica",
+      "guidance": "Investigue a hipótese de que mitocôndrias e cloroplastos foram bactérias de vida livre que passaram a viver dentro de outras células, quais evidências a sustentam e por que ela foi recebida com desconfiança.",
+      "curiosity": "Lynn Margulis propôs que mitocôndrias e cloroplastos já foram células de vida livre que passaram a morar dentro de células primitivas. Seu artigo “On the Origin of Mitosing Cells” foi enviado a pelo menos quinze revistas científicas antes de ser aceito pelo Journal of Theoretical Biology, em 1967, assinado como Lynn Sagan.",
+      "source": {
+        "label": "Embryo Project Encyclopedia (Arizona State University) — “On the Origin of Mitosing Cells” (1967), by Lynn Sagan",
+        "url": "https://embryo.asu.edu/pages/origin-mitosing-cells-1967-lynn-sagan"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "biologia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "BIO-005",
+      "title": "A água-viva “imortal”",
+      "guidance": "Investigue como a Turritopsis dohrnii consegue voltar ao estágio de pólipo, o que isso significa, e o que não significa, para a ideia de imortalidade biológica e o que seu genoma sugere sobre o envelhecimento.",
+      "curiosity": "Diante de estresse, ferimentos, doença ou velhice, a Turritopsis dohrnii pode voltar do estágio de medusa ao de pólipo, como se rejuvenescesse. Ainda assim, ela não é imortal na prática: na natureza, a maioria morre devorada por predadores ou por doenças. Em 2022, um estudo ligou esse rejuvenescimento a genes de replicação e reparo do DNA.",
+      "source": {
+        "label": "Turritopsis dohrnii — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Turritopsis_dohrnii"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "biologia",
+      "difficulty": "hard"
+    },
+    {
+      "id": "BIO-006",
+      "title": "Bioluminescência",
+      "guidance": "Investigue como seres vivos produzem luz por meio de reações químicas, para que a usam (atrair presas, despistar predadores, comunicar-se) e por que ela é tão comum no mar profundo.",
+      "curiosity": "Em 2017, pesquisadores do Instituto de Pesquisa do Aquário da Baía de Monterey, na Califórnia, analisaram anos de vídeos feitos por robôs submarinos. Concluíram que cerca de três quartos dos animais da baía, entre a superfície e 4 mil metros de profundidade, conseguem produzir a própria luz.",
+      "source": {
+        "label": "MBARI, via EurekAlert! — Martini e Haddock (2017), bioluminescência do oceano",
+        "url": "https://www.eurekalert.org/news-releases/492909"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "biologia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "BIO-007",
+      "title": "A dança das abelhas",
+      "guidance": "Investigue como as abelhas comunicam a direção e a distância de fontes de alimento por meio de danças, como isso foi descoberto e o que revela sobre a comunicação animal.",
+      "curiosity": "Na “dança do requebrado” das abelhas, a direção do trecho reto indica para onde fica o alimento, e o tempo gasto para percorrê-lo informa a distância. Karl von Frisch foi um dos primeiros a decifrar esse código e dividiu o Nobel de Fisiologia ou Medicina de 1973 com Konrad Lorenz e Nikolaas Tinbergen.",
+      "source": {
+        "label": "Karl von Frisch — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Karl_von_Frisch"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "biologia",
+      "difficulty": "easy"
+    },
+    {
+      "id": "BIO-008",
+      "title": "Henrietta Lacks e as células HeLa",
+      "guidance": "Investigue a origem das células HeLa, sua importância para a medicina e os debates sobre consentimento, privacidade genética e reconhecimento da família de Henrietta Lacks.",
+      "curiosity": "Em 1951, no Hospital Johns Hopkins, células de Henrietta Lacks foram retiradas sem que ela fosse avisada ou consentisse. Elas formaram a primeira linhagem de células humanas a sobreviver em laboratório e foram usadas por Jonas Salk para testar a primeira vacina contra a poliomielite, nos anos 1950.",
+      "source": {
+        "label": "HeLa — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/HeLa"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "biologia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "BIO-009",
+      "title": "Microbioma intestinal",
+      "guidance": "Investigue quantos e quais micróbios vivem no intestino, que funções eles exercem na digestão e na imunidade e o que se sabe, e o que ainda é especulação, sobre sua relação com o cérebro.",
+      "curiosity": "A literatura científica repetia que temos dez vezes mais bactérias do que células humanas. Em 2016, uma revisão estimou cerca de 38 trilhões de bactérias para 30 trilhões de células humanas num “homem de referência” de 70 kg, uma proporção próxima de 1 para 1. Cada evacuação reduz o conteúdo do intestino em um quarto a um terço.",
+      "source": {
+        "label": "PLOS Biology — Sender, Fuchs e Milo (2016), estimativas revisadas do número de células humanas e bacterianas no corpo",
+        "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002533"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "biologia",
+      "difficulty": "medium"
+    },
+    {
+      "id": "BIO-010",
+      "title": "Desextinção",
+      "guidance": "Investigue as técnicas propostas para “trazer de volta” espécies extintas, os casos anunciados recentemente e as críticas científicas, éticas e ecológicas a essa ideia.",
+      "curiosity": "Em 2025, a empresa Colossal anunciou o nascimento de “lobos-terríveis”, uma espécie extinta. Na prática, eram lobos-cinzentos em que a empresa disse ter alterado 15 genes. O grupo de especialistas em canídeos da União Internacional para a Conservação da Natureza se recusou a chamá-los de lobos-terríveis ou mesmo de substitutos da espécie.",
+      "source": {
+        "label": "The Wildlife Society — Are dire wolves back, and what would that mean? (2025)",
+        "url": "https://wildlife.org/are-dire-wolves-back-and-what-would-that-mean/"
+      },
+      "categoryId": "ciencias",
+      "subcategoryId": "biologia",
       "difficulty": "hard"
     }
   ]

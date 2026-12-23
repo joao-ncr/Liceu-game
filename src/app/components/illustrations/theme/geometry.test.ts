@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  helix,
   hemicycleSeats,
   indicatorState,
   largestRemainder,
@@ -114,5 +115,29 @@ describe('indicador ácido-base (Química)', () => {
     expect(indicatorState(6)).toBe('neutral');
     expect(indicatorState(8)).toBe('neutral');
     expect(indicatorState(12)).toBe('base');
+  });
+});
+
+describe('dupla hélice (Biologia)', () => {
+  const LAYOUT_H = { top: 0, bottom: 100, center: 50, amplitude: 20, turns: 1.5, rungs: 8 };
+
+  it('desenha as duas fitas espelhadas em torno do eixo', () => {
+    const { strandA, strandB } = helix(LAYOUT_H, 0.4);
+    strandA.forEach((point, i) => {
+      expect(point.x + (strandB[i]?.x ?? Number.NaN)).toBeCloseTo(100);
+      expect(Math.abs(point.x - 50)).toBeLessThanOrEqual(20 + 1e-9);
+    });
+  });
+
+  it('meia volta troca as fitas de lugar', () => {
+    const turned = helix(LAYOUT_H, Math.PI);
+    helix(LAYOUT_H, 0).strandA.forEach((point, i) => expect(turned.strandB[i]?.x).toBeCloseTo(point.x));
+  });
+
+  it('liga as fitas com degraus que alternam os pares de bases', () => {
+    const { rungs } = helix(LAYOUT_H, 0);
+    expect(rungs).toHaveLength(8);
+    expect(rungs.map((r) => r.pair)).toEqual([0, 1, 2, 3, 0, 1, 2, 3]);
+    for (const rung of rungs) expect(rung.a + rung.b).toBeCloseTo(100);
   });
 });

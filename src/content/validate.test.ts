@@ -14,7 +14,7 @@ const countWords = (text: string): number => text.trim().split(/\s+/).length;
 // Taxonomia aprovada pelo PO (CLAUDE.md, regra 5). Ampliar o catálogo exige mudar esta lista com a
 // aprovação do PO; os totais esperados derivam dela (10 temas por subcategoria: 4 fáceis, 4 médios, 2 difíceis).
 const APPROVED_TAXONOMY = [
-  ['Ciências', ['Matemática', 'Física', 'Química']],
+  ['Ciências', ['Matemática', 'Física', 'Química', 'Biologia']],
   ['Tecnologia', ['Computação', 'Engenharia']],
   ['Humanidades', ['Filosofia', 'História']],
   ['Artes e Cultura', ['Cinema', 'Arquitetura']],

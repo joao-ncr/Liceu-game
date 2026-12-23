@@ -79,6 +79,13 @@
 .ta-liquid--base { fill: var(--color-moss); }
 .ta-liquid { opacity: 0.85; }
 
+/* Biologia: pares de bases nos degraus da hélice (cores alternadas, só decorativas). */
+.ta-base { stroke-width: 3; }
+.ta-base--0 { stroke: var(--color-moss); }
+.ta-base--1 { stroke: var(--color-ochre); }
+.ta-base--2 { stroke: var(--color-sage); }
+.ta-base--3 { stroke: var(--color-ochre-deep); }
+
 .ta-liquid,
 .ta-seat,
 .ta-member,

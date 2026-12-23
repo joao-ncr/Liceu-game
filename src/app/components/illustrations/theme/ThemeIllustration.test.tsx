@@ -114,6 +114,17 @@ describe('ThemeIllustration', () => {
     expect(indicator()).toBe('neutral');
   });
 
+  it('Biologia: mover o ponteiro gira a dupla hélice', () => {
+    const { container, svg } = renderArt('biologia', 'live');
+    const strand = () => container.querySelector('[data-strand="a"]')?.getAttribute('d');
+    const before = strand();
+    fireEvent.pointerMove(svg, { clientX: 250, clientY: 120 });
+    const turned = strand();
+    expect(turned).not.toBe(before);
+    fireEvent.pointerMove(svg, { clientX: 60, clientY: 120 });
+    expect(strand()).not.toBe(turned);
+  });
+
   it('todas renderizam nos três modos sem erro', () => {
     for (const id of subcategories) {
       for (const mode of ['intro', 'still', 'live'] as const) {

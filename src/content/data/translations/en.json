@@ -10,6 +10,7 @@
     "matematica": "Mathematics",
     "fisica": "Physics",
     "quimica": "Chemistry",
+    "biologia": "Biology",
     "computacao": "Computing",
     "engenharia": "Engineering",
     "filosofia": "Philosophy",
@@ -569,6 +570,56 @@
       "title": "The hole in the ozone layer",
       "guidance": "Investigate how CFCs destroy ozone in the stratosphere, how scientists and governments responded to the discovery of the hole over Antarctica, and why the Montreal Protocol is cited as an example of international cooperation, without forgetting its limits.",
       "curiosity": "The Montreal Protocol, which controls the substances that deplete the ozone layer, was the first treaty in the history of the United Nations to achieve universal ratification, according to the United States environmental agency. In other words, every country in the world joined the same environmental agreement."
+    },
+    "BIO-001": {
+      "title": "Octopuses: three hearts and blue blood",
+      "guidance": "Investigate why octopuses have three hearts, how hemocyanin carries oxygen instead of hemoglobin, and what this reveals about adaptation to life in the sea.",
+      "curiosity": "An octopus has one main heart and two that pump blood through the gills. Its blood uses hemocyanin, a copper-rich protein, to carry oxygen. Curiously, the main heart becomes inactive while the animal swims; since it loses energy quickly when swimming, the octopus spends most of its time crawling."
+    },
+    "BIO-002": {
+      "title": "Tardigrades, the almost indestructible",
+      "guidance": "Investigate how tardigrades survive extreme dehydration, cold and radiation by entering a state of suspended animation, and why this matters to biology and space exploration.",
+      "curiosity": "For 12 days in September 2007, some 3,000 tardigrades flew on the European Space Agency's orbital Foton-M3 mission. Exposed to the vacuum of space, which causes extreme dehydration, and to cosmic radiation, they survived, showing just how resilient these tiny animals are."
+    },
+    "BIO-003": {
+      "title": "CRISPR, the genetic scissors",
+      "guidance": "Investigate how a defense mechanism that bacteria and archaea use against viruses became a tool for editing genes, what applications already exist, and what ethical debates it raises.",
+      "curiosity": "CRISPR is part of the defense that microbes use against viruses. The Spanish microbiologist Francisco Mojica studied these repeated sequences in archaea and helped propose the name CRISPR. In 2012, Jennifer Doudna and Emmanuelle Charpentier showed that the Cas9 protein could be guided to cut specific stretches of DNA."
+    },
+    "BIO-004": {
+      "title": "Endosymbiotic theory",
+      "guidance": "Investigate the hypothesis that mitochondria and chloroplasts were free-living bacteria that came to live inside other cells, what evidence supports it, and why it was met with suspicion.",
+      "curiosity": "Lynn Margulis proposed that mitochondria and chloroplasts were once free-living cells that took up residence inside primitive cells. Her paper “On the Origin of Mitosing Cells” was submitted to at least fifteen scientific journals before it was accepted by the Journal of Theoretical Biology in 1967, signed as Lynn Sagan."
+    },
+    "BIO-005": {
+      "title": "The “immortal” jellyfish",
+      "guidance": "Investigate how Turritopsis dohrnii can revert to the polyp stage, what this does and does not mean for the idea of biological immortality, and what its genome suggests about aging.",
+      "curiosity": "When facing stress, injury, sickness or old age, Turritopsis dohrnii can revert from the medusa stage to the polyp stage, as if it were rejuvenating. Even so, it is not immortal in practice: in nature, most die from predators or disease. In 2022, a study linked this rejuvenation to genes for DNA replication and repair."
+    },
+    "BIO-006": {
+      "title": "Bioluminescence",
+      "guidance": "Investigate how living things produce light through chemical reactions, what they use it for (attracting prey, evading predators, communicating), and why it is so common in the deep sea.",
+      "curiosity": "In 2017, researchers at the Monterey Bay Aquarium Research Institute, in California, analyzed years of video recorded by underwater robots. They concluded that about three quarters of the animals in the bay, between the surface and 4,000 meters deep, can produce their own light."
+    },
+    "BIO-007": {
+      "title": "The bee dance",
+      "guidance": "Investigate how honeybees communicate the direction and distance of food sources through dances, how this was discovered, and what it reveals about animal communication.",
+      "curiosity": "In the honeybee's “waggle dance”, the direction of the straight run shows where the food is, and the time taken to cover it tells the distance. Karl von Frisch was one of the first to decode this signal and shared the 1973 Nobel Prize in Physiology or Medicine with Konrad Lorenz and Nikolaas Tinbergen."
+    },
+    "BIO-008": {
+      "title": "Henrietta Lacks and HeLa cells",
+      "guidance": "Investigate the origin of HeLa cells, their importance for medicine, and the debates about consent, genetic privacy and recognition of Henrietta Lacks's family.",
+      "curiosity": "In 1951, at Johns Hopkins Hospital, cells were taken from Henrietta Lacks without her being told or giving consent. They became the first human cell line to survive in the laboratory and were used by Jonas Salk to test the first polio vaccine in the 1950s."
+    },
+    "BIO-009": {
+      "title": "The gut microbiome",
+      "guidance": "Investigate how many and which microbes live in the gut, what roles they play in digestion and immunity, and what is known, and what is still speculation, about their link to the brain.",
+      "curiosity": "The scientific literature used to repeat that we have ten times more bacteria than human cells. In 2016, a review estimated about 38 trillion bacteria for 30 trillion human cells in a 70 kg “reference man”, a ratio close to 1 to 1. Each defecation reduces the gut content by a quarter to a third."
+    },
+    "BIO-010": {
+      "title": "De-extinction",
+      "guidance": "Investigate the techniques proposed to “bring back” extinct species, the cases announced recently, and the scientific, ethical and ecological criticism of the idea.",
+      "curiosity": "In 2025, the company Colossal announced the birth of “dire wolves”, an extinct species. In practice, they were gray wolves in which the company said it had altered 15 genes. The canid specialist group of the International Union for Conservation of Nature refused to call them dire wolves or even stand-ins for the species."
     }
   }
 }
