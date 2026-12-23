@@ -73,6 +73,17 @@ export const EN: Messages = {
     documentTitle: (clock: string) => `${clock} · Research · Liceu`,
   },
 
+  notes: {
+    title: 'Notes',
+    label: 'Your notes for the presentation',
+    placeholder: 'Jot down ideas, keywords and the order of what you will say…',
+    ephemeral: 'Notes disappear when the game ends and are never saved.',
+    characters: (count: number) => (count === 1 ? '1 character' : `${count} characters`),
+    copy: 'Copy notes',
+    copied: 'Notes copied.',
+    copyFailed: 'Could not copy. Select the text and copy it manually.',
+  },
+
   researchDone: {
     title: 'Research complete!',
     message: 'Now it is time to organize your ideas and prepare your presentation.',

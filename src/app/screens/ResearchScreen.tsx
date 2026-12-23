@@ -4,6 +4,7 @@ import { formatClock, remainingMs, type Countdown } from '../../core/countdown';
 import type { PreparedMatch } from '../../core/match';
 import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/Button';
+import { NotesPanel } from '../components/NotesPanel';
 import { StageTimer } from '../components/StageTimer';
 import { TopicHeading } from '../components/TopicHeading';
 import { useI18n } from '../i18n/i18n';
@@ -15,12 +16,15 @@ interface ResearchScreenProps {
   readonly countdown: Countdown;
   readonly now: number;
   readonly view: CatalogView;
+  /** Notas efêmeras da partida (estado em memória do App). */
+  readonly notes: string;
+  readonly onNotesChange: (notes: string) => void;
   /** Encerramento antecipado pelo jogador (D1). Sem pausa. */
   readonly onEnd: () => void;
 }
 
 /** Tela 3: o tema é o protagonista; o cronômetro fica discreto no cabeçalho. */
-export function ResearchScreen({ match, countdown, now, view, onEnd }: ResearchScreenProps) {
+export function ResearchScreen({ match, countdown, now, view, notes, onNotesChange, onEnd }: ResearchScreenProps) {
   const headingRef = useHeadingFocus<HTMLHeadingElement>(true);
   const { t } = useI18n();
   useDocumentTitle(t.research.documentTitle(formatClock(remainingMs(countdown, now))));
@@ -33,6 +37,8 @@ export function ResearchScreen({ match, countdown, now, view, onEnd }: ResearchS
 
       <main className="research">
         <TopicHeading topic={match.topic} view={view} headingRef={headingRef} />
+
+        <NotesPanel value={notes} onChange={onNotesChange} defaultOpen />
 
         <footer className="research__footer">
           <p className="research__hint">{t.research.hint}</p>

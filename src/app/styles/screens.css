@@ -199,7 +199,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: var(--space-8);
+  gap: var(--space-6);
   max-width: 60rem;
 }
 
@@ -417,4 +417,10 @@
   .stage-timer__track {
     width: 2.5rem;
   }
+}
+
+/* Notas na apresentação: largura de leitura, recolhidas por padrão. */
+.presentation__notes {
+  width: 100%;
+  max-width: 34rem;
 }

@@ -65,6 +65,8 @@ export function App({
   const [drawnIds, setDrawnIds] = useState<ReadonlySet<string>>(() => new Set());
   const [noEligibleTopics, setNoEligibleTopics] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
+  // Notas da partida atual: só em memória, apagadas ao iniciar outra partida ou sair dela.
+  const [notes, setNotes] = useState('');
   // Na primeira tela o foco fica onde o navegador colocou; nas seguintes vai ao título.
   const [hasNavigated, setHasNavigated] = useState(false);
   // Último instante lido do relógio, só para exibição; as transições usam o deadline.
@@ -91,6 +93,7 @@ export function App({
 
   function goTo(next: Screen) {
     setHasNavigated(true);
+    if (next.name !== 'match') setNotes('');
     setScreen(next);
   }
 
@@ -136,6 +139,7 @@ export function App({
       return;
     }
     setDrawnIds(result.drawnIds);
+    setNotes('');
     const startedAt = clock();
     setNow(startedAt);
     goTo({ name: 'match', state: startResearch(result.match, startedAt) });
@@ -181,6 +185,8 @@ export function App({
           countdown={screen.state.countdown}
           now={now}
           view={view}
+          notes={notes}
+          onNotesChange={setNotes}
           onEnd={() => dispatchMatch({ type: 'end-research' })}
         />
       )}
@@ -196,6 +202,8 @@ export function App({
           view={view}
           countdown={screen.state.countdown}
           now={now}
+          notes={notes}
+          onNotesChange={setNotes}
           onEnd={() => dispatchMatch({ type: 'end-presentation' })}
         />
       )}

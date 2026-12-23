@@ -77,6 +77,17 @@ export const PT_BR = {
     documentTitle: (clock: string) => `${clock} · Pesquisa · Liceu`,
   },
 
+  notes: {
+    title: 'Notas',
+    label: 'Suas notas para a apresentação',
+    placeholder: 'Anote ideias, palavras-chave e a ordem do que vai contar…',
+    ephemeral: 'As notas somem ao fim da partida e não são salvas.',
+    characters: (count: number) => (count === 1 ? '1 caractere' : `${count} caracteres`),
+    copy: 'Copiar notas',
+    copied: 'Notas copiadas.',
+    copyFailed: 'Não foi possível copiar. Selecione o texto e copie manualmente.',
+  },
+
   researchDone: {
     title: 'Pesquisa concluída!',
     message: 'Agora é hora de organizar suas ideias e preparar sua apresentação.',

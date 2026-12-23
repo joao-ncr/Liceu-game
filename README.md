@@ -160,6 +160,7 @@ Existe:
 - Workflow de deploy no GitHub Pages (build verificado + publicação de `dist/`), validado localmente servindo o build em `/Liceu-game/`.
 - Interface em português e inglês ([ADR 0002](docs/adr/0002-internacionalizacao.md)): textos por idioma em `src/app/i18n/`, seletor acessível no cabeçalho, atributo `lang` do documento atualizado, preferência salva (`localStorage`, só o idioma) e fallback para português. Trocar o idioma durante a partida não afeta tema nem cronômetro.
 - Aviso de saída: durante pesquisa e apresentação, o navegador pede confirmação antes de fechar ou recarregar (`beforeunload`; mensagem padrão do navegador, pouco confiável em iOS/Safari móvel). Inativo nas demais telas.
+- Bloco de notas efêmero: aberto na pesquisa e recolhido na apresentação, só em memória da partida (apagado ao iniciar outra partida ou sair dela), com limite de 2.000 caracteres e opção "Copiar notas".
 - Catálogo bilíngue: traduções por id em `src/content/data/translations/en.json`, validadas contra o catálogo, sem duplicar ids. Inglês cobre todas as categorias/subcategorias e os 100 temas (título, direcionamento e curiosidade). Em inglês, só temas traduzidos são elegíveis ao sorteio; isso corrigiu partidas que às vezes apareciam em português (tema sorteado sem tradução), com teste de regressão sobre o catálogo real.
 
 Site publicado no GitHub Pages a partir de `main`. Fora do escopo por decisão do PO: compartilhamento de resumo.

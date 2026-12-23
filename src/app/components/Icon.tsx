@@ -49,6 +49,14 @@ const STROKE_ICONS = {
     </>
   ),
   close: <path d="m6.5 6.5 11 11m0-11-11 11" />,
+  pen: <path d="M5 19.5 6 15 15.5 5.5l3 3L9 18zM13.5 7.5l3 3" />,
+  board: (
+    <>
+      <rect x="3.5" y="4.5" width="17" height="11" rx="1.5" />
+      <path d="M12 15.5V20m-4 0h8" />
+    </>
+  ),
+  share: <path d="M12 4v11M8 8l4-4 4 4M5.5 12.5v7h13v-7" />,
 } satisfies Record<string, ReactNode>;
 
 /** Marcas preenchidas (GitHub e LinkedIn), usadas apenas nos links para os perfis. */
