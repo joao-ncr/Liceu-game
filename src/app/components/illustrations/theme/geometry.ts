@@ -222,3 +222,30 @@ export function inputsAt(step: number): { a: Bit; b: Bit } {
   const index = ((step % 4) + 4) % 4;
   return { a: (index >> 1) as Bit, b: (index & 1) as Bit };
 }
+
+// ---------- Cortes e Dinastias: linhagem numa árvore genealógica ----------
+
+/** Caminho de um membro até o tronco da família, seguindo o mapa filho → pai (sem ciclos). */
+export function lineage(parents: Readonly<Record<string, string | null>>, id: string): string[] {
+  const path: string[] = [];
+  let current: string | null | undefined = id;
+  while (current != null && current in parents && !path.includes(current)) {
+    path.push(current);
+    current = parents[current];
+  }
+  return path;
+}
+
+/** Ponto mais próximo de `target` (o primeiro em caso de empate); `null` se a lista for vazia. */
+export function nearestPoint<T extends Point>(points: readonly T[], target: Point): T | null {
+  let best: T | null = null;
+  let bestDistance = Infinity;
+  for (const point of points) {
+    const distance = Math.hypot(point.x - target.x, point.y - target.y);
+    if (distance < bestDistance) {
+      best = point;
+      bestDistance = distance;
+    }
+  }
+  return best;
+}

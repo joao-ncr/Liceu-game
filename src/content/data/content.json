@@ -55,6 +55,10 @@
         {
           "id": "historia",
           "name": "História"
+        },
+        {
+          "id": "cortes-e-dinastias",
+          "name": "Cortes e Dinastias"
         }
       ]
     },
@@ -1906,6 +1910,136 @@
       },
       "categoryId": "tecnologia",
       "subcategoryId": "engenharia-da-computacao",
+      "difficulty": "hard"
+    },
+    {
+      "id": "COR-001",
+      "title": "Rainha Vitória, a “avó da Europa”",
+      "guidance": "Investigue como os casamentos dos filhos e netos da rainha Vitória espalharam sua família por várias casas reais europeias e como a hemofilia acompanhou essa rede de parentesco.",
+      "curiosity": "A rainha Vitória e muitos de seus descendentes carregavam a chamada “doença real”. Em 2009, a análise do DNA de restos da família Romanov mostrou que se tratava de hemofilia B, causada por uma alteração no gene do fator IX. A doença afetou o czarevich Alexei, filho da imperatriz Alexandra, neta de Vitória.",
+      "source": {
+        "label": "Scientific American — Queen Victoria’s curse: new DNA evidence solves medical and murder mysteries (2009)",
+        "url": "https://www.scientificamerican.com/blog/observations/queen-victorias-curse-new-dna-evidence-solves-medical-and-murder-mysteries/"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "cortes-e-dinastias",
+      "difficulty": "easy"
+    },
+    {
+      "id": "COR-002",
+      "title": "Napoleão era mesmo baixo?",
+      "guidance": "Investigue a altura real de Napoleão, como diferenças entre sistemas de medida e a propaganda britânica criaram a imagem de um imperador baixinho e o que é o chamado “complexo de Napoleão”.",
+      "curiosity": "Mais de um contemporâneo disse que Napoleão media cerca de cinco pés e seis polegadas, perto de 1,68 m, e a autópsia confirmou. Parte da confusão parece vir da diferença entre as polegadas francesas e as inglesas. O caricaturista britânico James Gillray ajudou a fixar a imagem do “pequeno Boney”.",
+      "source": {
+        "label": "National Geographic — Napoleão era mesmo baixo? A história da discriminação contra homens baixos (2023)",
+        "url": "https://www.nationalgeographic.com/history/article/napoleon-complex-height-discrimination-men-history"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "cortes-e-dinastias",
+      "difficulty": "easy"
+    },
+    {
+      "id": "COR-003",
+      "title": "O queixo dos Habsburgo",
+      "guidance": "Investigue por que a dinastia Habsburgo casava tanto entre parentes, que traços físicos e problemas de saúde isso pode ter causado e o que estudos genéticos recentes concluíram.",
+      "curiosity": "Em 2019, dez cirurgiões bucomaxilofaciais analisaram 66 retratos de 15 membros da dinastia Habsburgo. O estudo encontrou forte relação entre o grau de consanguinidade e o prognatismo mandibular, o famoso “queixo dos Habsburgo”. O traço era mais acentuado em Filipe IV, e Carlos II da Espanha esteve entre os mais afetados.",
+      "source": {
+        "label": "Taylor & Francis, via EurekAlert! — Vilas et al. (2019), o “queixo dos Habsburgo” e a consanguinidade",
+        "url": "https://www.eurekalert.org/news-releases/565834"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "cortes-e-dinastias",
+      "difficulty": "medium"
+    },
+    {
+      "id": "COR-004",
+      "title": "A fuga da corte portuguesa para o Brasil",
+      "guidance": "Investigue por que a família real portuguesa trocou Lisboa pelo Rio de Janeiro em 1807 e 1808, o que mudou na colônia com a chegada da corte e como isso influenciou a independência.",
+      "curiosity": "A Biblioteca Nacional nasceu com as coleções de livros e documentos trazidas pelo príncipe regente D. João na fuga da corte para o Brasil, em 1808. Parte delas vinha da biblioteca organizada por D. José I depois dos grandes incêndios de Lisboa, em 1755. Hoje, com cerca de 10 milhões de itens, é considerada pela UNESCO a maior da América Latina.",
+      "source": {
+        "label": "Agência Senado — Senado celebra os 214 anos da Biblioteca Nacional (2024)",
+        "url": "https://www12.senado.leg.br/noticias/materias/2024/10/31/senado-homenageia-os-214-anos-da-biblioteca-nacional"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "cortes-e-dinastias",
+      "difficulty": "medium"
+    },
+    {
+      "id": "COR-005",
+      "title": "O caso do colar da rainha",
+      "guidance": "Investigue o golpe que envolveu um colar de diamantes, um cardeal e uma impostora e por que um caso em que Maria Antonieta foi vítima acabou destruindo sua reputação às vésperas da Revolução Francesa.",
+      "curiosity": "Em 11 de agosto de 1784, nos jardins de Versalhes, o cardeal de Rohan encontrou uma mulher que se fazia passar por Maria Antonieta. O golpe envolvia um colar de quase 650 diamantes. Em 1786, o Parlamento de Paris declarou o cardeal inocente, mas a reputação da rainha ficou manchada e nunca se recuperou de verdade.",
+      "source": {
+        "label": "Château de Versailles — o caso do colar da rainha",
+        "url": "https://en.chateauversailles.fr/node/2473"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "cortes-e-dinastias",
+      "difficulty": "hard"
+    },
+    {
+      "id": "COR-006",
+      "title": "Henrique VIII e suas seis esposas",
+      "guidance": "Investigue os seis casamentos de Henrique VIII, por que a busca por um herdeiro homem o levou a romper com o papa e o que isso mudou na religião inglesa.",
+      "curiosity": "Sem conseguir que o papa aceitasse anular seu casamento com Catarina de Aragão, Henrique VIII rompeu com Roma. O Ato de Supremacia, de 1534, reconheceu o rei como “o único chefe supremo da Igreja da Inglaterra”. Uma questão conjugal ajudou, assim, a mudar a religião de um país inteiro.",
+      "source": {
+        "label": "The Royal Household — Henry VIII",
+        "url": "https://www.royal.uk/henry-viii"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "cortes-e-dinastias",
+      "difficulty": "easy"
+    },
+    {
+      "id": "COR-007",
+      "title": "Versalhes e a etiqueta de Luís XIV",
+      "guidance": "Investigue como Luís XIV transformou o dia a dia do rei em cerimônia pública em Versalhes, quem tinha acesso a cada momento e como a etiqueta servia para controlar a nobreza.",
+      "curiosity": "Em Versalhes, às 8h30, o primeiro camareiro acordava Luís XIV com a frase “Senhor, é hora de levantar”. O despertar do rei virava uma cerimônia, assistida por cerca de cem espectadores, todos homens. À noite, às 23h30, a cerimônia de deitar era exatamente o inverso da de levantar.",
+      "source": {
+        "label": "Château de Versailles — um dia na vida de Luís XIV",
+        "url": "https://en.chateauversailles.fr/discover/history/key-dates/day-life-louis-xiv"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "cortes-e-dinastias",
+      "difficulty": "easy"
+    },
+    {
+      "id": "COR-008",
+      "title": "As “aldeias Potemkin”",
+      "guidance": "Investigue a história de que Grigori Potemkin teria montado aldeias de fachada para impressionar Catarina, a Grande, na Crimeia, quem a espalhou e o que os historiadores dizem sobre ela.",
+      "curiosity": "A história das fachadas montadas por Potemkin durante a viagem de Catarina, a Grande, à Crimeia, em 1787, foi divulgada por Georg von Helbig, que nem estava presente. Historiadores modernos concordam que os relatos são exagerados; para o especialista Aleksandr Panchenko, o mito das “aldeias Potemkin” é exatamente isso: um mito.",
+      "source": {
+        "label": "Potemkin village — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Potemkin_village"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "cortes-e-dinastias",
+      "difficulty": "medium"
+    },
+    {
+      "id": "COR-009",
+      "title": "Primos em guerra",
+      "guidance": "Investigue como Jorge V do Reino Unido, Guilherme II da Alemanha e Nicolau II da Rússia, ligados por parentesco à rainha Vitória, acabaram em lados e destinos diferentes na Primeira Guerra Mundial.",
+      "curiosity": "Jorge V era primo de primeiro grau tanto do czar Nicolau II quanto do kaiser Guilherme II. Em 1917, o governo britânico ofereceu asilo político ao czar deposto e à família, mas cartas do secretário do rei, Lord Stamfordham, sugerem que foi o próprio Jorge V quem se opôs, temendo que a revolução chegasse às Ilhas Britânicas.",
+      "source": {
+        "label": "George V — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/George_V"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "cortes-e-dinastias",
+      "difficulty": "medium"
+    },
+    {
+      "id": "COR-010",
+      "title": "Anastásia Romanova",
+      "guidance": "Investigue a execução da família Romanov em 1918, as mulheres que afirmaram ser a grã-duquesa Anastásia sobrevivente e como a genética resolveu o mistério.",
+      "curiosity": "Por décadas, circularam histórias de que Anastásia teria escapado da execução da família, em 1918. Em 2009, testes de DNA identificaram os restos encontrados em 2007 como os dois filhos Romanov que faltavam: Alexei e uma das irmãs. Sem uma referência genética de cada irmã, não foi possível dizer se era Maria ou Anastásia.",
+      "source": {
+        "label": "PLOS ONE — Coble et al. (2009), Mystery Solved: The Identification of the Two Missing Romanov Children Using DNA Analysis",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0004838"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "cortes-e-dinastias",
       "difficulty": "hard"
     }
   ]

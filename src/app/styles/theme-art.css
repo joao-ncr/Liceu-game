@@ -97,6 +97,12 @@
 .ta-lamp--on { fill: var(--color-ochre); }
 .ta-wire--on { stroke: var(--color-ochre-deep); stroke-width: 2.2; }
 
+/* Cortes e Dinastias: a linhagem destacada na árvore genealógica. */
+.ta-kin { fill: var(--color-paper-raised); }
+.ta-kin--on { fill: var(--color-moss); }
+.ta-kin-link--on { stroke: var(--color-ochre-deep); stroke-width: 2.2; }
+
+.ta-kin,
 .ta-lamp,
 .ta-neuron,
 .ta-liquid,

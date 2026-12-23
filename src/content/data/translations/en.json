@@ -17,6 +17,7 @@
     "engenharia-da-computacao": "Computer Engineering",
     "filosofia": "Philosophy",
     "historia": "History",
+    "cortes-e-dinastias": "Courts and Dynasties",
     "cinema": "Film",
     "arquitetura": "Architecture",
     "economia": "Economics",
@@ -722,6 +723,56 @@
       "title": "Stuxnet",
       "guidance": "Investigate how malicious code managed to sabotage physical equipment, why it is considered a milestone of cyberwarfare, and what security and diplomatic dilemmas it raised.",
       "curiosity": "Discovered in 2010, Stuxnet was a 500-kilobyte worm that infected at least 14 industrial sites in Iran, including a uranium-enrichment plant. It targeted the Siemens software that controlled centrifuges and made them tear themselves apart without the operators noticing. It is regarded as the first cyberweapon to destroy industrial infrastructure."
+    },
+    "COR-001": {
+      "title": "Queen Victoria, the “grandmother of Europe”",
+      "guidance": "Investigate how the marriages of Queen Victoria's children and grandchildren spread her family across several European royal houses, and how hemophilia followed this web of kinship.",
+      "curiosity": "Queen Victoria and many of her descendants carried the so-called “royal disease”. In 2009, DNA analysis of remains of the Romanov family showed that it was hemophilia B, caused by a change in the factor IX gene. The disease affected Tsarevich Alexei, son of Empress Alexandra, Victoria's granddaughter."
+    },
+    "COR-002": {
+      "title": "Was Napoleon really short?",
+      "guidance": "Investigate Napoleon's real height, how differences between measuring systems and British propaganda created the image of a tiny emperor, and what the so-called “Napoleon complex” is.",
+      "curiosity": "More than one contemporary said Napoleon was about five feet six inches tall, close to 1.68 m, and his autopsy confirmed it. Part of the confusion seems to stem from the difference between French and English inches. The British caricaturist James Gillray helped fix the image of “little Boney”."
+    },
+    "COR-003": {
+      "title": "The Habsburg jaw",
+      "guidance": "Investigate why the Habsburg dynasty married so often among relatives, what physical traits and health problems this may have caused, and what recent genetic studies have concluded.",
+      "curiosity": "In 2019, ten maxillofacial surgeons analyzed 66 portraits of 15 members of the Habsburg dynasty. The study found a strong relationship between the degree of inbreeding and mandibular prognathism, the famous “Habsburg jaw”. The trait was most pronounced in Philip IV, and Charles II of Spain was among the most affected."
+    },
+    "COR-004": {
+      "title": "The Portuguese court flees to Brazil",
+      "guidance": "Investigate why the Portuguese royal family exchanged Lisbon for Rio de Janeiro in 1807 and 1808, what changed in the colony with the arrival of the court, and how this influenced independence.",
+      "curiosity": "Brazil's National Library was born from the collections of books and documents brought by Prince Regent João when the court fled to Brazil in 1808. Part of them came from the library organized by King José I after the great Lisbon fires of 1755. Today, with about 10 million items, UNESCO considers it the largest library in Latin America."
+    },
+    "COR-005": {
+      "title": "The affair of the queen's necklace",
+      "guidance": "Investigate the swindle involving a diamond necklace, a cardinal and an impostor, and why a case in which Marie Antoinette was a victim ended up destroying her reputation on the eve of the French Revolution.",
+      "curiosity": "On 11 August 1784, in the gardens of Versailles, Cardinal de Rohan met a woman posing as Marie Antoinette. The swindle involved a necklace of nearly 650 diamonds. In 1786, the Parlement of Paris declared the cardinal innocent, but the queen's reputation was tarnished and never quite recovered."
+    },
+    "COR-006": {
+      "title": "Henry VIII and his six wives",
+      "guidance": "Investigate the six marriages of Henry VIII, why the search for a male heir led him to break with the Pope, and what this changed in English religion.",
+      "curiosity": "Unable to get the Pope to agree to annul his marriage to Catherine of Aragon, Henry VIII broke with Rome. The Act of Supremacy of 1534 recognized the king as “the only supreme head of the Church of England”. A marital matter thus helped change the religion of an entire country."
+    },
+    "COR-007": {
+      "title": "Versailles and the etiquette of Louis XIV",
+      "guidance": "Investigate how Louis XIV turned the king's daily life into a public ceremony at Versailles, who had access to each moment, and how etiquette served to control the nobility.",
+      "curiosity": "At Versailles, at 8:30 am, the First Valet de Chambre woke Louis XIV with the words “Sire, it's time to get up”. The king's rising became a ceremony, watched by about a hundred spectators, all of them men. At night, at 11:30 pm, the going-to-bed ceremony was the exact reverse of the getting-up one."
+    },
+    "COR-008": {
+      "title": "The “Potemkin villages”",
+      "guidance": "Investigate the story that Grigory Potemkin built fake villages to impress Catherine the Great in Crimea, who spread it, and what historians say about it.",
+      "curiosity": "The story of the façades set up by Potemkin during Catherine the Great's 1787 journey to Crimea was spread by Georg von Helbig, who was not even there. Modern historians agree that the accounts are exaggerated; for the specialist Aleksandr Panchenko, the myth of the “Potemkin villages” is exactly that: a myth."
+    },
+    "COR-009": {
+      "title": "Cousins at war",
+      "guidance": "Investigate how George V of the United Kingdom, Wilhelm II of Germany and Nicholas II of Russia, all related to Queen Victoria, ended up on different sides and with different fates in the First World War.",
+      "curiosity": "George V was a first cousin of both Tsar Nicholas II and Kaiser Wilhelm II. In 1917, the British government offered political asylum to the deposed tsar and his family, but letters from the king's secretary, Lord Stamfordham, suggest that it was George V himself who opposed it, fearing that revolution might come to the British Isles."
+    },
+    "COR-010": {
+      "title": "Anastasia Romanov",
+      "guidance": "Investigate the execution of the Romanov family in 1918, the women who claimed to be the surviving Grand Duchess Anastasia, and how genetics solved the mystery.",
+      "curiosity": "For decades, stories circulated that Anastasia had escaped the execution of her family in 1918. In 2009, DNA tests identified the remains found in 2007 as the two missing Romanov children: Alexei and one of his sisters. Without a genetic reference for each sister, it was not possible to say whether she was Maria or Anastasia."
     }
   }
 }

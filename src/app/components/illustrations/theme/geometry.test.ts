@@ -7,7 +7,9 @@ import {
   indicatorState,
   inputsAt,
   largestRemainder,
+  lineage,
   marketEquilibrium,
+  nearestPoint,
   phAt,
   shadowX,
   trussMembers,
@@ -179,5 +181,30 @@ describe('meio-somador (Engenharia da Computação)', () => {
       { a: 0, b: 0 },
       { a: 1, b: 1 },
     ]);
+  });
+});
+
+describe('linhagem na árvore genealógica (Cortes e Dinastias)', () => {
+  const PARENTS = { root: null, a: 'root', b: 'root', a1: 'a', a2: 'a', b1: 'b' };
+
+  it('sobe do membro até o tronco', () => {
+    expect(lineage(PARENTS, 'a2')).toEqual(['a2', 'a', 'root']);
+    expect(lineage(PARENTS, 'b')).toEqual(['b', 'root']);
+    expect(lineage(PARENTS, 'root')).toEqual(['root']);
+  });
+
+  it('ignora membro desconhecido e não entra em laço com dados malformados', () => {
+    expect(lineage(PARENTS, 'z')).toEqual([]);
+    expect(lineage({ x: 'y', y: 'x' }, 'x')).toEqual(['x', 'y']);
+  });
+
+  it('encontra o ponto mais próximo do ponteiro', () => {
+    const points = [
+      { x: 0, y: 0, id: 'a' },
+      { x: 10, y: 0, id: 'b' },
+    ];
+    expect(nearestPoint(points, { x: 8, y: 3 })?.id).toBe('b');
+    expect(nearestPoint(points, { x: 5, y: 0 })?.id).toBe('a');
+    expect(nearestPoint([], { x: 0, y: 0 })).toBeNull();
   });
 });

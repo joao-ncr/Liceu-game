@@ -7,6 +7,7 @@ import { ChemistryArt } from './ChemistryArt';
 import { CinemaArt } from './CinemaArt';
 import { ComputerEngineeringArt } from './ComputerEngineeringArt';
 import { ComputingArt } from './ComputingArt';
+import { CourtsArt } from './CourtsArt';
 import { EconomicsArt } from './EconomicsArt';
 import { EngineeringArt } from './EngineeringArt';
 import { HistoryArt } from './HistoryArt';
@@ -30,6 +31,7 @@ const ART_BY_SUBCATEGORY: Readonly<Record<string, ComponentType<ArtProps>>> = {
   'engenharia-da-computacao': ComputerEngineeringArt,
   filosofia: PhilosophyArt,
   historia: HistoryArt,
+  'cortes-e-dinastias': CourtsArt,
   cinema: CinemaArt,
   arquitetura: ArchitectureArt,
   economia: EconomicsArt,

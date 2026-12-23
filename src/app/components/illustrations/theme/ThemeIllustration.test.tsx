@@ -148,6 +148,17 @@ describe('ThemeIllustration', () => {
     expect(state()).toEqual(['0', '0', '0', '0']);
   });
 
+  it('Cortes e Dinastias: o ponteiro acende a linhagem do descendente até o tronco', () => {
+    const { container, svg } = renderArt('cortes-e-dinastias', 'live');
+    const kin = () =>
+      [...container.querySelectorAll('[data-kin="true"]')].map((node) => node.getAttribute('data-member')).sort();
+    expect(kin()).toEqual(['c2', 'g4', 'root']);
+    fireEvent.pointerMove(svg, { clientX: 60, clientY: 190 });
+    expect(kin()).toEqual(['c0', 'g0', 'root']);
+    fireEvent.pointerMove(svg, { clientX: 160, clientY: 128 });
+    expect(kin()).toEqual(['c1', 'root']);
+  });
+
   it('todas renderizam nos três modos sem erro', () => {
     for (const id of subcategories) {
       for (const mode of ['intro', 'still', 'live'] as const) {
