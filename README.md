@@ -170,6 +170,4 @@ Site publicado no GitHub Pages a partir de `main`. Fora do escopo por decisão d
 
 Os 100 temas originais (curiosidades, fontes e traduções para o inglês) foram revisados e aprovados pelo Product Owner em dezembro de 2026.
 
-Ampliação aprovada pelo Product Owner em dezembro de 2026: Química, Biologia, Inteligência Artificial, Engenharia da Computação, Cortes e Dinastias, Brasil e Moda (70 temas novos, com fontes lidas e conferidas; 18 citam a Wikipédia, quando a fonte institucional não pôde ser lida).
-
-Pendência com o Product Owner: revisão humana das traduções para o inglês dos temas da ampliação (CLAUDE.md §9).
+Ampliação aprovada pelo Product Owner em dezembro de 2026: Química, Biologia, Inteligência Artificial, Engenharia da Computação, Cortes e Dinastias, Brasil e Moda (70 temas novos, com fontes lidas e conferidas; 18 citam a Wikipédia, quando a fonte institucional não pôde ser lida). As traduções para o inglês desses temas também foram revisadas pelo Product Owner.

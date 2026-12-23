@@ -156,7 +156,7 @@ O português é o idioma de origem. Cada outro idioma tem um arquivo em `src/con
 
 Os 100 temas originais (curiosidades, fontes e traduções para o inglês) foram revisados e aprovados pelo mantenedor em dezembro de 2026.
 
-A ampliação de dezembro de 2026 (Química, Biologia, Inteligência Artificial, Engenharia da Computação, Cortes e Dinastias, Brasil e Moda; 70 temas) foi aprovada pelo mantenedor; 18 desses temas citam a Wikipédia. As traduções para o inglês da ampliação ainda aguardam revisão humana.
+A ampliação de dezembro de 2026 (Química, Biologia, Inteligência Artificial, Engenharia da Computação, Cortes e Dinastias, Brasil e Moda; 70 temas) foi aprovada pelo mantenedor; 18 desses temas citam a Wikipédia. As traduções para o inglês da ampliação também foram revisadas pelo mantenedor.
 
 - Entre os 100 temas originais, 55 citam fontes primárias ou institucionais e 45 citam a Wikipédia, todas aprovadas. Trocar uma fonte por outra mais especializada é uma melhoria bem-vinda: leia a nova fonte e confirme que ela sustenta cada detalhe do texto.
 - **Hipótese de Riemann (MAT-005):** a curiosidade segue o status do Clay Mathematics Institute. Só mude a redação quando esse status mudar ou houver aceitação ampla da comunidade especializada. Verificar zeros por computador não equivale a uma demonstração.
