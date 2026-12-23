@@ -121,6 +121,23 @@ export const EN: Messages = {
     continue: 'Continue',
   },
 
+  challenge: {
+    title: 'You have been challenged!',
+    message: 'Someone has challenged you to research and present this topic on Liceu:',
+    durations: (research: string, presentation: string) => `${research} of research and ${presentation} of presentation`,
+    accept: 'Accept challenge',
+    decline: 'Draw a topic instead',
+  },
+
+  share: {
+    button: 'Challenge someone',
+    title: 'A Liceu challenge',
+    text: (topic: string, duration: string) => `I researched “${topic}” in ${duration} on Liceu. Up for the challenge?`,
+    copied: 'Challenge link copied. Just paste it into the conversation.',
+    shared: 'Challenge shared.',
+    manual: 'Copy the challenge link:',
+  },
+
   final: {
     title: 'Congratulations!',
     message: 'You have completed your Liceu game.',

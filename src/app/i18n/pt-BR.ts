@@ -125,6 +125,23 @@ export const PT_BR = {
     continue: 'Continuar',
   },
 
+  challenge: {
+    title: 'Você recebeu um desafio!',
+    message: 'Alguém desafiou você a pesquisar e apresentar este tema no Liceu:',
+    durations: (research: string, presentation: string) => `${research} de pesquisa e ${presentation} de apresentação`,
+    accept: 'Aceitar desafio',
+    decline: 'Prefiro sortear um tema',
+  },
+
+  share: {
+    button: 'Desafiar alguém',
+    title: 'Desafio no Liceu',
+    text: (topic: string, duration: string) => `Pesquisei sobre “${topic}” em ${duration} no Liceu. Topa o desafio?`,
+    copied: 'Link do desafio copiado. É só colar na conversa.',
+    shared: 'Desafio compartilhado.',
+    manual: 'Copie o link do desafio:',
+  },
+
   final: {
     title: 'Parabéns!',
     message: 'Você concluiu sua partida no Liceu.',

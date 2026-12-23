@@ -511,3 +511,60 @@
 .audience .stage-timer__clock {
   font-size: var(--text-xl);
 }
+
+/* ---------- Convite de desafio ---------- */
+.challenge__topic {
+  max-width: 40rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.challenge__meta {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.challenge__art .theme-art {
+  width: min(18rem, 70vw);
+}
+
+/* ---------- Compartilhar desafio (tela final) ---------- */
+.share-challenge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.share-challenge__status {
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.share-challenge__status:empty {
+  display: none;
+}
+
+.share-challenge__manual {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(100%, 26rem);
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.share-challenge__link {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper-raised);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-sm);
+}

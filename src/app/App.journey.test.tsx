@@ -196,15 +196,17 @@ describe('Encerramento', () => {
     click('Continuar');
   }
 
-  it('a tela final parabeniza e oferece somente jogar novamente e voltar ao início', () => {
+  it('a tela final parabeniza e oferece jogar novamente, voltar ao início e desafiar alguém', () => {
     reachFinal();
     expect(heading('Parabéns!')).toHaveFocus();
     expect(screen.getByText('Você concluiu sua partida no Liceu.')).toBeInTheDocument();
     expect(screen.getByText('Continuar aprendendo é sempre uma boa ideia.')).toBeInTheDocument();
-    // Ações da tela (D3): só as duas aprovadas. O cabeçalho traz apenas o seletor de idioma, global.
+    // Ações da tela: as duas aprovadas (D3) e o convite de desafio (aprovado depois pelo PO).
+    // O cabeçalho traz apenas o seletor de idioma, global.
     expect(within(screen.getByRole('main')).getAllByRole('button').map((button) => button.textContent)).toEqual([
       'Jogar novamente',
       'Voltar ao início',
+      'Desafiar alguém',
     ]);
     expect(within(screen.getByRole('banner')).getAllByRole('button').map((button) => button.textContent)).toEqual([
       'PTPortuguês (Brasil)',

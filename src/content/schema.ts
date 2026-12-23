@@ -13,7 +13,7 @@ const slugSchema = z
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'id deve estar em kebab-case minúsculo (ex.: "artes-e-cultura")');
 
 /** IDs editoriais aprovados pelo PO (prefixo da subcategoria + número). */
-const topicIdSchema = z
+export const topicIdSchema = z
   .string()
   .regex(/^[A-Z]{3}-\d{3}$/, 'id de tema deve seguir o padrão "AAA-000" (ex.: "MAT-001")');
 

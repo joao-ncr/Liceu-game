@@ -3,8 +3,9 @@ import { CATALOG, TRANSLATIONS } from '../content/catalog';
 import type { Locale } from '../content/locale';
 import { createCatalogView, type Translations } from '../content/localize';
 import type { Content, Topic } from '../content/schema';
-import { prepareMatch } from '../core/match';
+import { prepareChallengeMatch, prepareMatch, type PreparedMatch } from '../core/match';
 import { isTimed, matchReducer, startResearch, type MatchAction, type MatchState } from '../core/match-phase';
+import { readChallengeTopic, withoutChallenge, CHALLENGE_PARAM } from './challenge';
 import { RulesDialog } from './components/RulesDialog';
 import { useLeaveGuard } from './hooks/use-leave-guard';
 import { useTicker } from './hooks/use-ticker';
@@ -15,6 +16,7 @@ import {
   writeLocalePreference,
   type PreferenceStorage,
 } from './i18n/preference';
+import { ChallengeScreen } from './screens/ChallengeScreen';
 import { CuriosityScreen } from './screens/CuriosityScreen';
 import { FinalScreen } from './screens/FinalScreen';
 import { HomeScreen } from './screens/HomeScreen';
@@ -27,6 +29,7 @@ import { EMPTY_SELECTION, toTopicFilter, type MatchSelection } from './selection
 
 type Screen =
   | { readonly name: 'home' }
+  | { readonly name: 'challenge'; readonly topic: Topic }
   | { readonly name: 'setup' }
   | { readonly name: 'match'; readonly state: MatchState<Topic> };
 
@@ -43,6 +46,8 @@ interface AppProps {
    * Padrão: `localStorage` do navegador, quando disponível.
    */
   readonly storage?: PreferenceStorage | null;
+  /** Query string da página (desafio por link); padrão: a do navegador. */
+  readonly initialSearch?: string;
 }
 
 const systemClock = () => Date.now();
@@ -57,10 +62,17 @@ export function App({
   random,
   clock = systemClock,
   storage,
+  initialSearch,
 }: AppProps) {
   const [preferenceStorage] = useState(() => (storage === undefined ? getBrowserStorage() : storage));
   const [locale, setLocaleState] = useState<Locale>(() => readLocalePreference(preferenceStorage));
-  const [screen, setScreen] = useState<Screen>({ name: 'home' });
+  // Um link de desafio válido abre o convite; qualquer outro valor cai na home normal.
+  const [screen, setScreen] = useState<Screen>(() => {
+    const search = initialSearch ?? (typeof window === 'undefined' ? '' : window.location.search);
+    const available = createCatalogView(catalog, translations, locale).isAvailable;
+    const topic = readChallengeTopic(search, catalog.topics, available);
+    return topic ? { name: 'challenge', topic } : { name: 'home' };
+  });
   const [selection, setSelection] = useState<MatchSelection>(EMPTY_SELECTION);
   const [drawnIds, setDrawnIds] = useState<ReadonlySet<string>>(() => new Set());
   const [noEligibleTopics, setNoEligibleTopics] = useState(false);
@@ -90,6 +102,12 @@ export function App({
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
+
+  // O convite é lido uma vez; tirá-lo do endereço evita reabri-lo ao recarregar a página.
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has(CHALLENGE_PARAM)) return;
+    window.history.replaceState(window.history.state, '', withoutChallenge(window.location.href));
+  }, []);
 
   function goTo(next: Screen) {
     setHasNavigated(true);
@@ -139,10 +157,22 @@ export function App({
       return;
     }
     setDrawnIds(result.drawnIds);
+    beginResearch(result.match);
+  }
+
+  /** Desafio aceito: sem sorteio; o tema entra no histórico e a dificuldade fica pré-escolhida. */
+  function acceptChallenge(topic: Topic) {
+    const challenge = prepareChallengeMatch(topic, drawnIds);
+    setDrawnIds(challenge.drawnIds);
+    setSelection({ ...EMPTY_SELECTION, difficulty: topic.difficulty });
+    beginResearch(challenge.match);
+  }
+
+  function beginResearch(match: PreparedMatch<Topic>) {
     setNotes('');
     const startedAt = clock();
     setNow(startedAt);
-    goTo({ name: 'match', state: startResearch(result.match, startedAt) });
+    goTo({ name: 'match', state: startResearch(match, startedAt) });
   }
 
   /** Inicia a apresentação; o cronômetro parte do instante do clique (D2). */
@@ -165,6 +195,16 @@ export function App({
     <I18nContext value={i18n}>
       {screen.name === 'home' && (
         <HomeScreen onStart={() => goTo({ name: 'setup' })} onOpenRules={openRules} focusHeading={hasNavigated} />
+      )}
+      {screen.name === 'challenge' && (
+        <ChallengeScreen
+          topic={screen.topic}
+          view={view}
+          onAccept={() => acceptChallenge(screen.topic)}
+          onDecline={() => goTo({ name: 'setup' })}
+          onOpenRules={openRules}
+          focusHeading={hasNavigated}
+        />
       )}
       {screen.name === 'setup' && (
         <SetupScreen
@@ -218,7 +258,13 @@ export function App({
         />
       )}
       {screen.name === 'match' && screen.state.phase === 'finished' && (
-        <FinalScreen onPlayAgain={playAgain} onHome={goHome} />
+        <FinalScreen
+          topic={screen.state.match.topic}
+          view={view}
+          researchSeconds={screen.state.match.researchSeconds}
+          onPlayAgain={playAgain}
+          onHome={goHome}
+        />
       )}
       {rulesOpen && <RulesDialog onClose={() => setRulesOpen(false)} />}
     </I18nContext>

@@ -11,7 +11,7 @@ Jogo web individual de aprendizado espontâneo: o jogador escolhe uma dificuldad
 ## 2. Regras de produto APROVADAS (não alterar sem autorização do PO)
 
 1. Partida em 3 etapas: (1) escolha da dificuldade, (2) sorteio de assunto da dificuldade escolhida, (3) pesquisa cronometrada seguida de apresentação cronometrada.
-2. Dificuldade escolhida pelo jogador; **somente o assunto é sorteado**.
+2. Dificuldade escolhida pelo jogador; **somente o assunto é sorteado**. Única exceção (aprovada pelo PO): o desafio recebido por link (regra 15), em que o jogador aceita o tema escolhido por quem desafiou; aí não há sorteio e valem as durações da dificuldade editorial do tema.
 3. Durações (fonte única: `src/core/difficulty.ts`):
 
    | Dificuldade | Pesquisa | Apresentação |
@@ -23,7 +23,7 @@ Jogo web individual de aprendizado espontâneo: o jogador escolhe uma dificuldad
 4. Complexidade do assunto compatível com a dificuldade, atribuída editorialmente como atributo fixo do tema (nunca inferida por IA ou calculada). Fácil: conceito acessível, explicável com exemplos. Médio: conectar conceitos, mecanismos ou comparar perspectivas. Difícil: questão específica, implicações ou controvérsias, sem exigir conhecimento especializado inacessível.
 5. Categorias, subcategorias e temas são definidos pelo PO (catálogo editorial aprovado em `src/content/data/content.json`: 5 categorias × 2 subcategorias, 100 temas; cada subcategoria com 4 fáceis, 4 médios e 2 difíceis; cada tema com curiosidade e fonte). **Nunca inventar, reescrever ou acrescentar temas sem autorização.** Deve ser possível cadastrar/editar/ampliar conteúdo sem alterar a lógica central.
 6. Cronômetros: contagem regressiva com barra de progresso discreta; sem pausa e sem som; avanço manual discreto ("Encerrar pesquisa"/"Encerrar apresentação") e transição automática ao zerar; alerta apenas visual no último minuto (cor ocre escuro + um único anúncio acessível); sem deriva por atrasos/re-renders da UI; continua correto ao alternar abas. Ao fim da pesquisa há uma tela de transição: o cronômetro da apresentação só começa quando o jogador clica em "Continuar" (decisões D1, D2 e D4 do PO).
-7. Encerramento: tela de conclusão da apresentação com "Concluir"; depois, a tela "Você sabia?" com o nome do tema da partida, uma curiosidade curta e verificável sobre ele (atributo fixo do tema, nunca sorteada à parte), a fonte quando houver (link externo) e "Continuar"; por fim, a tela final com ilustração e **somente** "Jogar novamente" e "Voltar ao início" (decisão D3). A curiosidade não é quiz, não tem cronômetro nem pontuação. Compartilhamento de resumo fica fora do escopo até nova especificação do PO.
+7. Encerramento: tela de conclusão da apresentação com "Concluir"; depois, a tela "Você sabia?" com o nome do tema da partida, uma curiosidade curta e verificável sobre ele (atributo fixo do tema, nunca sorteada à parte), a fonte quando houver (link externo) e "Continuar"; por fim, a tela final com ilustração, as ações "Jogar novamente" e "Voltar ao início" (decisão D3) e, discreto abaixo delas, "Desafiar alguém" (regra 15). A curiosidade não é quiz, não tem cronômetro nem pontuação. Compartilhamento de resumo ou resultado continua fora do escopo até nova especificação do PO.
 8. Sem pontuação, ranking ou avaliação da apresentação.
 9. MVP sem contas, autenticação, banco de dados ou histórico persistente. Cada partida é independente.
 10. Filtragem e sorteio (`src/core/topic-draw.ts`): dificuldade sempre obrigatória; nenhuma categoria marcada = todas; categoria principal inclui suas subcategorias; subcategoria restringe; seleções combinam por união, sem duplicar temas; sorteio só entre elegíveis, sem repetir na sessão até esgotá-los (depois, novo ciclo); sem elegíveis, resultado explícito `no-eligible-topics` (nunca tema fora do filtro).
@@ -31,10 +31,11 @@ Jogo web individual de aprendizado espontâneo: o jogador escolhe uma dificuldad
 12. Aviso de saída (aprovado pelo PO): durante pesquisa e apresentação, fechar ou recarregar a página pede confirmação do navegador (`beforeunload`, mensagem genérica do navegador); inativo em todas as outras telas. Sem persistência da partida; não interfere nos cronômetros.
 13. Bloco de notas efêmero (aprovado pelo PO): campo de notas aberto na pesquisa e recolhido (mas disponível e editável) na apresentação; o texto vive só em memória durante a partida e é apagado ao iniciar outra partida ou sair dela; nunca é gravado no navegador; limite de 2.000 caracteres; botão opcional "Copiar notas" (área de transferência, quando disponível). Não interfere nos cronômetros.
 14. Modo plateia (aprovado pelo PO): opcional, acionado por botão na pesquisa e na apresentação (a tela normal continua sendo a padrão); visão limpa com tema em destaque (na pesquisa também o direcionamento) e o mesmo cronômetro discreto, sem notas nem botão de encerrar; sai com botão, Esc ou ao sair da tela cheia. Tela cheia e tela sempre acesa (Wake Lock) são melhor esforço e falham em silêncio. Não altera prazo, alerta do último minuto nem transição automática.
+15. Desafio por link (aprovado pelo PO): na tela final, "Desafiar alguém" envia o tema da partida (Web Share no toque; cópia para a área de transferência no computador; link visível para cópia manual se nada funcionar). O link leva **somente** o id do tema (`?desafio=AAA-000`): sem dificuldade escolhida, nome, resultado ou dado pessoal, e sem servidor. Ao abrir, o id é validado (schema do catálogo, existência e disponibilidade no idioma atual); válido, mostra o convite com tema, classificação e durações (sem o direcionamento) e as opções "Aceitar desafio" (pesquisa começa com esse tema, que entra no histórico da sessão; dificuldade fica pré-escolhida para a próxima partida) e "Prefiro sortear um tema"; inválido, abre a home normal sem erro. O parâmetro é retirado do endereço após a leitura.
 
 ## 3. Restrições de escopo (NÃO implementar sem aprovação explícita do PO)
 
-Compartilhamento, banco de dados, autenticação, usuários, histórico, pontuação, rankings, backend, analytics, serviços pagos, qualquer funcionalidade não listada na seção 2. Se uma tarefa exigir decisão de produto ausente, **pergunte ao PO** em vez de assumir; registre a pendência no README (seção "Estado atual").
+Compartilhamento além do desafio por link (regra 15), banco de dados, autenticação, usuários, histórico, pontuação, rankings, backend, analytics, serviços pagos, qualquer funcionalidade não listada na seção 2. Se uma tarefa exigir decisão de produto ausente, **pergunte ao PO** em vez de assumir; registre a pendência no README (seção "Estado atual").
 
 ## 4. Stack e justificativa
 
@@ -127,7 +128,7 @@ Testes ficam ao lado do código (`x.ts` ↔ `x.test.ts`). Criar subpastas apenas
 ## 10. Segurança
 
 - App estático sem backend: sem segredos. **Nunca** commitar `.env`, chaves ou tokens; não usar `VITE_*` para dados sensíveis (vão ao bundle).
-- Sem `dangerouslySetInnerHTML`, `eval` ou injeção de HTML a partir de dados; renderizar texto via React. Se o compartilhamento exigir URL/Web Share, validar e codificar toda entrada.
+- Sem `dangerouslySetInnerHTML`, `eval` ou injeção de HTML a partir de dados; renderizar texto via React. O desafio por link (`src/app/challenge.ts`) valida o parâmetro com o schema de id do catálogo antes de usá-lo; qualquer novo parâmetro de URL segue a mesma regra.
 - Validar toda entrada externa (conteúdo, parâmetros de URL, se existirem) com Zod antes de usar.
 - Não coletar dados pessoais nem adicionar analytics/terceiros sem aprovação (LGPD). Sem cookies; o único armazenamento persistente é a preferência de idioma (regra 11), nunca dados da partida ou pessoais.
 - Rodar `npm audit` ao adicionar/atualizar dependências e tratar achados relevantes.
@@ -141,7 +142,7 @@ Testes ficam ao lado do código (`x.ts` ↔ `x.test.ts`). Criar subpastas apenas
 ## 12. Documentação
 
 - Manter `README.md` e este arquivo **sincronizados com o código** no mesmo commit da mudança. Não documentar como pronto o que não existe.
-- Decisões arquiteturais relevantes: registrar em `docs/adr/NNNN-titulo.md` (contexto, decisão, alternativas, consequências). Existentes: `0001` cronômetro por prazo final e máquina de fases pura; `0002` internacionalização.
+- Decisões arquiteturais relevantes: registrar em `docs/adr/NNNN-titulo.md` (contexto, decisão, alternativas, consequências). Existentes: `0001` cronômetro por prazo final e máquina de fases pura; `0002` internacionalização; `0003` desafio por link.
 - Ao concluir uma funcionalidade: atualizar "Estado atual" do README e remover pendências resolvidas.
 - Comentários explicam o "porquê", não o "o quê".
 - Contribuição externa: `CONTRIBUTING.md` (prioridades: conteúdo primeiro; motor do jogo só com justificativa técnica e revisão), `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1, pt-BR), `docs/conteudo.md` e modelos em `.github/`. Ao mudar schema, validação, IDs ou scripts, atualizar esses guias no mesmo commit. Licença: pendente de decisão do PO (não criar `LICENSE` sem aprovação).

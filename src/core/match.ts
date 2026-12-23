@@ -39,3 +39,19 @@ export function prepareMatch<T extends DrawableTopic>(
     drawnIds: result.drawnIds,
   };
 }
+
+/**
+ * Partida de um desafio recebido: o tema foi escolhido por quem desafiou e o jogador
+ * aceitou (não há sorteio). Durações vêm da dificuldade editorial do próprio tema, e o
+ * tema entra no histórico da sessão para não ser sorteado de novo logo em seguida.
+ */
+export function prepareChallengeMatch<T extends DrawableTopic>(
+  topic: T,
+  drawnIds: ReadonlySet<string>,
+): { readonly match: PreparedMatch<T>; readonly drawnIds: ReadonlySet<string> } {
+  const { researchSeconds, presentationSeconds } = DIFFICULTY_CONFIG[topic.difficulty];
+  return {
+    match: { difficulty: topic.difficulty, topic, researchSeconds, presentationSeconds },
+    drawnIds: new Set([...drawnIds, topic.id]),
+  };
+}

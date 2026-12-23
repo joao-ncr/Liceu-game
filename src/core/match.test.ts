@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { prepareMatch } from './match';
+import { prepareChallengeMatch, prepareMatch } from './match';
 import type { DrawableTopic } from './topic-draw';
 
 // Fixtures de teste: NÃO são o catálogo real.
@@ -36,5 +36,23 @@ describe('prepareMatch', () => {
   it('sinaliza ausência de temas elegíveis em vez de sortear fora do filtro', () => {
     const filter = { difficulty: 'medium', ...none } as const;
     expect(prepareMatch(topics, filter, new Set(), () => 0)).toEqual({ status: 'no-eligible-topics' });
+  });
+});
+
+describe('prepareChallengeMatch', () => {
+  it('usa o tema do desafio com as durações da dificuldade dele, sem sortear', () => {
+    const hard = topics[2];
+    if (!hard) throw new Error('fixture');
+    const { match } = prepareChallengeMatch(hard, new Set());
+    expect(match).toEqual({ difficulty: 'hard', topic: hard, researchSeconds: 10 * 60, presentationSeconds: 4 * 60 });
+  });
+
+  it('registra o tema no histórico da sessão sem alterar o histórico recebido', () => {
+    const first = topics[0];
+    if (!first) throw new Error('fixture');
+    const previous = new Set(['AAA-002']);
+    const { drawnIds } = prepareChallengeMatch(first, previous);
+    expect([...drawnIds].sort()).toEqual(['AAA-001', 'AAA-002']);
+    expect([...previous]).toEqual(['AAA-002']);
   });
 });

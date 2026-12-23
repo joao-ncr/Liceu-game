@@ -11,7 +11,7 @@ Divertir, estimular a curiosidade e incentivar o aprendizado sobre assuntos vari
 Cada partida tem três etapas:
 
 1. **Escolha da dificuldade** (feita pelo jogador).
-2. **Sorteio de um assunto** compatível com a dificuldade (apenas o assunto é aleatório).
+2. **Sorteio de um assunto** compatível com a dificuldade (apenas o assunto é aleatório; quem abre um link de desafio pode aceitar o tema recebido em vez de sortear).
 3. **Pesquisa cronometrada**, seguida de **apresentação cronometrada**.
 
 | Dificuldade | Pesquisa | Apresentação |
@@ -29,7 +29,7 @@ Não há pontuação, ranking nem avaliação da apresentação. Cada partida é
 - Seleção de dificuldade e, opcionalmente, de categorias/subcategorias; sorteio de tema com direcionamento investigativo.
 - Aviso do navegador ao tentar fechar ou recarregar a página durante a pesquisa ou a apresentação.
 - Cronômetros de pesquisa e apresentação sem pausa, com encerramento antecipado, transição automática ao fim do tempo, alerta visual no último minuto e contagem imune a atrasos da interface e à troca de abas.
-- Tela "Você sabia?" após a apresentação, com uma curiosidade verificável sobre o tema da partida e sua fonte; depois, encerramento com "Jogar novamente" e "Voltar ao início". *A especificar pelo PO:* compartilhamento de resumo.
+- Tela "Você sabia?" após a apresentação, com uma curiosidade verificável sobre o tema da partida e sua fonte; depois, encerramento com "Jogar novamente", "Voltar ao início" e "Desafiar alguém".
 - Categorias e assuntos extensíveis por dados, sem alterar a lógica do jogo.
 - Interface com identidade própria e responsiva (desktop e mobile).
 - Interface e catálogo em português e inglês, com seletor de idioma em todas as telas e preferência lembrada no navegador. Os 100 temas estão traduzidos; em inglês, tema sem tradução nunca é sorteado.
@@ -162,9 +162,10 @@ Existe:
 - Aviso de saída: durante pesquisa e apresentação, o navegador pede confirmação antes de fechar ou recarregar (`beforeunload`; mensagem padrão do navegador, pouco confiável em iOS/Safari móvel). Inativo nas demais telas.
 - Bloco de notas efêmero: aberto na pesquisa e recolhido na apresentação, só em memória da partida (apagado ao iniciar outra partida ou sair dela), com limite de 2.000 caracteres e opção "Copiar notas".
 - Modo plateia opcional na pesquisa e na apresentação: tema em destaque e cronômetro discreto, tela cheia e tela acesa quando o navegador permite; sai com botão ou Esc, sem afetar o cronômetro.
+- Desafio por link: "Desafiar alguém" na tela final envia só o id do tema (`?desafio=MAT-003`), pelo menu nativo no celular ou copiando no computador; quem abre vê o convite e pode aceitar (sem sorteio) ou sortear outro tema. Parâmetro validado contra o catálogo ([ADR 0003](docs/adr/0003-desafio-por-link.md)).
 - Catálogo bilíngue: traduções por id em `src/content/data/translations/en.json`, validadas contra o catálogo, sem duplicar ids. Inglês cobre todas as categorias/subcategorias e os 100 temas (título, direcionamento e curiosidade). Em inglês, só temas traduzidos são elegíveis ao sorteio; isso corrigiu partidas que às vezes apareciam em português (tema sorteado sem tradução), com teste de regressão sobre o catálogo real.
 
-Site publicado no GitHub Pages a partir de `main`. Fora do escopo por decisão do PO: compartilhamento de resumo.
+Site publicado no GitHub Pages a partir de `main`. Fora do escopo por decisão do PO: compartilhamento de resumo ou resultado (só o desafio por link é compartilhável).
 
 Catálogo editorial (100 temas, curiosidades, fontes e traduções para o inglês) revisado e aprovado pelo Product Owner em dezembro de 2026.
 
