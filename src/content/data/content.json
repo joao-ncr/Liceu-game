@@ -73,6 +73,10 @@
         {
           "id": "arquitetura",
           "name": "Arquitetura"
+        },
+        {
+          "id": "moda",
+          "name": "Moda"
         }
       ]
     },
@@ -2040,6 +2044,136 @@
       },
       "categoryId": "humanidades",
       "subcategoryId": "cortes-e-dinastias",
+      "difficulty": "hard"
+    },
+    {
+      "id": "MOD-001",
+      "title": "Por que os homens usavam salto alto?",
+      "guidance": "Investigue a origem do salto alto ligada à montaria, como ele virou símbolo de status para homens da nobreza europeia e por que depois passou a ser associado à moda feminina.",
+      "curiosity": "Segundo Elizabeth Semmelhack, diretora e curadora do Museu Bata de Calçados, em Toronto, a história dos saltos remonta à Pérsia do século X. Ali, arqueiros da cavalaria usavam calçados com salto para manter os pés firmes nos estribos. O salto nasceu, portanto, como equipamento militar, e não como enfeite.",
+      "source": {
+        "label": "Tufts Now (Tufts University) — entrevista com Elizabeth Semmelhack, do Museu Bata de Calçados (2021)",
+        "url": "https://now.tufts.edu/2021/09/27/museum-director-focuses-solely-shoes"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "moda",
+      "difficulty": "easy"
+    },
+    {
+      "id": "MOD-002",
+      "title": "A origem do jeans",
+      "guidance": "Investigue como uma calça de trabalho reforçada com rebites virou peça universal e qual é o papel do tecido de algodão denim e do corante índigo nessa história.",
+      "curiosity": "Em 20 de maio de 1873, o alfaiate Jacob Davis recebeu a patente nº 139.121 por colocar rebites de metal nas bordas dos bolsos de calças de trabalho. Davis era parceiro do comerciante Levi Strauss, e no ano seguinte os dois foram à Justiça contra concorrentes que copiavam a ideia.",
+      "source": {
+        "label": "National Archives dos EUA, blog Prologue — Forever in Blue Jeans… and in Court (2010)",
+        "url": "https://prologue.blogs.archives.gov/2010/05/20/forever-in-blue-jeansand-in-court/"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "moda",
+      "difficulty": "easy"
+    },
+    {
+      "id": "MOD-003",
+      "title": "Leis suntuárias",
+      "guidance": "Investigue as leis que definiam quem podia usar quais tecidos, cores e adornos de acordo com a posição social, por que elas existiam e por que eram tão difíceis de fazer cumprir.",
+      "curiosity": "Na Inglaterra de Shakespeare, quem usasse roupas consideradas acima de sua posição social podia ser multado ou preso, segundo as leis suntuárias. Havia regras até sobre o material das meias de criados e aprendizes. Na prática, porém, a fiscalização era irregular, para dizer o mínimo, e as leis eram frequentemente ignoradas.",
+      "source": {
+        "label": "Folger Shakespeare Library — leis suntuárias e as regras de vestir na Inglaterra de Shakespeare (2017)",
+        "url": "https://www.folger.edu/blogs/shakespeare-and-beyond/2017/09/08/sumptuary-laws-rules-dressing-shakespeare-england/"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "moda",
+      "difficulty": "medium"
+    },
+    {
+      "id": "MOD-004",
+      "title": "Espartilho: opressão ou mito?",
+      "guidance": "Investigue o papel do espartilho na moda dos séculos XVIII e XIX, os danos reais e imaginados atribuídos a ele e como historiadores da moda reavaliaram essa peça.",
+      "curiosity": "Não há registro de mulheres que tenham retirado costelas cirurgicamente para caber num espartilho. Segundo a historiadora da moda Valerie Steele, do museu do Fashion Institute of Technology, a famosa cintura de 40 centímetros também é exagero: a maioria dos espartilhos não tinha menos de 50 a 60 centímetros e reduzia a cintura em cerca de 10 centímetros.",
+      "source": {
+        "label": "Collectors Weekly — Everything You Know About Corsets Is False (2012)",
+        "url": "https://www.collectorsweekly.com/articles/everything-you-know-about-corsets-is-false/"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "moda",
+      "difficulty": "medium"
+    },
+    {
+      "id": "MOD-005",
+      "title": "Fast fashion e o Rana Plaza",
+      "guidance": "Investigue como funciona a cadeia global da moda rápida, o que aconteceu no desabamento do Rana Plaza, em Bangladesh, e que mudanças, e limites, vieram depois nas condições de trabalho.",
+      "curiosity": "Em 23 de abril de 2013, grandes rachaduras foram encontradas no edifício Rana Plaza, em Savar, Bangladesh, que abrigava fábricas de roupas. Mesmo assim, os gerentes pediram que os trabalhadores voltassem ao serviço. No dia seguinte, o prédio desabou, e o número confirmado de mortos chegou a 1.134.",
+      "source": {
+        "label": "Rana Plaza collapse — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Rana_Plaza_collapse"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "moda",
+      "difficulty": "hard"
+    },
+    {
+      "id": "MOD-006",
+      "title": "O pretinho básico de Chanel",
+      "guidance": "Investigue como o vestido preto simples de Coco Chanel mudou a relação da moda com a cor preta e virou peça versátil na moda feminina do século XX.",
+      "curiosity": "Em 1926, a Vogue publicou a imagem de um vestido preto curto e simples de Coco Chanel e o apelidou de “o Ford da Chanel”. A comparação era com o Modelo T, o carro popular de Henry Ford: como ele, o pretinho básico era simples e acessível.",
+      "source": {
+        "label": "Little black dress — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Little_black_dress"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "moda",
+      "difficulty": "easy"
+    },
+    {
+      "id": "MOD-007",
+      "title": "A invenção do biquíni",
+      "guidance": "Investigue a disputa entre estilistas franceses pelo maiô de duas peças em 1946, a escolha do nome e a reação escandalizada que o biquíni provocou.",
+      "curiosity": "Em 5 de julho de 1946, Louis Réard lançou seu maiô de duas peças e contratou a modelo de nu Micheline Bernardini para apresentá-lo. O nome veio do atol de Bikini, onde os Estados Unidos faziam testes atômicos. Seu concorrente, Jacques Heim, havia chamado o próprio modelo de “Atome”.",
+      "source": {
+        "label": "The National WWII Museum — Fashion on the Ration: The Evolution of the Bikini (2021)",
+        "url": "https://www.nationalww2museum.org/war/articles/evolution-of-the-bikini-1946"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "moda",
+      "difficulty": "easy"
+    },
+    {
+      "id": "MOD-008",
+      "title": "O verde de Scheele",
+      "guidance": "Investigue como um pigmento verde à base de arsênico se popularizou em vestidos, papéis de parede e outros objetos do século XIX e quanto tempo levou para seus perigos serem reconhecidos.",
+      "curiosity": "Na Grã-Bretanha do século XIX, havia arsênico em papel de parede, cerveja, doces, brinquedos pintados e roupas, inclusive em pigmentos como o verde de Scheele, um arsenito de cobre. Ninguém suspeitava que vestidos ou paredes verdes pudessem adoecer e até matar, até que um médico deu o alarme em 1857.",
+      "source": {
+        "label": "Science History Institute, revista Distillations — An Everyday Poison (2011)",
+        "url": "https://www.sciencehistory.org/stories/magazine/an-everyday-poison/"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "moda",
+      "difficulty": "medium"
+    },
+    {
+      "id": "MOD-009",
+      "title": "Zuzu Angel",
+      "guidance": "Investigue como a estilista Zuzu Angel transformou suas coleções em denúncia contra a ditadura militar brasileira depois do desaparecimento do filho, Stuart Angel, e o que sua trajetória revela sobre moda e política.",
+      "curiosity": "Em 1971, Zuzu Angel apresentou em Nova York uma coleção transformada em manifesto contra a ditadura, depois do desaparecimento do filho, Stuart Angel. O desfile foi adiado por alguns dias, possivelmente para dar tempo de modificar boa parte das peças. Em 1976, ela morreu num acidente de carro cuja versão oficial foi contestada.",
+      "source": {
+        "label": "Revista Discente Ofícios de Clio (UFPel) — Medeiros (2020), Manifesto de Tecido: a moda de Zuzu Angel e a ditadura civil-militar",
+        "url": "https://periodicos.ufpel.edu.br/index.php/CLIO/article/view/19033"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "moda",
+      "difficulty": "medium"
+    },
+    {
+      "id": "MOD-010",
+      "title": "A teoria do gotejamento na moda",
+      "guidance": "Investigue a ideia de que as modas nascem nas classes altas e descem para as demais, como Georg Simmel a formulou e por que hoje também se fala em tendências que sobem das ruas ou se espalham entre grupos.",
+      "curiosity": "Num ensaio de 1904, o sociólogo Georg Simmel escreveu que as modas das camadas superiores da sociedade nunca são idênticas às das inferiores e que, na verdade, são abandonadas pelas primeiras assim que as segundas se preparam para adotá-las. Para ele, a moda une e diferencia ao mesmo tempo.",
+      "source": {
+        "label": "Georg Simmel, “Fashion” — American Journal of Sociology (1957, reedição do ensaio de 1904)",
+        "url": "https://www.gwern.net/doc/sociology/1957-simmel.pdf"
+      },
+      "categoryId": "artes-e-cultura",
+      "subcategoryId": "moda",
       "difficulty": "hard"
     }
   ]

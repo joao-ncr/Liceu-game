@@ -249,3 +249,48 @@ export function nearestPoint<T extends Point>(points: readonly T[], target: Poin
   }
   return best;
 }
+
+// ---------- Moda: silhuetas de épocas ----------
+
+export interface Silhouette {
+  /** Meia largura da cintura e altura em que ela fica. */
+  readonly waist: number;
+  readonly waistY: number;
+  /** Meia largura da barra e altura do comprimento da saia. */
+  readonly hem: number;
+  readonly hemY: number;
+}
+
+/**
+ * Quatro silhuetas estilizadas, em ordem: saia-balão com crinolina (década de 1860),
+ * cintura baixa e saia reta (1920), cintura marcada e saia rodada (1950) e minissaia (1960).
+ */
+export const SILHOUETTES: readonly Silhouette[] = [
+  { waist: 13, waistY: 112, hem: 78, hemY: 206 },
+  { waist: 24, waistY: 134, hem: 30, hemY: 182 },
+  { waist: 15, waistY: 112, hem: 62, hemY: 194 },
+  { waist: 22, waistY: 116, hem: 38, hemY: 160 },
+];
+
+const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
+
+/** Silhueta numa posição contínua de 0 (primeira época) a 1 (última), interpolando entre vizinhas. */
+export function silhouetteAt(t: number): Silhouette {
+  const position = clamp(t, 0, 1) * (SILHOUETTES.length - 1);
+  const index = Math.min(Math.floor(position), SILHOUETTES.length - 2);
+  const from = SILHOUETTES[index];
+  const to = SILHOUETTES[index + 1];
+  if (!from || !to) throw new Error('SILHOUETTES precisa de ao menos duas épocas');
+  const local = position - index;
+  return {
+    waist: lerp(from.waist, to.waist, local),
+    waistY: lerp(from.waistY, to.waistY, local),
+    hem: lerp(from.hem, to.hem, local),
+    hemY: lerp(from.hemY, to.hemY, local),
+  };
+}
+
+/** Época mais próxima de uma posição contínua (índice em SILHOUETTES). */
+export function eraAt(t: number): number {
+  return Math.round(clamp(t, 0, 1) * (SILHOUETTES.length - 1));
+}

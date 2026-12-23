@@ -20,6 +20,7 @@
     "cortes-e-dinastias": "Courts and Dynasties",
     "cinema": "Film",
     "arquitetura": "Architecture",
+    "moda": "Fashion",
     "economia": "Economics",
     "politica": "Politics"
   },
@@ -773,6 +774,56 @@
       "title": "Anastasia Romanov",
       "guidance": "Investigate the execution of the Romanov family in 1918, the women who claimed to be the surviving Grand Duchess Anastasia, and how genetics solved the mystery.",
       "curiosity": "For decades, stories circulated that Anastasia had escaped the execution of her family in 1918. In 2009, DNA tests identified the remains found in 2007 as the two missing Romanov children: Alexei and one of his sisters. Without a genetic reference for each sister, it was not possible to say whether she was Maria or Anastasia."
+    },
+    "MOD-001": {
+      "title": "Why did men wear high heels?",
+      "guidance": "Investigate the origin of high heels in horse riding, how they became a status symbol for men of the European nobility, and why they later became associated with women's fashion.",
+      "curiosity": "According to Elizabeth Semmelhack, director and curator of the Bata Shoe Museum in Toronto, the history of heels goes back to tenth-century Persia. There, cavalry archers wore heeled shoes to keep their feet firmly in the stirrups. The heel was therefore born as military equipment, not as an ornament."
+    },
+    "MOD-002": {
+      "title": "The origin of jeans",
+      "guidance": "Investigate how a pair of work trousers reinforced with rivets became a universal garment, and the role of cotton denim and indigo dye in this story.",
+      "curiosity": "On 20 May 1873, the tailor Jacob Davis received patent No. 139,121 for placing metal rivets at the edges of the pockets of work trousers. Davis was a partner of the merchant Levi Strauss, and the following year the two went to court against competitors who were copying the idea."
+    },
+    "MOD-003": {
+      "title": "Sumptuary laws",
+      "guidance": "Investigate the laws that defined who could wear which fabrics, colors and ornaments according to social rank, why they existed, and why they were so hard to enforce.",
+      "curiosity": "In Shakespeare's England, anyone wearing clothes judged to be above their station could be fined or imprisoned under the sumptuary laws. There were even rules about the material of servants' and apprentices' stockings. In practice, however, enforcement was spotty at best, and the laws were often ignored."
+    },
+    "MOD-004": {
+      "title": "The corset: oppression or myth?",
+      "guidance": "Investigate the role of the corset in eighteenth- and nineteenth-century fashion, the real and imagined harms attributed to it, and how fashion historians have reassessed it.",
+      "curiosity": "There is no record of women having ribs surgically removed to fit into a corset. According to the fashion historian Valerie Steele, of the museum at the Fashion Institute of Technology, the famous 16-inch waist is also an exaggeration: most corsets were no smaller than the 20s in inches and reduced the waist by about four inches."
+    },
+    "MOD-005": {
+      "title": "Fast fashion and Rana Plaza",
+      "guidance": "Investigate how the global fast fashion supply chain works, what happened in the collapse of Rana Plaza in Bangladesh, and what changes, and limits, followed in working conditions.",
+      "curiosity": "On 23 April 2013, large cracks were found in the Rana Plaza building in Savar, Bangladesh, which housed garment factories. Even so, managers asked the workers to go back to work. The next day the building collapsed, and the confirmed death toll reached 1,134."
+    },
+    "MOD-006": {
+      "title": "Chanel's little black dress",
+      "guidance": "Investigate how Coco Chanel's simple black dress changed fashion's relationship with the color black and became a versatile piece of twentieth-century women's fashion.",
+      "curiosity": "In 1926, Vogue published an image of a short, simple black dress by Coco Chanel and nicknamed it “Chanel's Ford”. The comparison was with the Model T, Henry Ford's popular car: like it, the little black dress was simple and accessible."
+    },
+    "MOD-007": {
+      "title": "The invention of the bikini",
+      "guidance": "Investigate the 1946 rivalry between French designers over the two-piece swimsuit, the choice of name, and the scandalized reaction the bikini provoked.",
+      "curiosity": "On 5 July 1946, Louis Réard launched his two-piece swimsuit and hired the nude model Micheline Bernardini to present it. The name came from Bikini Atoll, where the United States was carrying out atomic tests. His competitor, Jacques Heim, had named his own design the “Atome”."
+    },
+    "MOD-008": {
+      "title": "Scheele's green",
+      "guidance": "Investigate how an arsenic-based green pigment became popular in dresses, wallpaper and other nineteenth-century objects, and how long it took for its dangers to be recognized.",
+      "curiosity": "In nineteenth-century Britain, arsenic was in wallpaper, beer, sweets, painted toys and clothing, including in pigments such as Scheele's green, a copper arsenite. No one suspected that green dresses or green walls might sicken and even kill, until a doctor sounded the alarm in 1857."
+    },
+    "MOD-009": {
+      "title": "Zuzu Angel",
+      "guidance": "Investigate how the designer Zuzu Angel turned her collections into a denunciation of Brazil's military dictatorship after the disappearance of her son, Stuart Angel, and what her story reveals about fashion and politics.",
+      "curiosity": "In 1971, Zuzu Angel presented in New York a collection turned into a manifesto against the dictatorship, after the disappearance of her son, Stuart Angel. The show was postponed for a few days, possibly to allow time to change much of the collection. In 1976, she died in a car accident whose official account was disputed."
+    },
+    "MOD-010": {
+      "title": "The trickle-down theory of fashion",
+      "guidance": "Investigate the idea that fashions are born in the upper classes and trickle down to the others, how Georg Simmel formulated it, and why people now also speak of trends that rise from the street or spread across groups.",
+      "curiosity": "In a 1904 essay, the sociologist Georg Simmel wrote that the fashions of the upper stratum of society are never identical with those of the lower, and that they are in fact abandoned by the former as soon as the latter prepare to adopt them. For him, fashion unites and differentiates at the same time."
     }
   }
 }

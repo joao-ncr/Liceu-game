@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  eraAt,
   forwardPass,
   halfAdder,
   helix,
@@ -12,6 +13,8 @@ import {
   nearestPoint,
   phAt,
   shadowX,
+  silhouetteAt,
+  SILHOUETTES,
   trussMembers,
   type TrussLayout,
 } from './geometry';
@@ -206,5 +209,32 @@ describe('linhagem na árvore genealógica (Cortes e Dinastias)', () => {
     expect(nearestPoint(points, { x: 8, y: 3 })?.id).toBe('b');
     expect(nearestPoint(points, { x: 5, y: 0 })?.id).toBe('a');
     expect(nearestPoint([], { x: 0, y: 0 })).toBeNull();
+  });
+});
+
+describe('silhuetas de épocas (Moda)', () => {
+  it('nas extremidades e nos pontos de cada época, reproduz a silhueta da época', () => {
+    expect(silhouetteAt(0)).toEqual(SILHOUETTES[0]);
+    expect(silhouetteAt(1 / 3)).toEqual(SILHOUETTES[1]);
+    expect(silhouetteAt(1)).toEqual(SILHOUETTES[3]);
+    expect(silhouetteAt(-1)).toEqual(SILHOUETTES[0]);
+    expect(silhouetteAt(2)).toEqual(SILHOUETTES[3]);
+  });
+
+  it('entre duas épocas, interpola continuamente', () => {
+    const middle = silhouetteAt(1 / 6);
+    expect(middle.hem).toBeCloseTo((78 + 30) / 2);
+    expect(middle.waistY).toBeCloseTo((112 + 134) / 2);
+  });
+
+  it('a crinolina é a saia mais larga e a minissaia, a mais curta', () => {
+    const widest = Math.max(...SILHOUETTES.map((s) => s.hem));
+    const shortest = Math.min(...SILHOUETTES.map((s) => s.hemY));
+    expect(SILHOUETTES[0]?.hem).toBe(widest);
+    expect(SILHOUETTES[3]?.hemY).toBe(shortest);
+  });
+
+  it('indica a época mais próxima', () => {
+    expect([0, 0.1, 0.2, 0.5, 0.8, 1].map(eraAt)).toEqual([0, 0, 1, 2, 2, 3]);
   });
 });

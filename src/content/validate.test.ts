@@ -17,7 +17,7 @@ const APPROVED_TAXONOMY = [
   ['Ciências', ['Matemática', 'Física', 'Química', 'Biologia']],
   ['Tecnologia', ['Computação', 'Engenharia', 'Inteligência Artificial', 'Engenharia da Computação']],
   ['Humanidades', ['Filosofia', 'História', 'Cortes e Dinastias']],
-  ['Artes e Cultura', ['Cinema', 'Arquitetura']],
+  ['Artes e Cultura', ['Cinema', 'Arquitetura', 'Moda']],
   ['Sociedade', ['Economia', 'Política']],
 ] as const;
 const TOPICS_PER_SUBCATEGORY = 10;

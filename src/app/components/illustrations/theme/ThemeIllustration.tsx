@@ -10,6 +10,7 @@ import { ComputingArt } from './ComputingArt';
 import { CourtsArt } from './CourtsArt';
 import { EconomicsArt } from './EconomicsArt';
 import { EngineeringArt } from './EngineeringArt';
+import { FashionArt } from './FashionArt';
 import { HistoryArt } from './HistoryArt';
 import { MathArt } from './MathArt';
 import { PhilosophyArt } from './PhilosophyArt';
@@ -34,6 +35,7 @@ const ART_BY_SUBCATEGORY: Readonly<Record<string, ComponentType<ArtProps>>> = {
   'cortes-e-dinastias': CourtsArt,
   cinema: CinemaArt,
   arquitetura: ArchitectureArt,
+  moda: FashionArt,
   economia: EconomicsArt,
   politica: PoliticsArt,
 };

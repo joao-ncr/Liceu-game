@@ -159,6 +159,18 @@ describe('ThemeIllustration', () => {
     expect(kin()).toEqual(['c1', 'root']);
   });
 
+  it('Moda: o ponteiro passa o manequim pelas silhuetas das épocas', () => {
+    const { container, svg } = renderArt('moda', 'live');
+    const dress = () => container.querySelector('[data-era]');
+    expect(dress()).toHaveAttribute('data-era', '0');
+    const crinoline = dress()?.getAttribute('d');
+    fireEvent.pointerMove(svg, { clientX: 300, clientY: 120 });
+    expect(dress()).toHaveAttribute('data-era', '3');
+    expect(dress()?.getAttribute('d')).not.toBe(crinoline);
+    fireEvent.pointerMove(svg, { clientX: 120, clientY: 120 });
+    expect(dress()).toHaveAttribute('data-era', '1');
+  });
+
   it('todas renderizam nos três modos sem erro', () => {
     for (const id of subcategories) {
       for (const mode of ['intro', 'still', 'live'] as const) {
