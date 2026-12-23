@@ -2,6 +2,7 @@ import type { CatalogView } from '../../content/localize';
 import type { Topic } from '../../content/schema';
 import { formatClock, remainingMs, type Countdown } from '../../core/countdown';
 import type { PreparedMatch } from '../../core/match';
+import { AudienceView } from '../components/AudienceView';
 import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/Button';
 import { NotesPanel } from '../components/NotesPanel';
@@ -9,6 +10,7 @@ import { StageTimer } from '../components/StageTimer';
 import { TopicHeading } from '../components/TopicHeading';
 import { useI18n } from '../i18n/i18n';
 import { useDocumentTitle } from '../hooks/use-document-title';
+import { useAudienceMode } from '../hooks/use-audience-mode';
 import { useHeadingFocus } from '../hooks/use-heading-focus';
 
 interface ResearchScreenProps {
@@ -28,6 +30,26 @@ export function ResearchScreen({ match, countdown, now, view, notes, onNotesChan
   const headingRef = useHeadingFocus<HTMLHeadingElement>(true);
   const { t } = useI18n();
   useDocumentTitle(t.research.documentTitle(formatClock(remainingMs(countdown, now))));
+  const { active: audienceActive, enter: enterAudience, exit: exitAudience, containerRef: audienceRef, toggleRef: audienceToggleRef } =
+    useAudienceMode<HTMLDivElement, HTMLButtonElement>();
+
+  if (audienceActive) {
+    return (
+      <div className="screen screen--audience">
+        <AudienceView
+          containerRef={audienceRef}
+          topic={match.topic}
+          view={view}
+          countdown={countdown}
+          now={now}
+          stageLabel={t.research.stage}
+          stageTitle={t.audience.researchTitle}
+          showGuidance
+          onExit={exitAudience}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="screen screen--research">
@@ -42,9 +64,14 @@ export function ResearchScreen({ match, countdown, now, view, notes, onNotesChan
 
         <footer className="research__footer">
           <p className="research__hint">{t.research.hint}</p>
-          <Button variant="quiet" onClick={onEnd}>
-            {t.research.end}
-          </Button>
+          <div className="stage-actions">
+            <Button variant="quiet" leadingIcon="board" ref={audienceToggleRef} onClick={enterAudience}>
+              {t.audience.enter}
+            </Button>
+            <Button variant="quiet" onClick={onEnd}>
+              {t.research.end}
+            </Button>
+          </div>
         </footer>
       </main>
     </div>

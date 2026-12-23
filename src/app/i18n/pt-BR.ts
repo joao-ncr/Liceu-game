@@ -88,6 +88,14 @@ export const PT_BR = {
     copyFailed: 'Não foi possível copiar. Selecione o texto e copie manualmente.',
   },
 
+  audience: {
+    enter: 'Modo plateia',
+    exit: 'Sair do modo plateia',
+    hint: 'Pressione Esc para sair. O cronômetro continua o mesmo.',
+    researchTitle: 'Pesquisa em andamento',
+    presentationTitle: 'Apresentação em andamento',
+  },
+
   researchDone: {
     title: 'Pesquisa concluída!',
     message: 'Agora é hora de organizar suas ideias e preparar sua apresentação.',

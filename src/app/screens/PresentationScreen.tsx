@@ -1,6 +1,7 @@
 import type { CatalogView } from '../../content/localize';
 import type { Topic } from '../../content/schema';
 import { formatClock, remainingMs, type Countdown } from '../../core/countdown';
+import { AudienceView } from '../components/AudienceView';
 import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/Button';
 import { Emblem } from '../components/Emblem';
@@ -8,6 +9,7 @@ import { NotesPanel } from '../components/NotesPanel';
 import { StageTimer } from '../components/StageTimer';
 import { useI18n } from '../i18n/i18n';
 import { useDocumentTitle } from '../hooks/use-document-title';
+import { useAudienceMode } from '../hooks/use-audience-mode';
 import { useHeadingFocus } from '../hooks/use-heading-focus';
 import { langIfDifferent } from '../i18n/lang';
 
@@ -29,6 +31,26 @@ export function PresentationScreen({ topic, view, countdown, now, notes, onNotes
   const localized = view.topic(topic);
   const { t } = useI18n();
   useDocumentTitle(t.presentation.documentTitle(formatClock(remainingMs(countdown, now))));
+  const { active: audienceActive, enter: enterAudience, exit: exitAudience, containerRef: audienceRef, toggleRef: audienceToggleRef } =
+    useAudienceMode<HTMLDivElement, HTMLButtonElement>();
+
+  if (audienceActive) {
+    return (
+      <div className="screen screen--audience">
+        <AudienceView
+          containerRef={audienceRef}
+          topic={topic}
+          view={view}
+          countdown={countdown}
+          now={now}
+          stageLabel={t.presentation.stage}
+          stageTitle={t.audience.presentationTitle}
+          showGuidance={false}
+          onExit={exitAudience}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="screen screen--presentation">
@@ -48,9 +70,14 @@ export function PresentationScreen({ topic, view, countdown, now, notes, onNotes
         <div className="presentation__notes">
           <NotesPanel value={notes} onChange={onNotesChange} defaultOpen={false} />
         </div>
-        <Button variant="quiet" onClick={onEnd} className="presentation__end">
-          {t.presentation.end}
-        </Button>
+        <div className="stage-actions presentation__end">
+          <Button variant="quiet" leadingIcon="board" ref={audienceToggleRef} onClick={enterAudience}>
+            {t.audience.enter}
+          </Button>
+          <Button variant="quiet" onClick={onEnd}>
+            {t.presentation.end}
+          </Button>
+        </div>
       </main>
     </div>
   );

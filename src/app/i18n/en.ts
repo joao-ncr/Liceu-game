@@ -84,6 +84,14 @@ export const EN: Messages = {
     copyFailed: 'Could not copy. Select the text and copy it manually.',
   },
 
+  audience: {
+    enter: 'Audience mode',
+    exit: 'Exit audience mode',
+    hint: 'Press Esc to exit. The timer keeps running as before.',
+    researchTitle: 'Research in progress',
+    presentationTitle: 'Presentation in progress',
+  },
+
   researchDone: {
     title: 'Research complete!',
     message: 'Now it is time to organize your ideas and prepare your presentation.',
