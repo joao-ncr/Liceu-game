@@ -6,6 +6,7 @@ import { AudienceView } from '../components/AudienceView';
 import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/Button';
 import { NotesPanel } from '../components/NotesPanel';
+import { hasThemeIllustration, ThemeIllustration } from '../components/illustrations/theme/ThemeIllustration';
 import { StageTimer } from '../components/StageTimer';
 import { TopicHeading } from '../components/TopicHeading';
 import { useI18n } from '../i18n/i18n';
@@ -45,6 +46,7 @@ export function ResearchScreen({ match, countdown, now, view, notes, onNotesChan
           stageLabel={t.research.stage}
           stageTitle={t.audience.researchTitle}
           showGuidance
+          art={hasThemeIllustration(match.topic.subcategoryId) ? <ThemeIllustration subcategoryId={match.topic.subcategoryId} mode="still" /> : undefined}
           onExit={exitAudience}
         />
       </div>
@@ -57,10 +59,14 @@ export function ResearchScreen({ match, countdown, now, view, notes, onNotesChan
         <StageTimer countdown={countdown} now={now} stageLabel={t.research.stage} />
       </BrandHeader>
 
-      <main className="research">
-        <TopicHeading topic={match.topic} view={view} headingRef={headingRef} />
-
-        <NotesPanel value={notes} onChange={onNotesChange} defaultOpen />
+      <main className={hasThemeIllustration(match.topic.subcategoryId) ? 'research research--with-art' : 'research'}>
+        <div className="research__content">
+          <TopicHeading topic={match.topic} view={view} headingRef={headingRef} />
+          <NotesPanel value={notes} onChange={onNotesChange} defaultOpen />
+        </div>
+        <div className="research__art">
+          <ThemeIllustration subcategoryId={match.topic.subcategoryId} mode="intro" />
+        </div>
 
         <footer className="research__footer">
           <p className="research__hint">{t.research.hint}</p>

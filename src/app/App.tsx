@@ -6,6 +6,7 @@ import type { Content, Topic } from '../content/schema';
 import { prepareChallengeMatch, prepareMatch, type PreparedMatch } from '../core/match';
 import { isTimed, matchReducer, startResearch, type MatchAction, type MatchState } from '../core/match-phase';
 import { readChallengeTopic, withoutChallenge, CHALLENGE_PARAM } from './challenge';
+import { hasThemeIllustration, ThemeIllustration } from './components/illustrations/theme/ThemeIllustration';
 import { RulesDialog } from './components/RulesDialog';
 import { useLeaveGuard } from './hooks/use-leave-guard';
 import { useTicker } from './hooks/use-ticker';
@@ -204,6 +205,11 @@ export function App({
           onDecline={() => goTo({ name: 'setup' })}
           onOpenRules={openRules}
           focusHeading={hasNavigated}
+          art={
+            hasThemeIllustration(screen.topic.subcategoryId) ? (
+              <ThemeIllustration subcategoryId={screen.topic.subcategoryId} mode="live" />
+            ) : undefined
+          }
         />
       )}
       {screen.name === 'setup' && (

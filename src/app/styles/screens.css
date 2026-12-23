@@ -568,3 +568,48 @@
   font: inherit;
   font-size: var(--text-sm);
 }
+
+/* ---------- Ilustração temática nas telas ---------- */
+.research__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.research__art:empty {
+  display: none;
+}
+
+/* Com ilustração, o tema fica à esquerda e a figura ocupa o espaço lateral. */
+.research--with-art {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 17rem);
+  align-items: center;
+  column-gap: var(--space-7);
+  max-width: var(--content-width);
+}
+
+.research--with-art .research__footer {
+  grid-column: 1 / -1;
+}
+
+.presentation__art .theme-art {
+  width: min(13rem, 55vw);
+}
+
+.curiosity__art .theme-art {
+  width: min(17rem, 70vw);
+}
+
+@media (max-width: 56rem) {
+  /* No celular, a pesquisa prioriza o tema e as notas: a figura sai de cena. */
+  .research--with-art {
+    display: flex;
+    /* Em coluna, "center" encolheria o conteúdo à largura intrínseca. */
+    align-items: stretch;
+  }
+
+  .research__art {
+    display: none;
+  }
+}

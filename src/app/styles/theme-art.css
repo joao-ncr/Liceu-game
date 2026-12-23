@@ -1,0 +1,236 @@
+/*
+ * Ilustrações temáticas (uma por subcategoria). Traço editorial da identidade, cores dos
+ * tokens. Ocre e sálvia continuam só decorativos. Três modos (ThemeIllustration):
+ * intro (entra e para), still (parada) e live (animação ambiente + interação).
+ * Com movimento reduzido, tudo fica parado no estado final.
+ */
+
+.theme-art {
+  width: 100%;
+  max-width: 22rem;
+}
+
+.theme-art__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Interação só no modo vivo; gesto vertical continua rolando a página no celular. */
+.theme-art--live .theme-art__svg {
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+/* ---------- Traços e preenchimentos ---------- */
+.ta-backdrop { fill: var(--color-moss-tint); opacity: 0.55; }
+
+.ta-line {
+  fill: none;
+  stroke: var(--color-moss);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ta-thin { stroke-width: 1.1; }
+.ta-hair { stroke-width: 0.7; }
+.ta-bold { stroke-width: 2.6; }
+.ta-soft { stroke: var(--color-sage); }
+.ta-accent { stroke: var(--color-ochre); }
+.ta-deep { stroke: var(--color-ochre-deep); }
+.ta-ink { stroke: var(--color-ink); }
+.ta-faint { opacity: 0.45; }
+.ta-guide { stroke-dasharray: 4 5; }
+
+.ta-fill-none { fill: none; }
+.ta-fill-paper { fill: var(--color-paper-raised); }
+.ta-fill-tint { fill: var(--color-moss-tint); }
+.ta-fill-moss { fill: var(--color-moss); }
+.ta-fill-ochre { fill: var(--color-ochre); }
+.ta-fill-ink { fill: var(--color-ink); }
+.ta-fill-wall { fill: var(--color-sand-deep); }
+
+.ta-label {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+.ta-shadow { fill: var(--color-ink); opacity: 0.3; }
+
+/* Engenharia: esforço de cada barra (ocre = compressão, verde = tração). */
+.ta-member { stroke-width: 2.6; stroke-linecap: round; }
+.ta-member--compression { stroke: var(--color-ochre-deep); }
+.ta-member--tension { stroke: var(--color-moss); }
+
+/* Política: três grupos no hemiciclo. */
+.ta-seat--0 { fill: var(--color-moss); }
+.ta-seat--1 { fill: var(--color-sage); }
+.ta-seat--2 { fill: var(--color-ochre); }
+
+/* Cinema: quadro em exibição na tira. */
+.ta-frame-mark { fill: var(--color-ochre); opacity: 0.35; }
+
+.ta-seat,
+.ta-member,
+.ta-load {
+  transition: fill var(--duration-base) var(--ease-out), stroke var(--duration-base) var(--ease-out);
+}
+
+/* ---------- Entrada (intro e live) ---------- */
+.theme-art--intro .ta-draw,
+.theme-art--live .ta-draw {
+  animation: ta-draw 1.6s var(--ease-out) both;
+}
+
+.theme-art--intro .ta-pop,
+.theme-art--live .ta-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ta-pop 0.5s var(--ease-out) both;
+  animation-delay: var(--ta-delay, 0s);
+}
+
+.theme-art--intro .ta-drop,
+.theme-art--live .ta-drop {
+  animation: ta-drop 0.6s var(--ease-out) both;
+  animation-delay: var(--ta-delay, 0s);
+}
+
+/* ---------- Ambiente (só live) ---------- */
+.theme-art--live .ta-ripple {
+  opacity: 0;
+  animation: ta-ripple 3.6s linear infinite;
+  animation-delay: var(--ta-delay, 0s);
+}
+
+.theme-art--live .ta-flow {
+  stroke-dasharray: 7 7;
+  animation: ta-flow 0.9s linear infinite;
+}
+
+.theme-art--live .ta-flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ta-flicker 1.4s ease-in-out infinite alternate;
+}
+
+.theme-art--live .ta-sway {
+  animation: ta-sway 4s ease-in-out infinite alternate;
+}
+
+.theme-art--live .ta-spin {
+  animation: ta-spin 60s linear infinite;
+}
+
+.theme-art--live .ta-drift {
+  animation: ta-drift 6s ease-in-out infinite alternate;
+}
+
+.theme-art--live .ta-pulse {
+  animation: ta-pulse 2.4s ease-in-out infinite;
+}
+
+.theme-art--live .ta-ballot {
+  animation: ta-ballot 2.8s ease-in infinite;
+}
+
+/* Cinema: cada quadro aparece em 1/8 do ciclo, em sequência. */
+.theme-art--live .ta-frame {
+  opacity: 0;
+  animation: ta-frame 1s steps(1, end) infinite;
+  animation-delay: var(--ta-delay, 0s);
+}
+
+.ta-thrust {
+  animation: ta-fade 0.3s var(--ease-out) both;
+}
+
+@keyframes ta-draw {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes ta-pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ta-drop {
+  from { opacity: 0; transform: translateY(-28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ta-ripple {
+  from { opacity: 0.8; transform: scale(0.05); }
+  to { opacity: 0; transform: scale(1); }
+}
+
+@keyframes ta-flow {
+  to { stroke-dashoffset: -14; }
+}
+
+@keyframes ta-flicker {
+  from { transform: scale(1, 1); opacity: 0.9; }
+  to { transform: scale(0.92, 1.08); opacity: 1; }
+}
+
+@keyframes ta-sway {
+  from { transform: translateX(-2px); }
+  to { transform: translateX(2px); }
+}
+
+@keyframes ta-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ta-drift {
+  from { transform: translateX(-6px); }
+  to { transform: translateX(6px); }
+}
+
+@keyframes ta-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+@keyframes ta-ballot {
+  0%, 15% { opacity: 0; transform: translateY(-10px); }
+  35% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; transform: translateY(14px); }
+  100% { opacity: 0; transform: translateY(16px); }
+}
+
+@keyframes ta-frame {
+  0% { opacity: 1; }
+  12.5%, 100% { opacity: 0; }
+}
+
+@keyframes ta-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Movimento reduzido: tudo parado no estado final; na tira de cinema, só o primeiro quadro. */
+@media (prefers-reduced-motion: reduce) {
+  .theme-art *,
+  .theme-art *::before,
+  .theme-art *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .theme-art--live .ta-ripple {
+    display: none;
+  }
+
+  .theme-art--live .ta-frame {
+    opacity: 0;
+  }
+
+  .theme-art--live .ta-frame--0 {
+    opacity: 1;
+  }
+}

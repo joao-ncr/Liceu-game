@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'vitest';
+import { hemicycleSeats, largestRemainder, marketEquilibrium, shadowX, trussMembers, type TrussLayout } from './geometry';
+
+const LAYOUT: TrussLayout = { left: 0, right: 600, bottom: 100, top: 0, panels: 6 };
+const force = (loadX: number, id: string) => trussMembers(LAYOUT, loadX).find((m) => m.id === id)?.force;
+
+describe('trussMembers (treliça Warren biapoiada)', () => {
+  it('tem banzo superior sempre comprimido e inferior sempre tracionado', () => {
+    for (const loadX of [50, 300, 550]) {
+      const members = trussMembers(LAYOUT, loadX);
+      expect(members.filter((m) => m.id.startsWith('t')).every((m) => m.force === 'compression')).toBe(true);
+      expect(members.filter((m) => m.id.startsWith('b')).every((m) => m.force === 'tension')).toBe(true);
+    }
+  });
+
+  it('inverte o esforço das diagonais quando a carga passa por elas', () => {
+    // Diagonal "/" do primeiro painel (centro em x = 25): à esquerda da carga, comprimida.
+    expect(force(300, 'r0')).toBe('compression');
+    expect(force(300, 'f0')).toBe('tension');
+    // Diagonal "/" do último painel (centro em x = 525): à direita da carga, tracionada.
+    expect(force(300, 'r5')).toBe('tension');
+    expect(force(300, 'f5')).toBe('compression');
+    // Com a carga no extremo direito, todas as diagonais ficam à esquerda dela.
+    expect(force(599, 'r5')).toBe('compression');
+  });
+
+  it('é simétrica: carga no meio dá esforços espelhados', () => {
+    expect(force(300, 'r0')).toBe(force(300, 'f5'));
+    expect(force(300, 'f0')).toBe(force(300, 'r5'));
+  });
+
+  it('gera 6 barras inferiores, 5 superiores e 12 diagonais', () => {
+    const members = trussMembers(LAYOUT, 300);
+    expect(members).toHaveLength(6 + 5 + 12);
+  });
+});
+
+describe('marketEquilibrium', () => {
+  it.each([4.5, 7.5, 9.5])('iguala oferta e demanda (intercepto %s)', (intercept) => {
+    const { quantity, price } = marketEquilibrium(intercept);
+    expect(price).toBeCloseTo(1 + 0.8 * quantity);
+    expect(price).toBeCloseTo(intercept - 0.8 * quantity);
+  });
+
+  it('mais demanda eleva preço e quantidade de equilíbrio', () => {
+    const low = marketEquilibrium(5);
+    const high = marketEquilibrium(9);
+    expect(high.price).toBeGreaterThan(low.price);
+    expect(high.quantity).toBeGreaterThan(low.quantity);
+  });
+});
+
+describe('largestRemainder (maiores restos)', () => {
+  it('distribui exatamente o total de cadeiras', () => {
+    for (const shares of [[46, 32, 22], [34, 33, 33], [58, 25, 17], [1, 1, 1]]) {
+      expect(largestRemainder(48, shares).reduce((a, b) => a + b, 0)).toBe(48);
+    }
+  });
+
+  it('dá as sobras aos maiores restos', () => {
+    // Cotas: 22,08 · 15,36 · 10,56 → inteiros 22, 15, 10 e uma sobra para o maior resto (0,56).
+    expect(largestRemainder(48, [46, 32, 22])).toEqual([22, 15, 11]);
+  });
+
+  it('lida com entradas vazias sem inventar cadeiras', () => {
+    expect(largestRemainder(0, [1, 2])).toEqual([0, 0]);
+    expect(largestRemainder(10, [0, 0])).toEqual([0, 0]);
+  });
+});
+
+describe('hemicycleSeats', () => {
+  it('cria todas as cadeiras ordenadas da esquerda para a direita', () => {
+    const seats = hemicycleSeats({ x: 0, y: 0 }, [
+      { radius: 10, seats: 3 },
+      { radius: 20, seats: 5 },
+    ]);
+    expect(seats).toHaveLength(8);
+    expect(seats.map((s) => s.order)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    const angles = seats.map((s) => Math.atan2(-s.y, s.x));
+    for (let i = 1; i < angles.length; i += 1) expect(angles[i]).toBeLessThanOrEqual(angles[i - 1] ?? Infinity);
+    expect(seats.every((s) => s.y <= 0)).toBe(true);
+  });
+});
+
+describe('shadowX', () => {
+  it('projeta a sombra do lado oposto à luz, ampliada', () => {
+    expect(shadowX(150, 200, 2)).toBe(100);
+    expect(shadowX(250, 200, 2)).toBe(300);
+    expect(shadowX(200, 200, 2)).toBe(200);
+  });
+});

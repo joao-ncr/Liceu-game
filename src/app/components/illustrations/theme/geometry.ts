@@ -1,0 +1,121 @@
+/**
+ * Geometria das ilustrações temáticas. Funções puras, separadas do desenho para que o
+ * que a ilustração "ensina" (esforços numa treliça, equilíbrio de mercado, distribuição
+ * de cadeiras) seja conferido por testes, e não só pelo olho.
+ */
+
+export const ART_WIDTH = 320;
+export const ART_HEIGHT = 240;
+
+export const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+
+export interface Point {
+  readonly x: number;
+  readonly y: number;
+}
+
+/** Ponto em coordenadas da ilustração para um ângulo em graus (0° à direita, sentido anti-horário). */
+export function polar(center: Point, radius: number, degrees: number): Point {
+  const radians = (degrees * Math.PI) / 180;
+  return { x: center.x + radius * Math.cos(radians), y: center.y - radius * Math.sin(radians) };
+}
+
+// ---------- Engenharia: treliça Warren biapoiada com uma carga móvel ----------
+
+export type MemberForce = 'compression' | 'tension';
+
+export interface TrussMember {
+  readonly id: string;
+  readonly from: Point;
+  readonly to: Point;
+  readonly force: MemberForce;
+}
+
+export interface TrussLayout {
+  readonly left: number;
+  readonly right: number;
+  readonly bottom: number;
+  readonly top: number;
+  readonly panels: number;
+}
+
+/**
+ * Esforços numa treliça Warren biapoiada sob uma carga concentrada no tabuleiro. O banzo
+ * superior fica sempre comprimido e o inferior tracionado. Nas diagonais, o sinal do
+ * cortante muda na carga: à esquerda dela a diagonal que sobe para a direita ("/") é
+ * comprimida e a que desce ("\") é tracionada; à direita, o contrário.
+ */
+export function trussMembers(layout: TrussLayout, loadX: number): TrussMember[] {
+  const { left, right, bottom, top, panels } = layout;
+  const step = (right - left) / panels;
+  const bottomNode = (i: number): Point => ({ x: left + i * step, y: bottom });
+  const topNode = (i: number): Point => ({ x: left + (i + 0.5) * step, y: top });
+  const members: TrussMember[] = [];
+
+  for (let i = 0; i < panels; i += 1) {
+    members.push({ id: `b${i}`, from: bottomNode(i), to: bottomNode(i + 1), force: 'tension' });
+    if (i < panels - 1) members.push({ id: `t${i}`, from: topNode(i), to: topNode(i + 1), force: 'compression' });
+
+    const rising = { from: bottomNode(i), to: topNode(i) };
+    const falling = { from: topNode(i), to: bottomNode(i + 1) };
+    const risingLeftOfLoad = (rising.from.x + rising.to.x) / 2 < loadX;
+    const fallingLeftOfLoad = (falling.from.x + falling.to.x) / 2 < loadX;
+    members.push({ id: `r${i}`, ...rising, force: risingLeftOfLoad ? 'compression' : 'tension' });
+    members.push({ id: `f${i}`, ...falling, force: fallingLeftOfLoad ? 'tension' : 'compression' });
+  }
+  return members;
+}
+
+// ---------- Economia: oferta e demanda lineares ----------
+
+/** Oferta p = 1 + 0,8q; demanda p = a − 0,8q (a = intercepto da demanda). */
+export function marketEquilibrium(demandIntercept: number): { quantity: number; price: number } {
+  const quantity = (demandIntercept - 1) / 1.6;
+  return { quantity, price: 1 + 0.8 * quantity };
+}
+
+// ---------- Política: hemiciclo e cadeiras por maiores restos ----------
+
+export interface Seat extends Point {
+  readonly order: number;
+}
+
+/** Cadeiras em fileiras concêntricas, ordenadas da esquerda para a direita (pelo ângulo). */
+export function hemicycleSeats(center: Point, rows: readonly { radius: number; seats: number }[]): Seat[] {
+  const seats = rows.flatMap(({ radius, seats: count }) =>
+    Array.from({ length: count }, (_, k) => ({ angle: 180 - ((k + 0.5) * 180) / count, radius })),
+  );
+  seats.sort((a, b) => b.angle - a.angle || a.radius - b.radius);
+  return seats.map(({ angle, radius }, order) => ({ ...polar(center, radius, angle), order }));
+}
+
+/**
+ * Divide `total` cadeiras proporcionalmente às parcelas pelo método dos maiores restos
+ * (Hare): cada grupo recebe a parte inteira da sua cota e as cadeiras que sobram vão aos
+ * maiores restos. A soma é sempre exatamente `total`.
+ */
+export function largestRemainder(total: number, shares: readonly number[]): number[] {
+  const sum = shares.reduce((acc, share) => acc + share, 0);
+  if (total <= 0 || sum <= 0) return shares.map(() => 0);
+  const quotas = shares.map((share) => (share / sum) * total);
+  const seats = quotas.map(Math.floor);
+  const remaining = total - seats.reduce((acc, value) => acc + value, 0);
+  const byRemainder = quotas
+    .map((quota, index) => ({ index, remainder: quota - Math.floor(quota) }))
+    .sort((a, b) => b.remainder - a.remainder || a.index - b.index);
+  for (let k = 0; k < remaining; k += 1) {
+    const target = byRemainder[k % byRemainder.length];
+    if (target) seats[target.index] = (seats[target.index] ?? 0) + 1;
+  }
+  return seats;
+}
+
+// ---------- Filosofia: sombra projetada na parede da caverna ----------
+
+/**
+ * Posição horizontal da sombra de um objeto na parede do fundo, com a luz atrás dele:
+ * a sombra fica do lado oposto à luz e se afasta mais quanto maior a ampliação.
+ */
+export function shadowX(objectX: number, lightX: number, magnification: number): number {
+  return lightX + (objectX - lightX) * magnification;
+}

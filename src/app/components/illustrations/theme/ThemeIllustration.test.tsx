@@ -1,0 +1,113 @@
+import { fireEvent, render } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { CATALOG } from '../../../../content/catalog';
+import { hasThemeIllustration, ThemeIllustration } from './ThemeIllustration';
+
+/** jsdom não faz layout: a área da ilustração é simulada para converter o ponteiro. */
+function mockSvgBox(svg: SVGSVGElement) {
+  vi.spyOn(svg, 'getBoundingClientRect').mockReturnValue({
+    left: 0,
+    top: 0,
+    width: 320,
+    height: 240,
+    right: 320,
+    bottom: 240,
+    x: 0,
+    y: 0,
+    toJSON: () => ({}),
+  });
+}
+
+function renderArt(subcategoryId: string, mode: 'intro' | 'still' | 'live') {
+  const utils = render(<ThemeIllustration subcategoryId={subcategoryId} mode={mode} />);
+  const svg = utils.container.querySelector('svg');
+  if (!svg) throw new Error('ilustração não renderizada');
+  mockSvgBox(svg);
+  return { ...utils, svg };
+}
+
+const labels = (container: HTMLElement) => [...container.querySelectorAll('text')].map((t) => t.textContent);
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe('ThemeIllustration', () => {
+  const subcategories = CATALOG.categories.flatMap((c) => c.subcategories.map((s) => s.id));
+
+  it.each(subcategories)('existe ilustração própria para a subcategoria "%s"', (id) => {
+    expect(hasThemeIllustration(id)).toBe(true);
+    const { container } = render(<ThemeIllustration subcategoryId={id} mode="still" />);
+    const art = container.querySelector(`[data-theme-art="${id}"]`);
+    expect(art).toHaveAttribute('aria-hidden', 'true');
+    expect(art).toHaveClass('theme-art--still');
+  });
+
+  it('não inventa figura para subcategoria sem ilustração', () => {
+    expect(hasThemeIllustration('sub-a1')).toBe(false);
+    const { container } = render(<ThemeIllustration subcategoryId="sub-a1" mode="live" />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('no modo vivo reage ao ponteiro (Matemática: quadrados acendem em sequência)', () => {
+    const { container, svg } = renderArt('matematica', 'live');
+    expect(labels(container)).toHaveLength(7);
+    fireEvent.pointerMove(svg, { clientX: 10, clientY: 100 });
+    expect(labels(container)).toEqual(['1']);
+    // 130 / 320 × 7 ≈ 2,8 → três quadrados acesos.
+    fireEvent.pointerMove(svg, { clientX: 130, clientY: 100 });
+    expect(labels(container)).toEqual(['1', '1', '2']);
+    fireEvent.pointerLeave(svg);
+    expect(labels(container)).toHaveLength(7);
+  });
+
+  it('parada ou na entrada, não reage ao ponteiro', () => {
+    for (const mode of ['still', 'intro'] as const) {
+      const { container, svg, unmount } = renderArt('matematica', mode);
+      fireEvent.pointerMove(svg, { clientX: 10, clientY: 100 });
+      expect(labels(container)).toHaveLength(7);
+      unmount();
+    }
+  });
+
+  it('Engenharia: mover a carga troca o esforço das diagonais', () => {
+    const { container, svg } = renderArt('engenharia', 'live');
+    const diagonal = () => container.querySelector('[data-member="r2"]');
+    const topChord = () => container.querySelector('[data-member="t2"]');
+    // Carga à direita da diagonal "/" do terceiro painel: ela fica comprimida.
+    fireEvent.pointerMove(svg, { clientX: 300, clientY: 120 });
+    expect(diagonal()).toHaveClass('ta-member--compression');
+    // Carga à esquerda: a mesma diagonal passa a tracionada; o banzo superior não muda.
+    fireEvent.pointerMove(svg, { clientX: 20, clientY: 120 });
+    expect(diagonal()).toHaveClass('ta-member--tension');
+    expect(topChord()).toHaveClass('ta-member--compression');
+  });
+
+  it('Computação e Política: um toque mostra outra rota ou outro resultado', () => {
+    for (const id of ['computacao', 'politica']) {
+      const { container, svg, unmount } = renderArt(id, 'live');
+      const snapshot = () => container.innerHTML;
+      const before = snapshot();
+      fireEvent.pointerDown(svg);
+      expect(snapshot()).not.toBe(before);
+      unmount();
+    }
+  });
+
+  it('Cinema: arrastar o ponteiro passa os quadros (um quadro em exibição por vez)', () => {
+    const { container, svg } = renderArt('cinema', 'live');
+    expect(container.querySelectorAll('.ta-frame').length).toBeGreaterThan(0);
+    fireEvent.pointerMove(svg, { clientX: 5, clientY: 100 });
+    expect(container.querySelectorAll('.ta-frame')).toHaveLength(0);
+    expect(container.querySelectorAll('.ta-frame-mark')).toHaveLength(1);
+  });
+
+  it('todas renderizam nos três modos sem erro', () => {
+    for (const id of subcategories) {
+      for (const mode of ['intro', 'still', 'live'] as const) {
+        const { unmount } = render(<ThemeIllustration subcategoryId={id} mode={mode} />);
+        unmount();
+      }
+    }
+  });
+});

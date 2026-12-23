@@ -6,6 +6,7 @@ import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/Button';
 import { Emblem } from '../components/Emblem';
 import { NotesPanel } from '../components/NotesPanel';
+import { hasThemeIllustration, ThemeIllustration } from '../components/illustrations/theme/ThemeIllustration';
 import { StageTimer } from '../components/StageTimer';
 import { useI18n } from '../i18n/i18n';
 import { useDocumentTitle } from '../hooks/use-document-title';
@@ -46,6 +47,7 @@ export function PresentationScreen({ topic, view, countdown, now, notes, onNotes
           stageLabel={t.presentation.stage}
           stageTitle={t.audience.presentationTitle}
           showGuidance={false}
+          art={hasThemeIllustration(topic.subcategoryId) ? <ThemeIllustration subcategoryId={topic.subcategoryId} mode="still" /> : undefined}
           onExit={exitAudience}
         />
       </div>
@@ -58,7 +60,13 @@ export function PresentationScreen({ topic, view, countdown, now, notes, onNotes
         <StageTimer countdown={countdown} now={now} stageLabel={t.presentation.stage} />
       </BrandHeader>
       <main className="transition presentation">
-        <Emblem icon="mic" variant="plain" />
+        {hasThemeIllustration(topic.subcategoryId) ? (
+          <div className="presentation__art">
+            <ThemeIllustration subcategoryId={topic.subcategoryId} mode="still" />
+          </div>
+        ) : (
+          <Emblem icon="mic" variant="plain" />
+        )}
         <h1 ref={headingRef} tabIndex={-1}>
           {t.presentation.title}
         </h1>
