@@ -125,6 +125,16 @@ describe('ThemeIllustration', () => {
     expect(strand()).not.toBe(turned);
   });
 
+  it('Inteligência Artificial: a entrada escolhida pelo ponteiro decide a saída que acende', () => {
+    const { container, svg } = renderArt('inteligencia-artificial', 'live');
+    const winner = () => container.querySelector('[data-winner="true"]')?.getAttribute('data-output');
+    expect(winner()).toBe('0');
+    fireEvent.pointerMove(svg, { clientX: 100, clientY: 170 });
+    expect(winner()).toBe('1');
+    fireEvent.pointerMove(svg, { clientX: 100, clientY: 70 });
+    expect(winner()).toBe('0');
+  });
+
   it('todas renderizam nos três modos sem erro', () => {
     for (const id of subcategories) {
       for (const mode of ['intro', 'still', 'live'] as const) {

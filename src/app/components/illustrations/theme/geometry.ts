@@ -174,3 +174,36 @@ export function helix(layout: HelixLayout, phase: number, samples = 48) {
   });
   return { strandA: strand(1), strandB: strand(-1), rungs: steps };
 }
+
+// ---------- Inteligência Artificial: propagação numa rede neural pequena ----------
+
+/** Pesos fixos de exemplo (camada oculta × entrada e saída × camada oculta). */
+export const NETWORK_WEIGHTS = {
+  hidden: [
+    [0.9, 0.1, -0.4],
+    [0.6, -0.3, 0.2],
+    [-0.5, 0.8, 0.3],
+    [0.1, 0.4, 0.9],
+  ],
+  output: [
+    [0.8, 0.7, -0.2, 0.1],
+    [-0.3, 0.1, 0.6, 0.9],
+  ],
+} as const;
+
+const relu = (value: number) => Math.max(0, value);
+const dot = (weights: readonly number[], values: readonly number[]) =>
+  weights.reduce((sum, weight, i) => sum + weight * (values[i] ?? 0), 0);
+
+/**
+ * Propagação direta com uma entrada ativa (one-hot): a camada oculta usa ReLU e a saída
+ * vencedora é a de maior valor. Mostra como o mesmo conjunto de pesos leva entradas
+ * diferentes a respostas diferentes.
+ */
+export function forwardPass(activeInput: number) {
+  const inputs = NETWORK_WEIGHTS.hidden[0]?.map((_, i) => (i === activeInput ? 1 : 0)) ?? [];
+  const hidden = NETWORK_WEIGHTS.hidden.map((row) => relu(dot(row, inputs)));
+  const output = NETWORK_WEIGHTS.output.map((row) => dot(row, hidden));
+  const winner = output.reduce((best, value, i) => (value > (output[best] ?? -Infinity) ? i : best), 0);
+  return { inputs, hidden, output, winner };
+}

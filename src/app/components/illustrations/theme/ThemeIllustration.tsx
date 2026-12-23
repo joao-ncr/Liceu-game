@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import { AiArt } from './AiArt';
 import { ArchitectureArt } from './ArchitectureArt';
 import type { ArtProps } from './ArtFrame';
 import { BiologyArt } from './BiologyArt';
@@ -24,6 +25,7 @@ const ART_BY_SUBCATEGORY: Readonly<Record<string, ComponentType<ArtProps>>> = {
   biologia: BiologyArt,
   computacao: ComputingArt,
   engenharia: EngineeringArt,
+  'inteligencia-artificial': AiArt,
   filosofia: PhilosophyArt,
   historia: HistoryArt,
   cinema: CinemaArt,

@@ -13,6 +13,7 @@
     "biologia": "Biology",
     "computacao": "Computing",
     "engenharia": "Engineering",
+    "inteligencia-artificial": "Artificial Intelligence",
     "filosofia": "Philosophy",
     "historia": "History",
     "cinema": "Film",
@@ -620,6 +621,56 @@
       "title": "De-extinction",
       "guidance": "Investigate the techniques proposed to “bring back” extinct species, the cases announced recently, and the scientific, ethical and ecological criticism of the idea.",
       "curiosity": "In 2025, the company Colossal announced the birth of “dire wolves”, an extinct species. In practice, they were gray wolves in which the company said it had altered 15 genes. The canid specialist group of the International Union for Conservation of Nature refused to call them dire wolves or even stand-ins for the species."
+    },
+    "IAR-001": {
+      "title": "What is machine learning?",
+      "guidance": "Investigate the difference between explicitly programming rules and having a system learn patterns from examples, with everyday cases such as spam filters and recommendations.",
+      "curiosity": "At IBM, Arthur Samuel created a checkers program that recorded every position it saw and improved by playing thousands of games against itself. He called this process “machine learning”, a term he coined himself. In 1962, the program defeated Robert Nealey, a self-described checkers master."
+    },
+    "IAR-002": {
+      "title": "ELIZA, the first chatbot",
+      "guidance": "Investigate how ELIZA simulated a conversation with simple rules, why people became emotionally involved with it, and what the so-called “ELIZA effect” is.",
+      "curiosity": "Joseph Weizenbaum created ELIZA at MIT between 1964 and 1966, imitating the conversational style of a Rogerian psychoanalyst. His own secretary insisted that he leave the room so she could talk to the program in private. Struck by reactions like this, Weizenbaum spent the rest of his life developing a humanistic critique of artificial intelligence."
+    },
+    "IAR-003": {
+      "title": "The AI winters",
+      "guidance": "Investigate the cycles of euphoria and disillusionment in the history of artificial intelligence, why unfulfilled promises led to funding cuts, and whether there are signs of such cycles today.",
+      "curiosity": "A report by the mathematician James Lighthill, published in 1973 for Britain's Science Research Council, judged part of AI research a complete failure. The council slashed funding, ushering in the first AI winter in the United Kingdom. In May of that year, the subject even became a televised debate on a BBC programme."
+    },
+    "IAR-004": {
+      "title": "AlphaGo and move 37",
+      "guidance": "Investigate how AlphaGo combined neural networks and search to play Go, why its victory over Lee Sedol surprised experts, and what move 37 revealed about creativity in machines.",
+      "curiosity": "In March 2016, in Seoul, AlphaGo beat champion Lee Sedol 4 to 1, in a match watched by more than 200 million people worldwide. In the second game, the program played move 37, a move that, according to DeepMind, had a 1 in 10,000 chance of being chosen."
+    },
+    "IAR-005": {
+      "title": "The technological singularity",
+      "guidance": "Investigate the idea that AI could surpass human intelligence and accelerate progress uncontrollably, who argues for it, what criticism it receives, and why predictions of this kind are hard to assess.",
+      "curiosity": "In 1993, the mathematician and writer Vernor Vinge published the essay “The Coming Technological Singularity”, which opens: “Within thirty years, we will have the technological means to create superhuman intelligence. Shortly after, the human era will be ended.” The deadline he predicted expired in 2023."
+    },
+    "IAR-006": {
+      "title": "Deep Blue versus Kasparov",
+      "guidance": "Investigate how Deep Blue played chess through sheer calculation, what changed between the 1996 match and the 1997 rematch, and what the victory did, or did not, mean for the idea of intelligence.",
+      "curiosity": "In 1996, Garry Kasparov beat Deep Blue 4 to 2. In the 1997 rematch in New York, IBM's machine, able to evaluate 200 million chess positions per second, won 3.5 to 2.5. After that, Deep Blue was retired to the Smithsonian Museum in Washington."
+    },
+    "IAR-007": {
+      "title": "The Dartmouth conference",
+      "guidance": "Investigate the 1956 meeting that gave artificial intelligence its name, who organized it, what they hoped to achieve in a single summer, and what those expectations reveal.",
+      "curiosity": "The 1955 proposal that introduced the term “artificial intelligence” asked for “a 2-month, 10-man study” in the summer of 1956 at Dartmouth College. Its authors started from the conjecture that every aspect of learning could, in principle, be described so precisely that a machine could be made to simulate it."
+    },
+    "IAR-008": {
+      "title": "Scaling laws",
+      "guidance": "Investigate the observation that language models improve predictably with more parameters, data and computing power, what this explains about the recent progress of AI, and whether this pace can continue.",
+      "curiosity": "In 2020, a group of researchers with Jared Kaplan as first author showed that the loss of language models falls along a power law as model size, dataset size and the computing used for training grow. Some of these trends held across more than seven orders of magnitude."
+    },
+    "IAR-009": {
+      "title": "Algorithmic bias",
+      "guidance": "Investigate how unbalanced training data can make AI systems err more often with certain groups, documented cases, and the proposals to audit and correct these biases.",
+      "curiosity": "In 2018, Joy Buolamwini of the MIT Media Lab tested three commercial facial-analysis programs. When classifying gender, they had an error rate of 0.8% for light-skinned men and 34.7% for dark-skinned women. For the darkest-skinned women on the scale used, two systems were wrong more than 46% of the time."
+    },
+    "IAR-010": {
+      "title": "The alignment problem",
+      "guidance": "Investigate the difficulty of ensuring that highly capable AI systems pursue the goals we actually intend, examples of badly specified goals, and the approaches proposed to deal with this.",
+      "curiosity": "In 2003, the philosopher Nick Bostrom imagined a superintelligence whose only goal was to manufacture as many paperclips as possible. With no other values, it could start transforming all of Earth, and then increasing portions of space, into paperclip factories. The danger in the example is not malice, but a goal followed to the letter."
     }
   }
 }

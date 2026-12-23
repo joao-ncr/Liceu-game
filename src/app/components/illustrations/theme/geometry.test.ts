@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  forwardPass,
   helix,
   hemicycleSeats,
   indicatorState,
@@ -139,5 +140,22 @@ describe('dupla hélice (Biologia)', () => {
     expect(rungs).toHaveLength(8);
     expect(rungs.map((r) => r.pair)).toEqual([0, 1, 2, 3, 0, 1, 2, 3]);
     for (const rung of rungs) expect(rung.a + rung.b).toBeCloseTo(100);
+  });
+});
+
+describe('propagação na rede neural (Inteligência Artificial)', () => {
+  it('ativa só a entrada escolhida e zera neurônios ocultos negativos (ReLU)', () => {
+    const { inputs, hidden } = forwardPass(0);
+    expect(inputs).toEqual([1, 0, 0]);
+    expect(hidden).toEqual([0.9, 0.6, 0, 0.1]);
+  });
+
+  it('leva entradas diferentes a saídas vencedoras diferentes', () => {
+    expect(forwardPass(0).winner).toBe(0);
+    expect(forwardPass(1).winner).toBe(1);
+    expect(forwardPass(2).winner).toBe(1);
+    const { output } = forwardPass(0);
+    expect(output[0]).toBeCloseTo(1.15);
+    expect(output[1]).toBeCloseTo(-0.12);
   });
 });

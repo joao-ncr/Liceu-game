@@ -33,6 +33,10 @@
         {
           "id": "engenharia",
           "name": "Engenharia"
+        },
+        {
+          "id": "inteligencia-artificial",
+          "name": "Inteligência Artificial"
         }
       ]
     },
@@ -1638,6 +1642,136 @@
       },
       "categoryId": "ciencias",
       "subcategoryId": "biologia",
+      "difficulty": "hard"
+    },
+    {
+      "id": "IAR-001",
+      "title": "O que é aprendizado de máquina?",
+      "guidance": "Investigue a diferença entre programar regras explicitamente e fazer um sistema aprender padrões a partir de exemplos, com casos do cotidiano como filtros de spam e recomendações.",
+      "curiosity": "Na IBM, Arthur Samuel criou um programa de damas que registrava cada posição vista e melhorava jogando milhares de partidas contra si mesmo. Ele chamou esse processo de “aprendizado de máquina”, um termo que ele próprio cunhou. Em 1962, o programa venceu Robert Nealey, que se apresentava como mestre em damas.",
+      "source": {
+        "label": "IBM Heritage — The games that helped AI evolve",
+        "url": "https://www.ibm.com/history/early-games"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "inteligencia-artificial",
+      "difficulty": "easy"
+    },
+    {
+      "id": "IAR-002",
+      "title": "ELIZA, o primeiro chatbot",
+      "guidance": "Investigue como o ELIZA simulava uma conversa usando regras simples, por que as pessoas se envolviam emocionalmente com ele e o que é o chamado “efeito ELIZA”.",
+      "curiosity": "Joseph Weizenbaum criou o ELIZA no MIT entre 1964 e 1966, imitando o estilo de conversa de um psicanalista rogeriano. Sua própria secretária insistiu que ele saísse da sala para poder conversar com o programa em particular. Impressionado com reações assim, Weizenbaum dedicou o resto da vida a uma crítica humanista da inteligência artificial.",
+      "source": {
+        "label": "IEEE Spectrum — por que as pessoas queriam privacidade para conversar com o ELIZA (2019)",
+        "url": "https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "inteligencia-artificial",
+      "difficulty": "easy"
+    },
+    {
+      "id": "IAR-003",
+      "title": "Os invernos da IA",
+      "guidance": "Investigue os ciclos de euforia e desilusão na história da inteligência artificial, por que promessas não cumpridas levaram a cortes de financiamento e se há sinais desses ciclos hoje.",
+      "curiosity": "Um relatório do matemático James Lighthill, publicado em 1973 para o Conselho de Pesquisa Científica britânico, considerou parte da pesquisa em IA um fracasso completo. O conselho cortou drasticamente as verbas, inaugurando o primeiro inverno da IA no Reino Unido. Em maio daquele ano, o assunto virou até debate na televisão, num programa da BBC.",
+      "source": {
+        "label": "IEEE Spectrum — o robô Freddy e o primeiro inverno da IA britânica (2025)",
+        "url": "https://spectrum.ieee.org/freddy-robot-british-ai-winter"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "inteligencia-artificial",
+      "difficulty": "medium"
+    },
+    {
+      "id": "IAR-004",
+      "title": "AlphaGo e o lance 37",
+      "guidance": "Investigue como o AlphaGo combinou redes neurais e busca para jogar Go, por que a vitória sobre Lee Sedol surpreendeu especialistas e o que o lance 37 revelou sobre criatividade em máquinas.",
+      "curiosity": "Em março de 2016, em Seul, o AlphaGo venceu o campeão Lee Sedol por 4 a 1, numa disputa assistida por mais de 200 milhões de pessoas no mundo. Na segunda partida, o programa fez o lance 37, uma jogada que, segundo a DeepMind, tinha 1 chance em 10 mil de ser escolhida.",
+      "source": {
+        "label": "Google DeepMind — AlphaGo",
+        "url": "https://deepmind.google/research/projects/alphago/"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "inteligencia-artificial",
+      "difficulty": "medium"
+    },
+    {
+      "id": "IAR-005",
+      "title": "Singularidade tecnológica",
+      "guidance": "Investigue a ideia de que a IA poderia superar a inteligência humana e acelerar o progresso de forma incontrolável, quem a defende, que críticas recebe e por que previsões desse tipo são difíceis de avaliar.",
+      "curiosity": "Em 1993, o matemático e escritor Vernor Vinge publicou o ensaio “The Coming Technological Singularity”, que começa assim: “Dentro de trinta anos, teremos os meios tecnológicos para criar inteligência sobre-humana. Pouco depois, a era humana terá terminado.” O prazo que ele previu venceu em 2023.",
+      "source": {
+        "label": "Vernor Vinge (San Diego State University) — The Coming Technological Singularity (1993)",
+        "url": "https://edoras.sdsu.edu/~vinge/misc/singularity.html"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "inteligencia-artificial",
+      "difficulty": "hard"
+    },
+    {
+      "id": "IAR-006",
+      "title": "Deep Blue contra Kasparov",
+      "guidance": "Investigue como o Deep Blue jogava xadrez pela força do cálculo, o que mudou entre o match de 1996 e a revanche de 1997 e o que a vitória significou, ou não, para a ideia de inteligência.",
+      "curiosity": "Em 1996, Garry Kasparov venceu o Deep Blue por 4 a 2. Na revanche de 1997, em Nova York, a máquina da IBM, capaz de avaliar 200 milhões de posições de xadrez por segundo, venceu por 3,5 a 2,5. Depois disso, o Deep Blue foi aposentado e levado ao Museu Smithsonian, em Washington.",
+      "source": {
+        "label": "IBM Heritage — Deep Blue",
+        "url": "https://www.ibm.com/history/deep-blue"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "inteligencia-artificial",
+      "difficulty": "easy"
+    },
+    {
+      "id": "IAR-007",
+      "title": "A conferência de Dartmouth",
+      "guidance": "Investigue o encontro de 1956 que deu nome à inteligência artificial, quem eram seus organizadores, o que esperavam alcançar em um único verão e o que essas expectativas revelam.",
+      "curiosity": "A proposta de 1955 que introduziu o termo “inteligência artificial” pedia “um estudo de 2 meses, com 10 homens”, no verão de 1956, no Dartmouth College. Seus autores partiam da conjectura de que todo aspecto do aprendizado poderia, em princípio, ser descrito com tanta precisão que uma máquina conseguiria simulá-lo.",
+      "source": {
+        "label": "Dartmouth workshop — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Dartmouth_workshop"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "inteligencia-artificial",
+      "difficulty": "easy"
+    },
+    {
+      "id": "IAR-008",
+      "title": "Leis de escala",
+      "guidance": "Investigue a observação de que modelos de linguagem melhoram de forma previsível com mais parâmetros, dados e computação, o que isso explica sobre o avanço recente da IA e se esse ritmo pode continuar.",
+      "curiosity": "Em 2020, um grupo de pesquisadores, com Jared Kaplan como primeiro autor, mostrou que o erro de modelos de linguagem cai seguindo uma lei de potência conforme crescem o tamanho do modelo, a quantidade de dados e a computação usada no treino. Algumas dessas tendências se mantinham ao longo de mais de sete ordens de grandeza.",
+      "source": {
+        "label": "arXiv — Kaplan et al. (2020), Scaling Laws for Neural Language Models",
+        "url": "https://arxiv.org/abs/2001.08361"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "inteligencia-artificial",
+      "difficulty": "medium"
+    },
+    {
+      "id": "IAR-009",
+      "title": "Viés algorítmico",
+      "guidance": "Investigue como dados de treinamento desequilibrados podem fazer sistemas de IA errarem mais com certos grupos, casos documentados e as propostas para auditar e corrigir esses vieses.",
+      "curiosity": "Em 2018, Joy Buolamwini, do MIT Media Lab, testou três programas comerciais de análise facial. Ao classificar o gênero das pessoas, eles erravam 0,8% das vezes com homens de pele clara e 34,7% com mulheres de pele escura. Para as mulheres de pele mais escura da escala usada, dois sistemas erraram mais de 46% das vezes.",
+      "source": {
+        "label": "MIT News — estudo sobre viés de gênero e de tipo de pele em sistemas de inteligência artificial (2018)",
+        "url": "https://news.mit.edu/2018/study-finds-gender-skin-type-bias-artificial-intelligence-systems-0212"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "inteligencia-artificial",
+      "difficulty": "medium"
+    },
+    {
+      "id": "IAR-010",
+      "title": "O problema do alinhamento",
+      "guidance": "Investigue a dificuldade de garantir que sistemas de IA muito capazes persigam os objetivos que realmente pretendemos, exemplos de metas mal especificadas e as abordagens propostas para lidar com isso.",
+      "curiosity": "Em 2003, o filósofo Nick Bostrom imaginou uma superinteligência cujo único objetivo fosse fabricar o maior número possível de clipes de papel. Sem nenhum outro valor, ela poderia começar transformando toda a Terra, e depois porções crescentes do espaço, em fábricas de clipes. O perigo do exemplo não é a maldade, mas um objetivo seguido à risca.",
+      "source": {
+        "label": "Nick Bostrom — Ethical Issues in Advanced Artificial Intelligence (2003)",
+        "url": "https://nickbostrom.com/ethics/ai"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "inteligencia-artificial",
       "difficulty": "hard"
     }
   ]

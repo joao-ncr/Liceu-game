@@ -86,6 +86,13 @@
 .ta-base--2 { stroke: var(--color-sage); }
 .ta-base--3 { stroke: var(--color-ochre-deep); }
 
+/* Inteligência Artificial: neurônios e ligações por onde o sinal passa. */
+.ta-neuron { fill: var(--color-paper-raised); }
+.ta-neuron--lit { fill: var(--color-sage); }
+.ta-neuron--on { fill: var(--color-ochre); }
+.ta-edge--on { stroke: var(--color-ochre-deep); stroke-width: 2; }
+
+.ta-neuron,
 .ta-liquid,
 .ta-seat,
 .ta-member,
