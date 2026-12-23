@@ -18,6 +18,7 @@
     "filosofia": "Philosophy",
     "historia": "History",
     "cortes-e-dinastias": "Courts and Dynasties",
+    "brasil": "Brazil",
     "cinema": "Film",
     "arquitetura": "Architecture",
     "moda": "Fashion",
@@ -824,6 +825,56 @@
       "title": "The trickle-down theory of fashion",
       "guidance": "Investigate the idea that fashions are born in the upper classes and trickle down to the others, how Georg Simmel formulated it, and why people now also speak of trends that rise from the street or spread across groups.",
       "curiosity": "In a 1904 essay, the sociologist Georg Simmel wrote that the fashions of the upper stratum of society are never identical with those of the lower, and that they are in fact abandoned by the former as soon as the latter prepare to adopt them. For him, fashion unites and differentiates at the same time."
+    },
+    "BRA-001": {
+      "title": "Whaling in colonial Brazil",
+      "guidance": "Investigate how the whaling stations of the colonial period worked, what whale oil and other products were used for, and how whaling persisted on the Brazilian coast into the twentieth century.",
+      "curiosity": "Whaling lasted almost four centuries in Brazil, from 1603 to 1987. In the 1980s, the closure of a Japanese-owned factory in Costinha, Paraíba, threatened 326 direct jobs. Pressed by environmentalists and public opinion, the Sarney government permanently banned whaling through Law 7,643 of December 1987."
+    },
+    "BRA-002": {
+      "title": "Why is Brazil called Brazil?",
+      "guidance": "Investigate the first names the Portuguese gave the land, how the name “Brasil” relates to brazilwood and the red dye trade, and the alternative hypotheses about its origin.",
+      "curiosity": "In the early sixteenth century, the term “Brasil” appeared in a letter from Afonso de Albuquerque to King Manuel I and on the Martini globe of 1512, overtaking the official name “Land of the Holy Cross”. Chroniclers such as João de Barros harshly criticized replacing the symbol of the cross with “a wood that dyes cloth”, blaming it on the devil."
+    },
+    "BRA-003": {
+      "title": "Was feijoada born in the slave quarters?",
+      "guidance": "Investigate the popular story that feijoada was created by enslaved people from leftover pork, what documents and historians say, and how the dish became a national symbol.",
+      "curiosity": "The oldest references to feijoada have nothing to do with enslaved people or slave quarters, but with restaurants frequented by the urban slave-owning elite of the nineteenth century. Researchers have found no records of the dish before that century, and the folklorist Câmara Cascudo saw it as “an acculturated model of the Portuguese cozido”."
+    },
+    "BRA-004": {
+      "title": "The Vaccine Revolt",
+      "guidance": "Investigate the context of compulsory smallpox vaccination in Rio de Janeiro in 1904, the urban reforms of the time, and why the revolt combines public health, authoritarianism and popular discontent.",
+      "curiosity": "Between 10 and 16 November 1904, a revolt against compulsory smallpox vaccination paralyzed Rio de Janeiro. The official toll was 30 dead, 110 injured, 945 arrested and 461 deported to Acre, and the government suspended the requirement. In 1908, a smallpox epidemic killed nearly 6,400 people in the city."
+    },
+    "BRA-005": {
+      "title": "Luzia and the peopling of the Americas",
+      "guidance": "Investigate the discovery of Luzia in Lagoa Santa (Minas Gerais), the debate over who the first inhabitants of the Americas were, and how new genetic analyses and the National Museum fire have shaped this story.",
+      "curiosity": "Luzia, about 11,000 years old, is the oldest human fossil found in Brazil and one of the oldest in the Americas. When the National Museum caught fire on 2 September 2018, it was feared she had been lost. Weeks later, researchers announced that they had recovered at least 80% of her skull from the rubble."
+    },
+    "BRA-006": {
+      "title": "Santos-Dumont and the 14-bis",
+      "guidance": "Investigate the flights of the 14-bis in Paris in 1906, why they were seen as milestones of aviation, and the dispute with the Wright brothers over who flew first.",
+      "curiosity": "On 12 November 1906, in Paris, Santos-Dumont flew 220 meters in the 14-bis in about 22 seconds. In Europe, his flights are remembered as the first officially witnessed unaided takeoffs and flights, and some argue that the 14-bis, rather than the Wrights' 1903 Flyer, was the first true airplane."
+    },
+    "BRA-007": {
+      "title": "The Maracanazo",
+      "guidance": "Investigate the deciding match of the 1950 World Cup between Brazil and Uruguay, why Brazil was the favorite, and how the defeat marked football and national memory.",
+      "curiosity": "On 16 July 1950, more than 170,000 people went to the Maracanã, and Brazil needed only a draw to win its first World Cup. Friaça opened the scoring, but Uruguay's Schiaffino and Ghiggia turned the game around. The 2–1 defeat became known as the Maracanazo."
+    },
+    "BRA-008": {
+      "title": "The return of the humpbacks",
+      "guidance": "Investigate how whaling drastically reduced the humpback whales that breed off the Brazilian coast, what allowed their recovery, and why the case is seen as both an example and a warning for conservation.",
+      "curiosity": "Whaling reduced the western South Atlantic humpbacks to only about 450 animals. After whaling stopped, the population recovered, and a study published in 2019 estimated that it had reached 25,000 individuals, close to its numbers before whaling."
+    },
+    "BRA-009": {
+      "title": "Fordlândia",
+      "guidance": "Investigate why Henry Ford built a town in the Amazon to produce rubber, what went wrong in farming and in relations with the workers, and what the failure teaches about transplanting models.",
+      "curiosity": "In August 1928, two Ford ships left for the Amazon to set up the plantations of Fordlândia and, later, Belterra. A leaf fungus and pests such as leaf-cutter ants ruined the plans, and production fell far short of the 38,000 tons Ford needed each year. In the end, the company handed everything over to the Brazilian government for a mere 250,000 dollars."
+    },
+    "BRA-010": {
+      "title": "The demographic impact of the Paraguayan War",
+      "guidance": "Investigate the estimates of Paraguay's population losses in the war against Brazil, Argentina and Uruguay (1864–1870), why they vary so much, and what the debate reveals about historical sources.",
+      "curiosity": "Estimates of how much of its population Paraguay lost in the war vary enormously. The historian Vera Blinn Reber calculated between 7% and 18.5%. In 1999, Thomas Whigham and Barbara Potthast analyzed a newly found 1870 census and concluded that the true loss appears to have reached 60% to 69% of the prewar population."
     }
   }
 }

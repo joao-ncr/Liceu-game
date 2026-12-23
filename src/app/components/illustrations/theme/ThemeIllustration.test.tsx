@@ -171,6 +171,17 @@ describe('ThemeIllustration', () => {
     expect(dress()).toHaveAttribute('data-era', '1');
   });
 
+  it('Brasil: o ponteiro percorre o salto da jubarte (mais alta no meio)', () => {
+    const { container, svg } = renderArt('brasil', 'live');
+    const lift = () => Number(container.querySelector('[data-lift]')?.getAttribute('data-lift'));
+    fireEvent.pointerMove(svg, { clientX: 40, clientY: 120 });
+    expect(lift()).toBe(0);
+    fireEvent.pointerMove(svg, { clientX: 160, clientY: 120 });
+    expect(lift()).toBe(74);
+    fireEvent.pointerMove(svg, { clientX: 280, clientY: 120 });
+    expect(lift()).toBe(0);
+  });
+
   it('todas renderizam nos três modos sem erro', () => {
     for (const id of subcategories) {
       for (const mode of ['intro', 'still', 'live'] as const) {

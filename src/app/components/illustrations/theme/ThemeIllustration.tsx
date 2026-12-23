@@ -3,6 +3,7 @@ import { AiArt } from './AiArt';
 import { ArchitectureArt } from './ArchitectureArt';
 import type { ArtProps } from './ArtFrame';
 import { BiologyArt } from './BiologyArt';
+import { BrazilArt } from './BrazilArt';
 import { ChemistryArt } from './ChemistryArt';
 import { CinemaArt } from './CinemaArt';
 import { ComputerEngineeringArt } from './ComputerEngineeringArt';
@@ -33,6 +34,7 @@ const ART_BY_SUBCATEGORY: Readonly<Record<string, ComponentType<ArtProps>>> = {
   filosofia: PhilosophyArt,
   historia: HistoryArt,
   'cortes-e-dinastias': CourtsArt,
+  brasil: BrazilArt,
   cinema: CinemaArt,
   arquitetura: ArchitectureArt,
   moda: FashionArt,

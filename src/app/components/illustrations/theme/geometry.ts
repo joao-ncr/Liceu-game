@@ -294,3 +294,15 @@ export function silhouetteAt(t: number): Silhouette {
 export function eraAt(t: number): number {
   return Math.round(clamp(t, 0, 1) * (SILHOUETTES.length - 1));
 }
+
+// ---------- Brasil: salto de uma jubarte ----------
+
+/**
+ * Posição da baleia ao longo de um salto, de 0 (saindo da água) a 1 (voltando): a altura
+ * segue uma parábola (máxima no meio), o corpo avança e o ângulo do focinho vai de
+ * apontado para cima a apontado para baixo.
+ */
+export function breach(progress: number, height: number, travel: number) {
+  const p = clamp(progress, 0, 1);
+  return { lift: 4 * height * p * (1 - p), dx: (p - 0.5) * travel, noseUp: 50 - 100 * p };
+}

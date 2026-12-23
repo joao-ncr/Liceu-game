@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  breach,
   eraAt,
   forwardPass,
   halfAdder,
@@ -236,5 +237,21 @@ describe('silhuetas de épocas (Moda)', () => {
 
   it('indica a época mais próxima', () => {
     expect([0, 0.1, 0.2, 0.5, 0.8, 1].map(eraAt)).toEqual([0, 0, 1, 2, 2, 3]);
+  });
+});
+
+describe('salto da jubarte (Brasil)', () => {
+  it('sai da água, atinge a altura máxima no meio e volta', () => {
+    expect(breach(0, 60, 80).lift).toBe(0);
+    expect(breach(0.5, 60, 80).lift).toBe(60);
+    expect(breach(1, 60, 80).lift).toBe(0);
+    expect(breach(0.25, 60, 80).lift).toBeCloseTo(breach(0.75, 60, 80).lift);
+  });
+
+  it('avança e inclina o corpo de focinho para cima a focinho para baixo', () => {
+    expect(breach(0, 60, 80)).toMatchObject({ dx: -40, noseUp: 50 });
+    expect(breach(0.5, 60, 80)).toMatchObject({ dx: 0, noseUp: 0 });
+    expect(breach(1, 60, 80)).toMatchObject({ dx: 40, noseUp: -50 });
+    expect(breach(3, 60, 80)).toEqual(breach(1, 60, 80));
   });
 });

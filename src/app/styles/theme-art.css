@@ -102,6 +102,9 @@
 .ta-kin--on { fill: var(--color-moss); }
 .ta-kin-link--on { stroke: var(--color-ochre-deep); stroke-width: 2.2; }
 
+/* Brasil: o mar deixa ver, esmaecida, a parte da baleia que ainda está na água. */
+.ta-sea { fill: var(--color-sage); opacity: 0.55; }
+
 .ta-kin,
 .ta-lamp,
 .ta-neuron,

@@ -59,6 +59,10 @@
         {
           "id": "cortes-e-dinastias",
           "name": "Cortes e Dinastias"
+        },
+        {
+          "id": "brasil",
+          "name": "Brasil"
         }
       ]
     },
@@ -2174,6 +2178,136 @@
       },
       "categoryId": "artes-e-cultura",
       "subcategoryId": "moda",
+      "difficulty": "hard"
+    },
+    {
+      "id": "BRA-001",
+      "title": "A caça às baleias no Brasil colonial",
+      "guidance": "Investigue como funcionavam as armações baleeiras do período colonial, para que serviam o óleo e outros produtos da baleia e como a caça persistiu no litoral brasileiro até o século XX.",
+      "curiosity": "A caça às baleias durou quase quatro séculos no Brasil, de 1603 a 1987. Nos anos 1980, o fechamento da fábrica de um grupo japonês em Costinha, na Paraíba, ameaçava 326 empregos diretos. Pressionado por ambientalistas e pela opinião pública, o governo Sarney proibiu definitivamente a caça pela Lei 7.643, de dezembro de 1987.",
+      "source": {
+        "label": "Topoi (UFRJ) — Duarte Filho e Aguiar (2014), Baleias e ecologistas na Paraíba",
+        "url": "https://revistas.ufrj.br/index.php/topoi/article/view/70594"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "brasil",
+      "difficulty": "easy"
+    },
+    {
+      "id": "BRA-002",
+      "title": "Por que o Brasil se chama Brasil?",
+      "guidance": "Investigue os primeiros nomes dados à terra pelos portugueses, a relação do nome “Brasil” com o pau-brasil e o comércio de tinta vermelha e as hipóteses alternativas sobre sua origem.",
+      "curiosity": "No início do século XVI, o termo “Brasil” apareceu numa carta de Afonso de Albuquerque a D. Manuel I e no globo de Martini, de 1512, superando o nome oficial “Terra de Santa Cruz”. Cronistas como João de Barros criticaram duramente a troca do símbolo da cruz por um “pau que tinge panos”, atribuindo-a à obra do demônio.",
+      "source": {
+        "label": "Antíteses (UEL) — Almeida (2022), De “Ilha da Vera Cruz” a “Brasil”: revisitação à origem do nome",
+        "url": "https://ojs.uel.br/revistas/uel/index.php/antiteses/article/view/45637"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "brasil",
+      "difficulty": "easy"
+    },
+    {
+      "id": "BRA-003",
+      "title": "A feijoada nasceu na senzala?",
+      "guidance": "Investigue a versão popular de que a feijoada teria sido criada por escravizados com sobras de carne de porco, o que dizem os documentos e os historiadores e como o prato virou símbolo nacional.",
+      "curiosity": "As referências mais antigas à feijoada não têm relação com escravizados ou senzalas, e sim com restaurantes frequentados pela elite escravocrata urbana do século XIX. Pesquisadores não encontraram registros do prato antes desse século, e o folclorista Câmara Cascudo o via como “um modelo aculturativo do cozido português”.",
+      "source": {
+        "label": "História & Perspectivas (UFU) — Karls, Karls e Melo (2018), Tipicamente nacional? A feijoada no Rio de Janeiro oitocentista",
+        "url": "https://seer.ufu.br/index.php/historiaperspectivas/article/download/46643/25141/192706"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "brasil",
+      "difficulty": "medium"
+    },
+    {
+      "id": "BRA-004",
+      "title": "Revolta da Vacina",
+      "guidance": "Investigue o contexto da vacinação obrigatória contra a varíola no Rio de Janeiro de 1904, as reformas urbanas da época e por que a revolta mistura saúde pública, autoritarismo e insatisfação popular.",
+      "curiosity": "Entre 10 e 16 de novembro de 1904, uma revolta contra a vacinação obrigatória contra a varíola paralisou o Rio de Janeiro. O saldo oficial foi de 30 mortos, 110 feridos, 945 presos e 461 deportados para o Acre, e o governo suspendeu a obrigatoriedade. Em 1908, uma epidemia de varíola matou quase 6,4 mil pessoas na cidade.",
+      "source": {
+        "label": "BBC News Brasil, via Correio Braziliense — Revolta da Vacina: como lei de vacinação obrigatória provocou caos no Rio de Janeiro (2024)",
+        "url": "https://www.correiobraziliense.com.br/mundo/2024/10/6977596-revolta-da-vacina-como-lei-de-vacinacao-obrigatoria-provocou-caos-no-rio-de-janeiro.html"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "brasil",
+      "difficulty": "medium"
+    },
+    {
+      "id": "BRA-005",
+      "title": "Luzia e o povoamento das Américas",
+      "guidance": "Investigue a descoberta de Luzia em Lagoa Santa (MG), o debate sobre quem foram os primeiros habitantes das Américas e como novas análises genéticas e o incêndio do Museu Nacional marcaram essa história.",
+      "curiosity": "Luzia, com cerca de 11 mil anos, é o fóssil humano mais antigo encontrado no Brasil e um dos mais antigos das Américas. Quando o Museu Nacional pegou fogo, em 2 de setembro de 2018, temeu-se que ela tivesse se perdido. Semanas depois, os pesquisadores anunciaram ter resgatado dos escombros pelo menos 80% do seu crânio.",
+      "source": {
+        "label": "Revista Pesquisa FAPESP — Maior parte do crânio de Luzia é encontrada (2018)",
+        "url": "https://revistapesquisa.fapesp.br/maior-parte-do-cranio-de-luzia-e-encontrada/"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "brasil",
+      "difficulty": "hard"
+    },
+    {
+      "id": "BRA-006",
+      "title": "Santos Dumont e o 14-Bis",
+      "guidance": "Investigue os voos do 14-Bis em Paris, em 1906, por que foram considerados marcos da aviação e a disputa com os irmãos Wright sobre quem voou primeiro.",
+      "curiosity": "Em 12 de novembro de 1906, em Paris, Santos Dumont voou 220 metros com o 14-Bis em cerca de 22 segundos. Na Europa, seus voos são lembrados como os primeiros com decolagem sem ajuda oficialmente testemunhados, e há quem defenda que o 14-Bis, e não o Flyer dos Wright, de 1903, foi o primeiro avião de verdade.",
+      "source": {
+        "label": "Santos-Dumont 14-bis — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Santos-Dumont_14-bis"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "brasil",
+      "difficulty": "easy"
+    },
+    {
+      "id": "BRA-007",
+      "title": "O Maracanazo",
+      "guidance": "Investigue a decisão da Copa do Mundo de 1950 entre Brasil e Uruguai, por que o Brasil era favorito e como a derrota marcou o futebol e a memória nacional.",
+      "curiosity": "Em 16 de julho de 1950, mais de 170 mil pessoas foram ao Maracanã, e ao Brasil bastava um empate para ganhar seu primeiro Mundial. Friaça abriu o placar, mas os uruguaios Schiaffino e Ghiggia viraram o jogo. A derrota por 2 a 1 ficou conhecida como Maracanazo.",
+      "source": {
+        "label": "CBF — Brasil nas Copas: 1950, vice-campeão no Maracanã",
+        "url": "https://www.cbf.com.br/selecao-brasileira/noticias/selecao-masculina/a/brasil-nas-copas-1950-vice-campeao-no-maracana"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "brasil",
+      "difficulty": "easy"
+    },
+    {
+      "id": "BRA-008",
+      "title": "A volta das jubartes",
+      "guidance": "Investigue como a caça reduziu drasticamente as baleias-jubarte que se reproduzem na costa brasileira, o que permitiu sua recuperação e por que o caso é visto como exemplo, e alerta, para a conservação.",
+      "curiosity": "A caça às baleias reduziu as jubartes do Atlântico Sul ocidental a apenas cerca de 450 animais. Depois que a caça foi interrompida, a população se recuperou, e um estudo publicado em 2019 estimou que ela chegou a 25 mil indivíduos, perto do número existente antes da caça às baleias.",
+      "source": {
+        "label": "University of Washington News — população de jubartes cresce depois de quase ser extinta (2019)",
+        "url": "https://www.washington.edu/news/2019/10/21/humpback-whale-population-on-the-rise-after-near-miss-with-extinction/"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "brasil",
+      "difficulty": "medium"
+    },
+    {
+      "id": "BRA-009",
+      "title": "Fordlândia",
+      "guidance": "Investigue por que Henry Ford criou uma cidade na Amazônia para produzir borracha, o que deu errado na agricultura e na relação com os trabalhadores e o que o fracasso ensina sobre transplantar modelos.",
+      "curiosity": "Em agosto de 1928, dois navios da Ford partiram rumo à Amazônia para criar as plantações de Fordlândia e, depois, de Belterra. Um fungo das folhas e pragas como a saúva arruinaram os planos, e a produção ficou muito abaixo das 38 mil toneladas anuais de que a Ford precisava. No fim, a empresa entregou tudo ao governo brasileiro por apenas 250 mil dólares.",
+      "source": {
+        "label": "The Henry Ford — Ford Rubber Plantations in Brazil",
+        "url": "https://www.thehenryford.org/collections-and-research/digital-resources/popular-topics/brazilian-rubber-plantations"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "brasil",
+      "difficulty": "medium"
+    },
+    {
+      "id": "BRA-010",
+      "title": "O impacto demográfico da Guerra do Paraguai",
+      "guidance": "Investigue as estimativas de perdas populacionais do Paraguai na guerra contra Brasil, Argentina e Uruguai (1864–1870), por que elas variam tanto e o que o debate revela sobre fontes históricas.",
+      "curiosity": "As estimativas de quanto o Paraguai perdeu de sua população na guerra variam enormemente. A historiadora Vera Blinn Reber calculou entre 7% e 18,5%. Em 1999, Thomas Whigham e Barbara Potthast analisaram um censo de 1870 recém-encontrado e concluíram que a perda real parece ter chegado a 60% a 69% da população anterior ao conflito.",
+      "source": {
+        "label": "Paraguayan War casualties — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Paraguayan_War_casualties"
+      },
+      "categoryId": "humanidades",
+      "subcategoryId": "brasil",
       "difficulty": "hard"
     }
   ]
