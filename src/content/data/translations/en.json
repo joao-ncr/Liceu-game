@@ -14,6 +14,7 @@
     "computacao": "Computing",
     "engenharia": "Engineering",
     "inteligencia-artificial": "Artificial Intelligence",
+    "engenharia-da-computacao": "Computer Engineering",
     "filosofia": "Philosophy",
     "historia": "History",
     "cinema": "Film",
@@ -671,6 +672,56 @@
       "title": "The alignment problem",
       "guidance": "Investigate the difficulty of ensuring that highly capable AI systems pursue the goals we actually intend, examples of badly specified goals, and the approaches proposed to deal with this.",
       "curiosity": "In 2003, the philosopher Nick Bostrom imagined a superintelligence whose only goal was to manufacture as many paperclips as possible. With no other values, it could start transforming all of Earth, and then increasing portions of space, into paperclip factories. The danger in the example is not malice, but a goal followed to the letter."
+    },
+    "ECP-001": {
+      "title": "The first computer “bug”",
+      "guidance": "Investigate the origin of the term “bug” for system faults, the moth episode in the Harvard Mark II computer, and how errors are found and fixed in software and hardware.",
+      "curiosity": "Around 1947, the Harvard Mark II team found a moth and taped it into the logbook with the note “First actual case of bug being found”. The joke only worked because “bug” had already been engineering jargon for defects since at least the 1870s."
+    },
+    "ECP-002": {
+      "title": "The ENIAC programmers",
+      "guidance": "Investigate who programmed ENIAC, what it was like to program a machine without programming languages, and why these women's work was forgotten for decades.",
+      "curiosity": "Six women programmed ENIAC, among them Jean Jennings Bartik and Betty Holberton. The articles and photos published about the machine's debut in 1946 showed only men, and the women were not even invited to the celebratory dinner. Recognition came in 1997, when they were inducted into the Women in Technology International Hall of Fame."
+    },
+    "ECP-003": {
+      "title": "The millennium bug (Y2K)",
+      "guidance": "Investigate why so many systems stored the year with only two digits, what risks this posed for the turn of 2000, and why people still debate whether the problem was overblown or well solved.",
+      "curiosity": "Early programmers stored the year with two digits to save memory, and “00” could be read as 1900. The United States alone spent about 100 billion dollars on fixes. Since almost nothing failed at the turn of the year, some called the whole thing a hoax; others, proof that the effort had worked."
+    },
+    "ECP-004": {
+      "title": "The von Neumann architecture",
+      "guidance": "Investigate the idea of storing programs and data in the same memory, why it still shapes almost every computer, and what the “von Neumann bottleneck” is.",
+      "curiosity": "The 1945 report that gave the first published description of a stored-program computer circulated with only John von Neumann's name, although some on the EDVAC team said the ideas came from joint meetings. Its circulation was ruled a public disclosure, which made Eckert and Mauchly's patent unenforceable."
+    },
+    "ECP-005": {
+      "title": "Spectre and Meltdown",
+      "guidance": "Investigate how speculative execution speeds up processors, why it opened loopholes for reading other programs' data, and the trade-off between performance and security in hardware design.",
+      "curiosity": "Meltdown was discovered independently by three teams, including Google Project Zero, and Spectre by two people. Both exploit speculative execution, a performance trick of modern processors. According to the researchers, almost every system is affected by Spectre, which was confirmed on Intel, AMD and ARM chips."
+    },
+    "ECP-006": {
+      "title": "The invention of the QR code",
+      "guidance": "Investigate how the QR code stores information in light and dark modules, why it can be read quickly and from any angle, and how it moved from factories into everyday life.",
+      "curiosity": "The QR code was invented in 1994 by Masahiro Hara of the Japanese company Denso Wave to label automobile parts and keep track of their types and numbers in factories. The design of the code was influenced by the black and white stones of the Go board, the ancient strategy game."
+    },
+    "ECP-007": {
+      "title": "How does a USB flash drive work?",
+      "guidance": "Investigate how flash memory stores data without power by trapping electric charges in transistors, why it wears out with use, and how it replaced floppy disks and CDs.",
+      "curiosity": "Flash memory was born at Toshiba, in a project led by the engineer Fujio Masuoka. Looking for a catchy name, the team chose “flash” because of the chip's ability to erase data in an instant. Toshiba's first NAND flash memory, the family used today in USB drives, reached the market in 1989."
+    },
+    "ECP-008": {
+      "title": "The Apollo 11 computer",
+      "guidance": "Investigate what the Apollo guidance computer was like, with tiny memory by today's standards, and how its software coped with an overload during the Moon landing.",
+      "curiosity": "During the descent to the Moon in July 1969, the lunar module's computer raised alarm 1202, a sign of overload. Suspicion fell on a radar that, if it was active, could take up to 15% of the computer's time. Even so, enough commands got through to the rockets, and the software, adapting to the overload, saved the landing."
+    },
+    "ECP-009": {
+      "title": "The Pentium division bug",
+      "guidance": "Investigate how an incomplete table inside the processor produced wrong divisions in rare cases, how the problem became public, and why Intel's response became a classic case of crisis management.",
+      "curiosity": "In 1994, the number theory professor Thomas Nicely was researching reciprocals of twin primes when he noticed wrong divisions on the Pentium. Intel blamed the flaw on five entries left out of a table inside the chip. Replacing the processors cost 475 million dollars, over a billion in current dollars."
+    },
+    "ECP-010": {
+      "title": "Stuxnet",
+      "guidance": "Investigate how malicious code managed to sabotage physical equipment, why it is considered a milestone of cyberwarfare, and what security and diplomatic dilemmas it raised.",
+      "curiosity": "Discovered in 2010, Stuxnet was a 500-kilobyte worm that infected at least 14 industrial sites in Iran, including a uranium-enrichment plant. It targeted the Siemens software that controlled centrifuges and made them tear themselves apart without the operators noticing. It is regarded as the first cyberweapon to destroy industrial infrastructure."
     }
   }
 }

@@ -92,6 +92,12 @@
 .ta-neuron--on { fill: var(--color-ochre); }
 .ta-edge--on { stroke: var(--color-ochre-deep); stroke-width: 2; }
 
+/* Engenharia da Computação: bits ligados nas entradas, fios e lâmpadas de saída. */
+.ta-lamp { fill: var(--color-paper-raised); }
+.ta-lamp--on { fill: var(--color-ochre); }
+.ta-wire--on { stroke: var(--color-ochre-deep); stroke-width: 2.2; }
+
+.ta-lamp,
 .ta-neuron,
 .ta-liquid,
 .ta-seat,

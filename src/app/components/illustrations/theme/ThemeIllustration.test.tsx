@@ -135,6 +135,19 @@ describe('ThemeIllustration', () => {
     expect(winner()).toBe('0');
   });
 
+  it('Engenharia da Computação: cada toque avança a tabela-verdade do meio-somador', () => {
+    const { container, svg } = renderArt('engenharia-da-computacao', 'live');
+    const bit = (selector: string) => container.querySelector(selector)?.getAttribute('data-on');
+    const state = () => [bit('[data-input="a"]'), bit('[data-input="b"]'), bit('[data-lamp="sum"]'), bit('[data-lamp="carry"]')];
+    expect(state()).toEqual(['0', '1', '1', '0']);
+    fireEvent.pointerDown(svg);
+    expect(state()).toEqual(['1', '0', '1', '0']);
+    fireEvent.pointerDown(svg);
+    expect(state()).toEqual(['1', '1', '0', '1']);
+    fireEvent.pointerDown(svg);
+    expect(state()).toEqual(['0', '0', '0', '0']);
+  });
+
   it('todas renderizam nos três modos sem erro', () => {
     for (const id of subcategories) {
       for (const mode of ['intro', 'still', 'live'] as const) {

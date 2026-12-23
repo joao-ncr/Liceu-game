@@ -37,6 +37,10 @@
         {
           "id": "inteligencia-artificial",
           "name": "Inteligência Artificial"
+        },
+        {
+          "id": "engenharia-da-computacao",
+          "name": "Engenharia da Computação"
         }
       ]
     },
@@ -1772,6 +1776,136 @@
       },
       "categoryId": "tecnologia",
       "subcategoryId": "inteligencia-artificial",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ECP-001",
+      "title": "O primeiro “bug” de computador",
+      "guidance": "Investigue a origem do termo “bug” para falhas em sistemas, o episódio da mariposa no computador Harvard Mark II e como se procuram e corrigem erros em software e hardware.",
+      "curiosity": "Por volta de 1947, a equipe do computador Harvard Mark II encontrou uma mariposa e a colou no caderno de registros com a anotação “primeiro caso real de bug encontrado”. A piada só fazia sentido porque “bug” já era jargão de engenharia para defeitos desde pelo menos a década de 1870.",
+      "source": {
+        "label": "Bug (engineering) — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/Bug_(engineering)"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia-da-computacao",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ECP-002",
+      "title": "As programadoras do ENIAC",
+      "guidance": "Investigue quem programou o ENIAC, como era programar uma máquina sem linguagens de programação e por que o trabalho dessas mulheres ficou esquecido por décadas.",
+      "curiosity": "Seis mulheres programaram o ENIAC, entre elas Jean Jennings Bartik e Betty Holberton. Nas reportagens e fotos publicadas sobre a estreia da máquina, em 1946, só apareciam homens, e elas nem foram convidadas para o jantar de comemoração. O reconhecimento veio em 1997, com a entrada no Hall da Fama da Women in Technology International.",
+      "source": {
+        "label": "Penn Today (University of Pennsylvania) — as programadoras do ENIAC no aniversário da máquina (2019)",
+        "url": "https://penntoday.upenn.edu/news/eniacs-anniversary-nod-its-female-computers"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia-da-computacao",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ECP-003",
+      "title": "O bug do milênio (Y2K)",
+      "guidance": "Investigue por que tantos sistemas guardavam o ano com apenas dois dígitos, que riscos isso trazia para a virada para 2000 e por que até hoje se discute se o problema foi exagerado ou bem resolvido.",
+      "curiosity": "Os primeiros programadores registravam o ano com dois dígitos para economizar memória, e “00” poderia ser lido como 1900. Só os Estados Unidos gastaram cerca de 100 bilhões de dólares em correções. Como quase nada falhou na virada, uns chamaram tudo de farsa; outros, de prova de que o esforço funcionou.",
+      "source": {
+        "label": "TIME — a história do bug do milênio (2019)",
+        "url": "https://time.com/5752129/y2k-bug-history/"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia-da-computacao",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ECP-004",
+      "title": "A arquitetura de von Neumann",
+      "guidance": "Investigue a ideia de guardar programas e dados na mesma memória, por que ela ainda organiza quase todos os computadores e o que é o “gargalo de von Neumann”.",
+      "curiosity": "O relatório de 1945 que trouxe a primeira descrição publicada de um computador de programa armazenado circulou só com o nome de John von Neumann, embora parte da equipe do EDVAC dissesse que as ideias vinham de reuniões conjuntas. Sua circulação foi considerada divulgação pública e inviabilizou a patente de Eckert e Mauchly.",
+      "source": {
+        "label": "First Draft of a Report on the EDVAC — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/First_Draft_of_a_Report_on_the_EDVAC"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia-da-computacao",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ECP-005",
+      "title": "Spectre e Meltdown",
+      "guidance": "Investigue como a execução especulativa acelera os processadores, por que ela abriu brechas para ler dados de outros programas e qual é o dilema entre desempenho e segurança no projeto de hardware.",
+      "curiosity": "O Meltdown foi descoberto de forma independente por três equipes, incluindo o Project Zero, do Google, e o Spectre, por duas pessoas. Ambos exploram a execução especulativa, um truque de desempenho dos processadores modernos. Segundo os pesquisadores, quase todo sistema é afetado pelo Spectre, confirmado em chips da Intel, da AMD e da ARM.",
+      "source": {
+        "label": "Graz University of Technology — Meltdown and Spectre",
+        "url": "https://meltdownattack.com/"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia-da-computacao",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ECP-006",
+      "title": "A invenção do QR Code",
+      "guidance": "Investigue como o QR Code guarda informação em módulos claros e escuros, por que ele pode ser lido rápido e de qualquer ângulo e como saiu das fábricas para o cotidiano.",
+      "curiosity": "O QR Code foi inventado em 1994 por Masahiro Hara, da empresa japonesa Denso Wave, para etiquetar peças de automóveis e controlar seus tipos e quantidades nas fábricas. O desenho do código foi influenciado pelas pedras pretas e brancas do tabuleiro de Go, o antigo jogo de estratégia.",
+      "source": {
+        "label": "QR code — Wikipedia (en)",
+        "url": "https://en.wikipedia.org/wiki/QR_code"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia-da-computacao",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ECP-007",
+      "title": "Como funciona um pendrive?",
+      "guidance": "Investigue como a memória flash guarda dados sem energia, prendendo cargas elétricas em transistores, por que ela se desgasta com o uso e como substituiu disquetes e CDs.",
+      "curiosity": "A memória flash nasceu na Toshiba, num projeto do engenheiro Fujio Masuoka. Em busca de um nome chamativo, a equipe escolheu “flash” por causa da capacidade do chip de apagar dados num instante. A primeira memória flash do tipo NAND da Toshiba, a família usada hoje em pendrives, chegou ao mercado em 1989.",
+      "source": {
+        "label": "IEEE Spectrum — Chip Hall of Fame: Toshiba NAND Flash Memory",
+        "url": "https://spectrum.ieee.org/chip-hall-of-fame-toshiba-nand-flash-memory"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia-da-computacao",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ECP-008",
+      "title": "O computador da Apollo 11",
+      "guidance": "Investigue como era o computador de orientação da Apollo, com memória mínima para os padrões atuais, e como seu software lidou com uma sobrecarga durante o pouso na Lua.",
+      "curiosity": "Durante a descida na Lua, em julho de 1969, o computador do módulo lunar disparou o alarme 1202, sinal de sobrecarga. A suspeita recaiu sobre um radar que, se estivesse ativo, poderia consumir até 15% do tempo do computador. Ainda assim, comandos suficientes chegavam aos foguetes, e o software, adaptando-se à sobrecarga, salvou o pouso.",
+      "source": {
+        "label": "MIT News — Don Eyles, do Laboratório de Instrumentação do MIT, sobre o pouso da Apollo 11 (2009)",
+        "url": "https://news.mit.edu/2009/apollo-eyles-0717"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia-da-computacao",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ECP-009",
+      "title": "O erro de divisão do Pentium",
+      "guidance": "Investigue como uma tabela incompleta dentro do processador gerava divisões erradas em casos raros, como o problema veio a público e por que a reação da Intel virou caso clássico de gestão de crise.",
+      "curiosity": "Em 1994, o professor de teoria dos números Thomas Nicely pesquisava inversos de primos gêmeos quando notou divisões erradas no Pentium. A Intel atribuiu a falha a cinco entradas omitidas de uma tabela interna do chip. A substituição dos processadores custou 475 milhões de dólares, mais de 1 bilhão em valores atuais.",
+      "source": {
+        "label": "Ken Shirriff — Intel’s $475 million error: the silicon behind the Pentium division bug (2024)",
+        "url": "https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia-da-computacao",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ECP-010",
+      "title": "Stuxnet",
+      "guidance": "Investigue como um código malicioso conseguiu sabotar equipamentos físicos, por que ele é considerado um marco da guerra cibernética e que dilemas de segurança e diplomacia ele levantou.",
+      "curiosity": "Descoberto em 2010, o Stuxnet era um worm de 500 kilobytes que infectou pelo menos 14 instalações industriais no Irã, incluindo uma usina de enriquecimento de urânio. Ele mirava o software da Siemens que controlava centrífugas e as fazia se despedaçar sem que os operadores percebessem. É visto como a primeira arma cibernética a destruir infraestrutura industrial.",
+      "source": {
+        "label": "IEEE Spectrum — The Real Story of Stuxnet",
+        "url": "https://spectrum.ieee.org/the-real-story-of-stuxnet"
+      },
+      "categoryId": "tecnologia",
+      "subcategoryId": "engenharia-da-computacao",
       "difficulty": "hard"
     }
   ]

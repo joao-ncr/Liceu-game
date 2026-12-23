@@ -5,6 +5,7 @@ import type { ArtProps } from './ArtFrame';
 import { BiologyArt } from './BiologyArt';
 import { ChemistryArt } from './ChemistryArt';
 import { CinemaArt } from './CinemaArt';
+import { ComputerEngineeringArt } from './ComputerEngineeringArt';
 import { ComputingArt } from './ComputingArt';
 import { EconomicsArt } from './EconomicsArt';
 import { EngineeringArt } from './EngineeringArt';
@@ -26,6 +27,7 @@ const ART_BY_SUBCATEGORY: Readonly<Record<string, ComponentType<ArtProps>>> = {
   computacao: ComputingArt,
   engenharia: EngineeringArt,
   'inteligencia-artificial': AiArt,
+  'engenharia-da-computacao': ComputerEngineeringArt,
   filosofia: PhilosophyArt,
   historia: HistoryArt,
   cinema: CinemaArt,

@@ -15,7 +15,7 @@ const countWords = (text: string): number => text.trim().split(/\s+/).length;
 // aprovação do PO; os totais esperados derivam dela (10 temas por subcategoria: 4 fáceis, 4 médios, 2 difíceis).
 const APPROVED_TAXONOMY = [
   ['Ciências', ['Matemática', 'Física', 'Química', 'Biologia']],
-  ['Tecnologia', ['Computação', 'Engenharia', 'Inteligência Artificial']],
+  ['Tecnologia', ['Computação', 'Engenharia', 'Inteligência Artificial', 'Engenharia da Computação']],
   ['Humanidades', ['Filosofia', 'História']],
   ['Artes e Cultura', ['Cinema', 'Arquitetura']],
   ['Sociedade', ['Economia', 'Política']],

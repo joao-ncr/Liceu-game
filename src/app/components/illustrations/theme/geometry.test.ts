@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   forwardPass,
+  halfAdder,
   helix,
   hemicycleSeats,
   indicatorState,
+  inputsAt,
   largestRemainder,
   marketEquilibrium,
   phAt,
@@ -157,5 +159,25 @@ describe('propagação na rede neural (Inteligência Artificial)', () => {
     const { output } = forwardPass(0);
     expect(output[0]).toBeCloseTo(1.15);
     expect(output[1]).toBeCloseTo(-0.12);
+  });
+});
+
+describe('meio-somador (Engenharia da Computação)', () => {
+  it('segue a tabela-verdade da soma de dois bits', () => {
+    expect(halfAdder(0, 0)).toEqual({ sum: 0, carry: 0 });
+    expect(halfAdder(0, 1)).toEqual({ sum: 1, carry: 0 });
+    expect(halfAdder(1, 0)).toEqual({ sum: 1, carry: 0 });
+    expect(halfAdder(1, 1)).toEqual({ sum: 0, carry: 1 });
+  });
+
+  it('percorre as quatro entradas em ciclo', () => {
+    expect([0, 1, 2, 3, 4, -1].map(inputsAt)).toEqual([
+      { a: 0, b: 0 },
+      { a: 0, b: 1 },
+      { a: 1, b: 0 },
+      { a: 1, b: 1 },
+      { a: 0, b: 0 },
+      { a: 1, b: 1 },
+    ]);
   });
 });

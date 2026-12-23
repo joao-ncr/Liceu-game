@@ -207,3 +207,18 @@ export function forwardPass(activeInput: number) {
   const winner = output.reduce((best, value, i) => (value > (output[best] ?? -Infinity) ? i : best), 0);
   return { inputs, hidden, output, winner };
 }
+
+// ---------- Engenharia da Computação: meio-somador ----------
+
+export type Bit = 0 | 1;
+
+/** Soma de dois bits com portas lógicas: soma = A XOR B, vai-um = A AND B. */
+export function halfAdder(a: Bit, b: Bit): { sum: Bit; carry: Bit } {
+  return { sum: (a ^ b) as Bit, carry: (a & b) as Bit };
+}
+
+/** As quatro combinações de entrada, na ordem da tabela-verdade (00, 01, 10, 11). */
+export function inputsAt(step: number): { a: Bit; b: Bit } {
+  const index = ((step % 4) + 4) % 4;
+  return { a: (index >> 1) as Bit, b: (index & 1) as Bit };
+}
