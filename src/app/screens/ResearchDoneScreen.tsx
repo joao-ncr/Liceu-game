@@ -3,6 +3,7 @@ import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/Button';
 import { Emblem } from '../components/Emblem';
 import { Icon } from '../components/Icon';
+import { SiteFooter } from '../components/SiteFooter';
 import { useI18n } from '../i18n/i18n';
 import { useHeadingFocus } from '../hooks/use-heading-focus';
 
@@ -19,7 +20,7 @@ export function ResearchDoneScreen({ presentationSeconds, onContinue }: Research
 
   return (
     <div className="screen screen--transition">
-      <BrandHeader>
+      <BrandHeader page="research">
         <p className="stage-duration">
           <Icon name="clock" size={20} />
           <span className="visually-hidden">{t.researchDone.presentationLength} </span>
@@ -27,7 +28,7 @@ export function ResearchDoneScreen({ presentationSeconds, onContinue }: Research
         </p>
       </BrandHeader>
       <main className="transition">
-        <Emblem icon="check" />
+        <Emblem sprite="hourglass" />
         <h1 ref={headingRef} tabIndex={-1}>
           {t.researchDone.title}
         </h1>
@@ -36,6 +37,7 @@ export function ResearchDoneScreen({ presentationSeconds, onContinue }: Research
           {t.researchDone.continue}
         </Button>
       </main>
+      <SiteFooter />
     </div>
   );
 }

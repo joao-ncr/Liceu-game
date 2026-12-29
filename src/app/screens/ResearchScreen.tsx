@@ -7,6 +7,7 @@ import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/Button';
 import { NotesPanel } from '../components/NotesPanel';
 import { hasThemeIllustration, ThemeIllustration } from '../components/illustrations/theme/ThemeIllustration';
+import { SiteFooter } from '../components/SiteFooter';
 import { StageTimer } from '../components/StageTimer';
 import { TopicHeading } from '../components/TopicHeading';
 import { useI18n } from '../i18n/i18n';
@@ -55,7 +56,7 @@ export function ResearchScreen({ match, countdown, now, view, notes, onNotesChan
 
   return (
     <div className="screen screen--research">
-      <BrandHeader>
+      <BrandHeader page="research">
         <StageTimer countdown={countdown} now={now} stageLabel={t.research.stage} />
       </BrandHeader>
 
@@ -80,6 +81,7 @@ export function ResearchScreen({ match, countdown, now, view, notes, onNotesChan
           </div>
         </footer>
       </main>
+      <SiteFooter scenery={false} />
     </div>
   );
 }

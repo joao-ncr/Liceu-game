@@ -6,38 +6,12 @@ import type { ReactNode } from 'react';
  */
 
 const STROKE_ICONS = {
-  book: (
-    <>
-      <path d="M3 5.5c2.8-1 5.8-.9 9 .8v13c-3.2-1.7-6.2-1.8-9-.8z" />
-      <path d="M21 5.5c-2.8-1-5.8-.9-9 .8v13c3.2-1.7 6.2-1.8 9-.8z" />
-    </>
-  ),
   'arrow-right': <path d="M5 12h14m-5-5 5 5-5 5" />,
   'arrow-left': <path d="M19 12H5m5-5-5 5 5 5" />,
   clock: (
     <>
       <circle cx="12" cy="12" r="8.5" />
       <path d="M12 7.5V12l3 2" />
-    </>
-  ),
-  leaf: (
-    <>
-      <path d="M5 19c0-8 5-13 14-14-.5 9-5.5 14-14 14z" />
-      <path d="M5 19c3-4 6-6.5 9.5-8.5" />
-    </>
-  ),
-  column: (
-    <>
-      <path d="M4 8.5 12 4l8 4.5z" />
-      <path d="M5 8.5h14M7 11v6.5M12 11v6.5M17 11v6.5M4.5 20h15" />
-    </>
-  ),
-  star: <path d="m12 4 2.4 5 5.4.6-4 3.8 1.1 5.4L12 16.1l-4.9 2.7 1.1-5.4-4-3.8 5.4-.6z" />,
-  check: <path d="m6.5 12.5 3.5 3.5 7.5-8" />,
-  mic: (
-    <>
-      <rect x="9" y="3.5" width="6" height="11" rx="3" />
-      <path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21m-3 0h6" />
     </>
   ),
   filter: <path d="M4 5.5h16l-6 7v5l-4 1.5v-6.5z" />,

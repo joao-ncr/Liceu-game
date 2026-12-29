@@ -36,7 +36,15 @@ Não há pontuação, ranking nem avaliação da apresentação. Cada partida é
 
 ## Stack tecnológica
 
-Vite · React · TypeScript (strict) · Zod · Vitest + Testing Library · ESLint. Fontes Source Serif 4 e Inter auto-hospedadas (`@fontsource-variable`, licença OFL-1.1, apenas subconjunto latin; sem CDN). Versões em [package.json](package.json). Justificativas e alternativas descartadas em [CLAUDE.md](CLAUDE.md#4-stack-e-justificativa).
+Vite · React · TypeScript (strict) · Zod · Vitest + Testing Library · ESLint. Fonte Source Serif 4 auto-hospedada nos títulos (`@fontsource-variable`, licença OFL-1.1, apenas subconjunto latin; sem CDN) e fontes do sistema no restante. Versões em [package.json](package.json). Justificativas e alternativas descartadas em [CLAUDE.md](CLAUDE.md#4-stack-e-justificativa).
+
+## Identidade visual e recursos gráficos
+
+O Liceu se apresenta como um pequeno site pessoal da internet de 1996–2004: céu estrelado, janelas de navegador, papel rasgado, selos 88×31, links sublinhados e pixel art.
+
+- **Toda a arte é original do projeto.** Os desenhos em pixel art são texto em [sprites.ts](src/app/components/pixel/sprites.ts) (cada caractere é um pixel); estrelas, papel e bosque são SVGs em `src/app/assets/`; bordas, botões, selos e recortes são CSS.
+- **Único recurso externo:** a fonte Source Serif 4 (SIL Open Font License 1.1).
+- **Referências consultadas, sem copiar arquivos ou código:** Space Jam (1996), Cameron's World, [sweetEMBED](https://sweetembed.neocities.org/) (sem licença declarada nas páginas consultadas) e [ThemeKings](https://www.themekings.net/) (permite alterar os modelos gratuitos, mas não trata de redistribuição).
 
 ## Arquitetura em alto nível
 
@@ -148,8 +156,8 @@ Existe:
 - Configuração aprovada das durações por dificuldade (`src/core/difficulty.ts`).
 - Catálogo editorial (5 categorias, 17 subcategorias, 170 temas: 10 por subcategoria, 4 fáceis/4 médios/2 difíceis), cada tema com curiosidade e fonte, com schema e validação de integridade (`src/content`).
 - Motor de filtragem e sorteio (`src/core/topic-draw.ts`): dificuldade obrigatória, categorias/subcategorias por união (nenhuma marcada = todas), sem repetição na sessão até esgotar os elegíveis, tratamento explícito de ausência de temas.
-- Identidade visual "Biblioteca Clássica Contemporânea": tokens, fontes auto-hospedadas e componentes base.
-- Home (ilustração editorial em SVG, regras em painel interno, links para GitHub, LinkedIn e documentação) e preparação da partida (cartões de dificuldade, filtros de categoria/subcategoria recolhidos, sorteio via `prepareMatch`, aviso de ausência de temas).
+- Identidade visual "Web Pessoal": tokens, texturas, pixel art própria e componentes base ([detalhes](#identidade-visual-e-recursos-gráficos)).
+- Home (logotipo sobre o globo, com regras em painel interno e links para GitHub, LinkedIn e documentação em volta) e preparação da partida (fichas de dificuldade, diretório de categorias/subcategorias recolhido, sorteio via `prepareMatch`, aviso de ausência de temas).
 - Tela de pesquisa: tema em destaque, cronômetro regressivo por prazo final (sem deriva, correto ao alternar abas), barra de progresso, alerta visual e anúncio único no último minuto, tempo restante no título da aba, encerramento antecipado e automático (exatamente uma vez).
 - Transição "Pesquisa concluída!" sem consumir tempo: o cronômetro da apresentação só começa em "Continuar".
 - Apresentação cronometrada (mesmo cronômetro, alerta e tratamento de abas), com encerramento antecipado ou automático.

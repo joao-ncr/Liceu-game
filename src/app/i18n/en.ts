@@ -16,10 +16,27 @@ export const EN: Messages = {
     newTab: '(opens in a new tab)',
   },
 
+  window: {
+    home: { title: 'Liceu - A little corner of the internet for curious minds', address: 'liceu://home' },
+    challenge: { title: 'Liceu - You have mail', address: 'liceu://challenge' },
+    setup: { title: 'Liceu - Directory', address: 'liceu://directory' },
+    research: { title: 'Liceu - Exploring the web', address: 'liceu://research' },
+    presentation: { title: 'Liceu - On air', address: 'liceu://presentation' },
+    curiosity: { title: 'Liceu - Almanac', address: 'liceu://almanac' },
+    final: { title: 'Liceu - End of the journey', address: 'liceu://end' },
+  },
+
+  footer: {
+    madeFor: 'Made for curious people.',
+    motto: 'Curiosity is a journey.',
+  },
+
   home: {
     tagline: 'Research. Learn. Present.',
     description: 'A game to explore curious topics, learn on your own and share what you discovered.',
     start: 'Start',
+    seal: 'Best viewed with curiosity',
+    badges: ['No sign-up', 'No ads', 'No ranking', 'Two languages'],
   },
 
   setup: {

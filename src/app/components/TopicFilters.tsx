@@ -2,7 +2,9 @@ import type { CatalogView } from '../../content/localize';
 import type { Category } from '../../content/schema';
 import { langIfDifferent } from '../i18n/lang';
 import { useI18n } from '../i18n/i18n';
+import { categorySprite } from './category-sprites';
 import { Icon } from './Icon';
+import { PixelSprite } from './pixel/PixelSprite';
 
 interface TopicFiltersProps {
   readonly categories: readonly Category[];
@@ -15,7 +17,7 @@ interface TopicFiltersProps {
 }
 
 /**
- * Painel expansível (recolhido por padrão) que apenas registra as seleções.
+ * Diretório expansível (recolhido por padrão) que apenas registra as seleções.
  * A interpretação delas (nenhuma = todas, categoria inclui subcategorias, união)
  * é responsabilidade exclusiva de filterTopics/drawTopic no núcleo.
  */
@@ -52,6 +54,9 @@ export function TopicFilters({
               <legend className="visually-hidden" lang={langOf(category.id)}>
                 {view.name(category.id).text}
               </legend>
+              <span className="filter-group__art">
+                <PixelSprite name={categorySprite(category.id)} scale={3} />
+              </span>
               <label className="checkbox checkbox--category">
                 <input
                   type="checkbox"

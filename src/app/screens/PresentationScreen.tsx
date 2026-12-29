@@ -7,6 +7,7 @@ import { Button } from '../components/Button';
 import { Emblem } from '../components/Emblem';
 import { NotesPanel } from '../components/NotesPanel';
 import { hasThemeIllustration, ThemeIllustration } from '../components/illustrations/theme/ThemeIllustration';
+import { SiteFooter } from '../components/SiteFooter';
 import { StageTimer } from '../components/StageTimer';
 import { useI18n } from '../i18n/i18n';
 import { useDocumentTitle } from '../hooks/use-document-title';
@@ -56,7 +57,7 @@ export function PresentationScreen({ topic, view, countdown, now, notes, onNotes
 
   return (
     <div className="screen screen--presentation">
-      <BrandHeader>
+      <BrandHeader page="presentation">
         <StageTimer countdown={countdown} now={now} stageLabel={t.presentation.stage} />
       </BrandHeader>
       <main className="transition presentation">
@@ -65,7 +66,7 @@ export function PresentationScreen({ topic, view, countdown, now, notes, onNotes
             <ThemeIllustration subcategoryId={topic.subcategoryId} mode="still" />
           </div>
         ) : (
-          <Emblem icon="mic" variant="plain" />
+          <Emblem sprite="mic" />
         )}
         <h1 ref={headingRef} tabIndex={-1}>
           {t.presentation.title}
@@ -87,6 +88,7 @@ export function PresentationScreen({ topic, view, countdown, now, notes, onNotes
           </Button>
         </div>
       </main>
+      <SiteFooter scenery={false} />
     </div>
   );
 }

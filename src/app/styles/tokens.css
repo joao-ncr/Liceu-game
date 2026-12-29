@@ -1,47 +1,61 @@
 /*
- * Tokens da identidade "Biblioteca Clássica Contemporânea".
- * Contrastes (WCAG) medidos sobre --color-paper: ink 12.4:1, ink-muted 5.5:1,
- * moss 8.2:1, ochre-deep 5.3:1, line-strong 3.7:1 (borda de controles, mín. 3:1).
- * --color-ochre e --color-sage são apenas decorativos (nunca texto ou estado).
+ * Tokens da identidade "Web Pessoal" (internet independente, 1996–2004).
+ * Contrastes (WCAG) medidos sobre --color-paper: ink 13.5:1, ink-muted 6.7:1, navy 8.8:1,
+ * link 7.7:1, ochre-deep 6.5:1, line-strong 3.9:1 (borda de controles, mín. 3:1).
+ * Sobre --color-chrome: ink-muted 5.1:1, link 5.9:1. No visor: led 12.3:1, led-final 8.4:1.
+ * --color-ochre, --color-sage e --color-terracotta são decorativos (nunca texto).
  */
 :root {
-  /* Papel e areia: nunca branco puro. */
-  --color-paper: #f4ebdb;
-  --color-paper-raised: #f9f3e8;
-  --color-sand: #e9ddc6;
-  --color-sand-deep: #e2d6be;
+  /* Papel. */
+  --color-paper: #f3eedd;
+  --color-paper-raised: #fbf7ea;
+  --color-sand: #e6dcc3;
+  --color-sand-deep: #d9d0b9;
 
-  /* Verde-musgo: cor principal. */
-  --color-moss: #2e4a3b;
-  --color-moss-hover: #243b2f;
-  --color-moss-tint: #dfe2cf;
+  /* Moldura das janelas (cinza quente dos sistemas da época) e seus chanfros. */
+  --color-chrome: #d9d0b9;
+  --color-chrome-light: #fbf7ea;
+  --color-chrome-dark: #8d866f;
 
-  /* Carvão: texto e contraste. */
-  --color-ink: #24292a;
-  --color-ink-muted: #5b5f57;
+  /* Azul: cor principal, céu, botões e links. */
+  --color-navy: #263d80;
+  --color-navy-deep: #1a2a5c;
+  --color-navy-tint: #dbe2ee;
+  --color-link: #1f3bb3;
 
-  /* Secundárias discretas. */
-  --color-ochre: #c2913f;
-  --color-ochre-deep: #8a5418;
-  --color-sage: #9ba58c;
-  /* Areia escura só para lombadas da ilustração (contraste com o fundo da estante). */
-  --color-illus-sand: #d3bf98;
+  /* Verde: bosque do rodapé e traço das ilustrações temáticas (theme-art.css). */
+  --color-moss: #3f5a35;
+  --color-moss-tint: #dfe4cd;
+  --color-sage: #8b9b75;
 
-  --color-line: rgb(36 41 42 / 0.12);
-  --color-line-strong: #767a69;
-  --color-focus: #8a5418;
+  --color-ink: #1d2238;
+  --color-ink-muted: #565242;
+
+  /* Terracota e dourado das estrelas. */
+  --color-terracotta: #b96f50;
+  --color-ochre: #e0a030;
+  --color-ochre-deep: #8c3b2a;
+
+  /* Visor do cronômetro. */
+  --color-led-bg: #111a3a;
+  --color-led: #cfe3a8;
+  --color-led-final: #f0a83a;
+
+  --color-line: #cfc5a9;
+  --color-line-strong: #7d7660;
+  --color-focus: #b0441f;
 
   --font-serif: 'Source Serif 4', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: Verdana, Geneva, 'DejaVu Sans', Tahoma, system-ui, sans-serif;
+  --font-mono: 'Courier New', Courier, monospace;
 
-  /* Escala tipográfica fluida (mín. mobile → máx. desktop). */
-  --text-xs: 0.8125rem;
-  --text-sm: 0.9375rem;
-  --text-md: 1.0625rem;
-  --text-lg: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
-  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
-  --text-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
-  --text-display: clamp(3.5rem, 2rem + 6vw, 7rem);
+  /* Escala tipográfica fluida. Verdana é larga: corpo menor que o usual. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.875rem, 1.4rem + 2vw, 2.875rem);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -50,20 +64,21 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-7: 3rem;
-  --space-8: 4.5rem;
 
-  /* Arredondamento orgânico, porém discreto. */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-pill: 999px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
 
-  --shadow-soft: 0 1px 2px rgb(36 41 42 / 0.06), 0 6px 18px -10px rgb(36 41 42 / 0.18);
+  /* Chanfros clássicos: relevo (saltado) e campo (afundado). */
+  --bevel-out: inset 1px 1px 0 var(--color-chrome-light), inset -1px -1px 0 var(--color-chrome-dark);
+  --bevel-in: inset 1px 1px 0 var(--color-chrome-dark), inset -1px -1px 0 var(--color-chrome-light);
+  --shadow-card: 3px 3px 0 rgb(29 34 56 / 0.16);
 
-  --duration-fast: 140ms;
-  --duration-base: 240ms;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --content-width: 72rem;
+  --window-width: 66rem;
+  --titlebar-height: 1.875rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

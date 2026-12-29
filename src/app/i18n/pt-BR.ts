@@ -19,11 +19,29 @@ export const PT_BR = {
     newTab: '(abre em nova aba)',
   },
 
+  /** Moldura da janela: título e endereço decorativos de cada tela. */
+  window: {
+    home: { title: 'Liceu - Um cantinho da internet para gente curiosa', address: 'liceu://inicio' },
+    challenge: { title: 'Liceu - Você tem uma carta', address: 'liceu://desafio' },
+    setup: { title: 'Liceu - Diretório', address: 'liceu://diretorio' },
+    research: { title: 'Liceu - Explorando a web', address: 'liceu://pesquisa' },
+    presentation: { title: 'Liceu - No ar', address: 'liceu://apresentacao' },
+    curiosity: { title: 'Liceu - Almanaque', address: 'liceu://almanaque' },
+    final: { title: 'Liceu - Fim da jornada', address: 'liceu://fim' },
+  },
+
+  footer: {
+    madeFor: 'Feito para gente curiosa.',
+    motto: 'A curiosidade é uma viagem.',
+  },
+
   home: {
     tagline: 'Pesquise. Aprenda. Apresente.',
     description:
       'Um jogo para explorar temas curiosos, aprender por conta própria e compartilhar o que descobriu.',
     start: 'Começar',
+    seal: 'Melhor visto com curiosidade',
+    badges: ['Sem cadastro', 'Sem anúncios', 'Sem ranking', 'Em dois idiomas'],
   },
 
   setup: {

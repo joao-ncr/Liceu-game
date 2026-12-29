@@ -5,6 +5,7 @@ import { DIFFICULTY_CONFIG } from '../../core/difficulty';
 import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/Button';
 import { Emblem } from '../components/Emblem';
+import { SiteFooter } from '../components/SiteFooter';
 import { useHeadingFocus } from '../hooks/use-heading-focus';
 import { useI18n } from '../i18n/i18n';
 import { langIfDifferent } from '../i18n/lang';
@@ -35,13 +36,13 @@ export function ChallengeScreen({ topic, view, onAccept, onDecline, onOpenRules,
 
   return (
     <div className="screen screen--transition">
-      <BrandHeader>
+      <BrandHeader page="challenge">
         <Button variant="quiet" onClick={onOpenRules}>
           {t.links.rules}
         </Button>
       </BrandHeader>
       <main className="transition challenge">
-        {art ? <div className="challenge__art">{art}</div> : <Emblem icon="star" />}
+        {art ? <div className="challenge__art">{art}</div> : <Emblem sprite="envelope" />}
         <h1 ref={headingRef} tabIndex={-1}>
           {t.challenge.title}
         </h1>
@@ -65,6 +66,7 @@ export function ChallengeScreen({ topic, view, onAccept, onDecline, onOpenRules,
           </Button>
         </div>
       </main>
+      <SiteFooter />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/Button';
 import { Emblem } from '../components/Emblem';
+import { SiteFooter } from '../components/SiteFooter';
 import { useI18n } from '../i18n/i18n';
 import { useHeadingFocus } from '../hooks/use-heading-focus';
 
@@ -15,9 +16,9 @@ export function PresentationDoneScreen({ onConclude }: PresentationDoneScreenPro
 
   return (
     <div className="screen screen--transition">
-      <BrandHeader />
+      <BrandHeader page="presentation" />
       <main className="transition">
-        <Emblem icon="check" />
+        <Emblem sprite="star" />
         <h1 ref={headingRef} tabIndex={-1}>
           {t.presentationDone.title}
         </h1>
@@ -26,6 +27,7 @@ export function PresentationDoneScreen({ onConclude }: PresentationDoneScreenPro
           {t.presentationDone.conclude}
         </Button>
       </main>
+      <SiteFooter />
     </div>
   );
 }

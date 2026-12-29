@@ -1,24 +1,17 @@
-import { Icon, type IconName } from './Icon';
-
-interface EmblemProps {
-  readonly icon: IconName;
-  /** `filled`: selo verde-musgo (conclusões); `plain`: símbolo de traço (etapa em andamento). */
-  readonly variant?: 'filled' | 'plain';
-}
+import { PixelSprite } from './pixel/PixelSprite';
+import type { SpriteName } from './pixel/sprites';
 
 /**
- * Símbolo minimalista das telas funcionais, com três traços de cada lado como na
- * referência visual. Puramente decorativo: o significado está no título ao lado.
+ * Figura em pixel art das telas de transição, com traços de destaque dos lados.
+ * Puramente decorativa: o significado está no título ao lado.
  */
-export function Emblem({ icon, variant = 'filled' }: EmblemProps) {
+export function Emblem({ sprite }: { sprite: SpriteName }) {
   return (
-    <span className={`emblem emblem--${variant}`} aria-hidden="true">
-      <svg className="emblem__rays" viewBox="0 0 120 56" focusable="false">
-        <path d="M14 14l10 5M10 28h12M14 42l10-5M106 14l-10 5M110 28H98M106 42l-10-5" />
+    <span className="emblem" aria-hidden="true">
+      <svg className="emblem__rays" viewBox="0 0 192 112" focusable="false">
+        <path d="M22 26l22 12M12 56h26M22 86l22-12M170 26l-22 12M180 56h-26M170 86l-22-12" />
       </svg>
-      <span className="emblem__core">
-        <Icon name={icon} size={variant === 'filled' ? 30 : 40} />
-      </span>
+      <PixelSprite name={sprite} scale={5} />
     </span>
   );
 }

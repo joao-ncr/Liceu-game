@@ -4,6 +4,7 @@ import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/Button';
 import { Emblem } from '../components/Emblem';
 import { hasThemeIllustration, ThemeIllustration } from '../components/illustrations/theme/ThemeIllustration';
+import { SiteFooter } from '../components/SiteFooter';
 import { useHeadingFocus } from '../hooks/use-heading-focus';
 import { useI18n } from '../i18n/i18n';
 import { langIfDifferent } from '../i18n/lang';
@@ -27,14 +28,14 @@ export function CuriosityScreen({ topic, view, onContinue }: CuriosityScreenProp
 
   return (
     <div className="screen screen--transition">
-      <BrandHeader />
+      <BrandHeader page="curiosity" />
       <main className="transition curiosity">
         {hasThemeIllustration(topic.subcategoryId) ? (
           <div className="curiosity__art">
             <ThemeIllustration subcategoryId={topic.subcategoryId} mode="live" />
           </div>
         ) : (
-          <Emblem icon="book" />
+          <Emblem sprite="book" />
         )}
         <h1 ref={headingRef} tabIndex={-1}>
           {t.curiosity.title}
@@ -58,6 +59,7 @@ export function CuriosityScreen({ topic, view, onContinue }: CuriosityScreenProp
           {t.curiosity.continue}
         </Button>
       </main>
+      <SiteFooter />
     </div>
   );
 }

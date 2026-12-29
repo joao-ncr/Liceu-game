@@ -3,6 +3,8 @@ import type { Category } from '../../content/schema';
 import { BrandHeader } from '../components/BrandHeader';
 import { Button } from '../components/Button';
 import { DifficultyPicker } from '../components/DifficultyPicker';
+import { PixelSprite } from '../components/pixel/PixelSprite';
+import { SiteFooter } from '../components/SiteFooter';
 import { SiteLinks } from '../components/SiteLinks';
 import { TopicFilters } from '../components/TopicFilters';
 import { useI18n } from '../i18n/i18n';
@@ -44,7 +46,7 @@ export function SetupScreen({
 
   return (
     <div className="screen screen--setup">
-      <BrandHeader>
+      <BrandHeader page="setup">
         <SiteLinks onOpenRules={onOpenRules} />
       </BrandHeader>
 
@@ -55,6 +57,7 @@ export function SetupScreen({
           </Button>
 
           <header className="setup__header">
+            <PixelSprite name="star" scale={3} />
             <h1 id="setup-title" ref={headingRef} tabIndex={-1}>
               {t.setup.title}
             </h1>
@@ -82,6 +85,7 @@ export function SetupScreen({
         </div>
 
         <aside className="setup__aside">
+          <PixelSprite name="saturn" scale={3} />
           <Button
             trailingIcon="arrow-right"
             onClick={onStart}
@@ -101,6 +105,7 @@ export function SetupScreen({
           </p>
         </aside>
       </main>
+      <SiteFooter />
     </div>
   );
 }

@@ -7,17 +7,19 @@
 html {
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
+  /* Céu estrelado em azulejo, o papel de parede da página. */
+  background: var(--color-navy-deep) url('../assets/stars.svg');
 }
 
 body {
+  /* Contém a margem da janela, que de outro modo criaria rolagem à toa. */
+  display: flow-root;
   margin: 0;
   min-height: 100dvh;
-  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: var(--text-md);
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
 }
 
 h1,
@@ -25,10 +27,16 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--font-serif);
-  font-weight: 600;
-  line-height: 1.1;
+  font-weight: 800;
+  line-height: 1.12;
   letter-spacing: -0.01em;
+  color: var(--color-navy);
   text-wrap: balance;
+}
+
+/* Títulos recebem foco só por programa, na troca de tela: anunciados, sem contorno. */
+h1:focus {
+  outline: none;
 }
 
 p {
@@ -37,7 +45,8 @@ p {
 }
 
 a {
-  color: inherit;
+  color: var(--color-link);
+  text-underline-offset: 2px;
 }
 
 button,
@@ -47,9 +56,14 @@ select {
   color: inherit;
 }
 
+::selection {
+  background: var(--color-navy);
+  color: var(--color-paper);
+}
+
 :focus-visible {
   outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .visually-hidden {

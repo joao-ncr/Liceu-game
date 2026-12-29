@@ -1,7 +1,7 @@
 import { DIFFICULTIES, DIFFICULTY_CONFIG, type Difficulty } from '../../core/difficulty';
 import { useI18n } from '../i18n/i18n';
-import { DIFFICULTY_ICONS } from './difficulty-icons';
-import { Icon } from './Icon';
+import { DIFFICULTY_SPRITES } from './category-sprites';
+import { PixelSprite } from './pixel/PixelSprite';
 
 interface DifficultyPickerProps {
   readonly value: Difficulty | null;
@@ -9,7 +9,7 @@ interface DifficultyPickerProps {
 }
 
 /**
- * Três cartões de dificuldade sobre radios nativos: teclado (setas/Tab), foco e leitor
+ * Três fichas de dificuldade sobre radios nativos: teclado (setas/Tab), foco e leitor
  * de tela vêm do navegador. Durações vêm de `DIFFICULTY_CONFIG`, nunca de texto fixo.
  */
 export function DifficultyPicker({ value, onChange }: DifficultyPickerProps) {
@@ -20,7 +20,7 @@ export function DifficultyPicker({ value, onChange }: DifficultyPickerProps) {
       {DIFFICULTIES.map((difficulty) => {
         const { researchSeconds, presentationSeconds } = DIFFICULTY_CONFIG[difficulty];
         return (
-          <label key={difficulty} className="difficulty-card">
+          <label key={difficulty} className={`difficulty-card difficulty-card--${difficulty}`}>
             <input
               className="difficulty-card__input"
               type="radio"
@@ -30,8 +30,10 @@ export function DifficultyPicker({ value, onChange }: DifficultyPickerProps) {
               onChange={() => onChange(difficulty)}
             />
             <span className="difficulty-card__body">
-              <Icon name="check" size={18} className="difficulty-card__check" />
-              <Icon name={DIFFICULTY_ICONS[difficulty]} size={30} className="difficulty-card__icon" />
+              <span className="difficulty-card__check" />
+              <span className="difficulty-card__icon">
+                <PixelSprite name={DIFFICULTY_SPRITES[difficulty]} scale={3} />
+              </span>
               <span className="difficulty-card__label">{t.difficulty[difficulty]}</span>
               <span className="difficulty-card__times">
                 <span>
